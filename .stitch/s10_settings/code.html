@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Old Bowl — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sunshine': '#FFDD00',
+        'lagoon': '#78C4C2',
+        'sand': '#FFF0BD',
+        'coral': '#F5800D',
+        'sea': '#528CDA',
+        'black': '#000000',
+        'white': '#FFFFFF',
+        'sunshine-tint': '#FFF199',
+        'lagoon-tint': '#C9E7E7',
+        'coral-tint': '#FBCC9E',
+        'sea-tint': '#BAD1F0',
+        'primary': '#FFDD00',
+        'on-primary': '#000000',
+        'secondary': '#78C4C2',
+        'on-secondary': '#000000',
+        'surface': '#FFF0BD',
+        'on-surface': '#000000',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#000000',
+        'accent-coral': '#F5800D',
+        'on-accent-coral': '#000000',
+        'accent-sea': '#528CDA',
+        'on-accent-sea': '#000000',
+        'outline': '#000000',
+      },
+      borderRadius: {
+        'badge': '12px',
+        'input': '16px',
+        'card': '20px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'screen-x': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Baloo 2"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Baloo 2"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'hindi-body': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sticker-border { border: 3px solid #000000 !important; }
+    .sticker-border-sm { border: 2px solid #000000 !important; }
+    .sticker-border-top { border-top: 3px solid #000000 !important; }
+    .sticker-shadow-card { box-shadow: 4px 4px 0px #000000; }
+    .sticker-shadow-btn { box-shadow: 3px 3px 0px #000000; }
+    .sticker-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+    input[type="range"].sticker-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 12px;
+      border: 2px solid #000000;
+      border-radius: 9999px;
+      background: #FFF0BD;
+      outline: none;
+    }
+    input[type="range"].sticker-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #FFDD00;
+      border: 3px solid #000000;
+      cursor: pointer;
+    }
+    input[type="range"].sticker-range.lagoon-thumb::-webkit-slider-thumb {
+      background: #78C4C2;
+    }
+  </style>
+</head>
+<body class="bg-sand text-black antialiased">
+  <div class="min-h-[884px] w-full max-w-[393px] mx-auto bg-sand flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar: Bowly Icon + Settings Title + EN | हि Toggle -->
+    <header class="px-screen-x pt-lg pb-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md min-w-0">
+        <div class="sticker-border bg-white rounded-pill w-[52px] h-[52px] shrink-0 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[28px] text-black" aria-hidden="true">soup_kitchen</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="title-md" class="font-headline text-title-md text-black leading-tight">Settings</h1>
+          <p data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-body text-label-sm text-black/60">Your kitchen, your rules</p>
+        </div>
+      </div>
+
+      <!-- Language Toggle Pill -->
+      <button id="lang-toggle" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="toggleLang()" aria-label="Switch language between English and Hindi" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill min-h-[48px] px-md py-xs inline-flex items-center gap-xs shrink-0 transition-transform duration-press ease-press cursor-pointer">
+        <span id="lang-en-label" class="font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black">EN</span>
+        <span id="lang-hi-label" class="font-label text-label-sm px-xs text-black/60">हि</span>
+      </button>
+    </header>
+
+    <!-- Main Content: White Setting Tiles -->
+    <main class="flex-1 px-screen-x pt-sm pb-xl flex flex-col gap-lg">
+
+      <!-- Language Selector Tile -->
+      <section aria-label="App language" class="sticker-border sticker-shadow-card bg-white rounded-card p-lg flex flex-col gap-md">
+        <div class="flex items-center gap-sm">
+          <div class="sticker-border-sm bg-sunshine-tint rounded-badge w-9 h-9 shrink-0 inline-flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px] text-black">translate</span>
+          </div>
+          <h2 class="font-headline text-title-md text-black" data-design-text-token="title-md">Language</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-md">
+          <button id="pref-lang-en" type="button" onclick="selectPrefLang(&#39;en&#39;)" aria-pressed="true" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-sunshine text-black rounded-pill min-h-[48px] px-md py-sm font-label text-label-lg cursor-pointer">English</button>
+          <button id="pref-lang-hi" type="button" onclick="selectPrefLang(&#39;hi&#39;)" aria-pressed="false" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-white text-black rounded-pill min-h-[48px] px-md py-sm font-label text-label-lg cursor-pointer">हिन्दी</button>
+        </div>
+      </section>
+
+      <!-- Taste Preferences Tile -->
+      <section aria-label="Taste preferences" class="sticker-border sticker-shadow-card bg-white rounded-card p-lg flex flex-col gap-md">
+        <div class="flex items-center gap-sm">
+          <div class="sticker-border-sm bg-lagoon-tint rounded-badge w-9 h-9 shrink-0 inline-flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px] text-black">tune</span>
+          </div>
+          <h2 class="font-headline text-title-md text-black" data-design-text-token="title-md">Taste preferences</h2>
+        </div>
+
+        <!-- Free-text input -->
+        <div class="flex flex-col gap-xs">
+          <label for="taste-notes" class="font-label text-label-sm text-black" data-design-text-token="label-sm">Cooking style note</label>
+          <input id="taste-notes" type="text" value="Home-style, light on ghee" placeholder="e.g. less oil, extra crispy" class="sticker-border w-full bg-sand text-black rounded-input px-md py-sm font-body text-body-md placeholder:text-black/60 focus:outline-none focus:ring-0">
+        </div>
+
+        <!-- Sweetness Slider -->
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <label for="sweet-slider" class="font-label text-label-sm text-black" data-design-text-token="label-sm">Sweetness</label>
+            <span id="sweet-val" class="font-label text-label-sm text-black/60" data-design-text-token="label-sm">Mild</span>
+          </div>
+          <div class="flex items-center gap-md">
+            <input id="sweet-slider" type="range" min="1" max="5" value="2" oninput="updateSlider(&#39;sweet-val&#39;, this.value, [&#39;Very light&#39;, &#39;Mild&#39;, &#39;Balanced&#39;, &#39;Sweet&#39;, &#39;Extra sweet&#39;])" class="sticker-range flex-1">
+            <div class="sticker-border-sm bg-sunshine-tint rounded-pill w-9 h-9 shrink-0 inline-flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px] text-black">cake</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spice Slider -->
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <label for="spice-slider" class="font-label text-label-sm text-black" data-design-text-token="label-sm">Spice level</label>
+            <span id="spice-val" class="font-label text-label-sm text-black/60" data-design-text-token="label-sm">Medium</span>
+          </div>
+          <div class="flex items-center gap-md">
+            <input id="spice-slider" type="range" min="1" max="5" value="3" oninput="updateSlider(&#39;spice-val&#39;, this.value, [&#39;No spice&#39;, &#39;Gentle&#39;, &#39;Medium&#39;, &#39;Spicy&#39;, &#39;Extra hot&#39;])" class="sticker-range lagoon-thumb flex-1">
+            <div class="sticker-border-sm bg-lagoon-tint rounded-pill w-9 h-9 shrink-0 inline-flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px] text-black">local_fire_department</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Avoid Tag Input -->
+        <div class="flex flex-col gap-xs">
+          <label for="avoid-input" class="font-label text-label-sm text-black" data-design-text-token="label-sm">Avoid ingredients</label>
+          <div id="avoid-tags" class="flex flex-wrap gap-xs">
+            <button type="button" onclick="this.remove()" class="sticker-border-sm bg-lagoon-tint text-black rounded-pill px-md py-xs font-label text-label-sm inline-flex items-center gap-xs cursor-pointer">
+              <span>Peanuts</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+            <button type="button" onclick="this.remove()" class="sticker-border-sm bg-sunshine-tint text-black rounded-pill px-md py-xs font-label text-label-sm inline-flex items-center gap-xs cursor-pointer">
+              <span>Cashews</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-sm pt-xs">
+            <input id="avoid-input" type="text" placeholder="Add ingredient (e.g. peanuts)" class="sticker-border flex-1 min-w-0 bg-sand text-black rounded-input px-md py-sm font-body text-body-md placeholder:text-black/60 focus:outline-none focus:ring-0">
+            <button type="button" onclick="addAvoidTag()" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-lagoon text-black rounded-pill min-h-[44px] px-md py-xs font-label text-label-sm shrink-0 cursor-pointer">Add</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Old Bowl Tile -->
+      <section aria-label="About Old Bowl" class="sticker-border sticker-shadow-card bg-white rounded-card p-lg flex items-center gap-md">
+        <div class="sticker-border sticker-shadow-btn bg-sunshine rounded-pill w-14 h-14 shrink-0 inline-flex items-center justify-center" aria-hidden="true">
+          <span class="material-symbols-outlined text-[30px] text-black" style="font-variation-settings: &#39;FILL&#39; 1;">soup_kitchen</span>
+        </div>
+        <div class="flex flex-col gap-xs min-w-0">
+          <h2 class="font-headline text-title-md text-black leading-tight" data-design-text-token="title-md">About Old Bowl</h2>
+          <p class="font-body text-body-md text-black/60 text-pretty" data-design-text-token="body-md">
+            Preserving Traditions, One Recipe at a Time
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar: My Bowl, Large Round Sunshine Centre Add Button, Settings (Active) -->
+    <nav aria-label="Primary navigation" class="sticky bottom-0 z-20 bg-white sticker-border-top px-lg py-sm">
+      <div class="grid grid-cols-3 items-center">
+        <!-- My Bowl -->
+        <a href="#my-bowl" class="min-h-[48px] rounded-pill px-md py-xs inline-flex items-center justify-center gap-xs text-black/60 hover:text-black">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">soup_kitchen</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">My Bowl</span>
+        </a>
+
+        <!-- Centre Round Sunshine Add Button -->
+        <div class="flex justify-center">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Add recipe" class="sticker-btn sticker-border sticker-shadow-btn bg-sunshine text-black rounded-pill w-[60px] h-[60px] -mt-xl inline-flex flex-col items-center justify-center transition-transform duration-press ease-press cursor-pointer">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-sm leading-none" data-design-text-token="label-sm">Add</span>
+          </button>
+        </div>
+
+        <!-- Settings (Active) -->
+        <a href="#settings" aria-current="page" class="min-h-[48px] rounded-pill bg-sunshine-tint sticker-border-sm px-md py-xs inline-flex items-center justify-center gap-xs text-black">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    function toggleLang() {
+      const enLabel = document.getElementById('lang-en-label');
+      const hiLabel = document.getElementById('lang-hi-label');
+      if (currentLang === 'en') {
+        currentLang = 'hi';
+        enLabel.className = 'font-label text-label-sm px-xs text-black/60';
+        hiLabel.className = 'font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black';
+      } else {
+        currentLang = 'en';
+        enLabel.className = 'font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black';
+        hiLabel.className = 'font-label text-label-sm px-xs text-black/60';
+      }
+    }
+
+    function selectPrefLang(lang) {
+      const enBtn = document.getElementById('pref-lang-en');
+      const hiBtn = document.getElementById('pref-lang-hi');
+      if (lang === 'en') {
+        enBtn.classList.replace('bg-white', 'bg-sunshine');
+        hiBtn.classList.replace('bg-lagoon', 'bg-white');
+        enBtn.setAttribute('aria-pressed', 'true');
+        hiBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        hiBtn.classList.replace('bg-white', 'bg-lagoon');
+        enBtn.classList.replace('bg-sunshine', 'bg-white');
+        hiBtn.setAttribute('aria-pressed', 'true');
+        enBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    function updateSlider(labelId, val, labels) {
+      document.getElementById(labelId).textContent = labels[Number(val) - 1] || '';
+    }
+
+    function addAvoidTag() {
+      const input = document.getElementById('avoid-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.onclick = function() { this.remove(); };
+      btn.className = 'sticker-border-sm bg-lagoon-tint text-black rounded-pill px-md py-xs font-label text-label-sm inline-flex items-center gap-xs cursor-pointer';
+      btn.innerHTML = `<span></span><span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>`;
+      btn.querySelector('span').textContent = val;
+      document.getElementById('avoid-tags').appendChild(btn);
+      input.value = '';
+    }
+  </script>
+
+
+</body></html>

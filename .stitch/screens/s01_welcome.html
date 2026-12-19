@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Old Bowl — Welcome</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sunshine': '#FFDD00',
+        'lagoon': '#78C4C2',
+        'sand': '#FFF0BD',
+        'coral': '#F5800D',
+        'sea': '#528CDA',
+        'black': '#000000',
+        'white': '#FFFFFF',
+        'sunshine-tint': '#FFF199',
+        'lagoon-tint': '#C9E7E7',
+        'coral-tint': '#FBCC9E',
+        'sea-tint': '#BAD1F0',
+        'primary': '#FFDD00',
+        'on-primary': '#000000',
+        'secondary': '#78C4C2',
+        'on-secondary': '#000000',
+        'surface': '#FFF0BD',
+        'on-surface': '#000000',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#000000',
+        'accent-coral': '#F5800D',
+        'on-accent-coral': '#000000',
+        'accent-sea': '#528CDA',
+        'on-accent-sea': '#000000',
+        'outline': '#000000',
+      },
+      borderRadius: {
+        'badge': '12px',
+        'input': '16px',
+        'card': '20px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'screen-x': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Baloo 2"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Baloo 2"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'hindi-body': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sticker-border { border: 3px solid #000000; }
+    .sticker-border-sm { border: 2px solid #000000; }
+    .sticker-shadow-card { box-shadow: 4px 4px 0px #000000; }
+    .sticker-shadow-btn { box-shadow: 3px 3px 0px #000000; }
+    .sticker-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+    .tilt-left { transform: rotate(-1.5deg); }
+    .tilt-right { transform: rotate(1.5deg); }
+  </style>
+</head>
+<body class="bg-sunshine text-black antialiased">
+  <main class="min-h-[884px] w-full max-w-[393px] mx-auto bg-sunshine px-screen-x py-xl flex flex-col justify-between gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Hero: Large Application Logo "OLD BOWL" + Slogan -->
+    <section class="flex flex-col items-center text-center gap-lg pt-md">
+      <div class="sticker-border sticker-shadow-card bg-white rounded-card px-2xl py-lg flex flex-col items-center gap-xs">
+        <span class="material-symbols-outlined text-[40px] text-black" aria-hidden="true">soup_kitchen</span>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-black uppercase tracking-tight leading-none">OLD<br>BOWL</h1>
+      </div>
+
+      <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-black text-pretty max-w-[300px]">Preserving Traditions, One Recipe at a Time</p>
+    </section>
+
+    <!-- Middle: Two Colourful Sticker Intro Cards -->
+    <section aria-label="How Old Bowl works" class="flex flex-col gap-md">
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="sticker-border sticker-shadow-card bg-lagoon-tint rounded-card px-lg py-md flex items-center gap-md tilt-left">
+        <div class="sticker-border-sm bg-white rounded-badge w-[44px] h-[44px] shrink-0 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-black" aria-hidden="true">mic</span>
+        </div>
+        <div class="flex flex-col">
+          <h2 class="font-title text-title-md text-black" data-design-text-token="title-md">Record dadi cooking</h2>
+        </div>
+      </article>
+
+      <!-- COMPONENT: card-elevated-coral -->
+      <article data-component-id="card-elevated-coral" data-component-type="card" data-component-variant="elevated" class="sticker-border sticker-shadow-card bg-coral-tint rounded-card px-lg py-md flex items-center gap-md tilt-right">
+        <div class="sticker-border-sm bg-white rounded-badge w-[44px] h-[44px] shrink-0 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-black" aria-hidden="true">menu_book</span>
+        </div>
+        <div class="flex flex-col">
+          <h2 class="font-title text-title-md text-black" data-design-text-token="title-md">We write it down, you cook it</h2>
+        </div>
+      </article>
+    </section>
+
+    <!-- Bottom: Language Choice Pills + Bold Next Button -->
+    <section aria-label="Choose your language" class="flex flex-col gap-lg pb-xs">
+      <div class="grid grid-cols-2 gap-md" role="group" aria-label="Language selection">
+        <!-- COMPONENT: button-secondary -->
+        <button id="lang-en" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-pressed="true" onclick="selectLanguage(&#39;en&#39;)" class="sticker-btn sticker-border sticker-shadow-btn bg-lagoon text-black rounded-pill min-h-[52px] px-lg py-md inline-flex items-center justify-center gap-sm transition-transform duration-press ease-press cursor-pointer">
+          <span id="check-en" class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">English</span>
+        </button>
+
+        <!-- COMPONENT: button-ghost -->
+        <button id="lang-hi" data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" type="button" aria-pressed="false" onclick="selectLanguage(&#39;hi&#39;)" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill min-h-[52px] px-lg py-md inline-flex items-center justify-center gap-sm transition-transform duration-press ease-press cursor-pointer">
+          <span id="check-hi" class="material-symbols-outlined text-[20px] hidden" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">हिन्दी</span>
+        </button>
+      </div>
+
+      <!-- COMPONENT: button-accent -->
+      <button id="btn-next" data-component-id="button-accent" data-component-type="button" data-component-variant="accent" type="button" class="sticker-btn sticker-border sticker-shadow-btn bg-coral text-black rounded-pill min-h-[56px] w-full px-xl py-md inline-flex items-center justify-center gap-sm transition-transform duration-press ease-press cursor-pointer">
+        <span id="next-label" class="font-headline text-headline-md" data-design-text-token="headline-md">Next</span>
+        <span class="material-symbols-outlined text-[26px]" aria-hidden="true">arrow_forward</span>
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    function selectLanguage(lang) {
+      const enBtn = document.getElementById('lang-en');
+      const hiBtn = document.getElementById('lang-hi');
+      const enCheck = document.getElementById('check-en');
+      const hiCheck = document.getElementById('check-hi');
+      const nextLabel = document.getElementById('next-label');
+
+      if (lang === 'en') {
+        enBtn.classList.remove('bg-white');
+        enBtn.classList.add('bg-lagoon');
+        enBtn.setAttribute('aria-pressed', 'true');
+        enCheck.classList.remove('hidden');
+
+        hiBtn.classList.remove('bg-lagoon');
+        hiBtn.classList.add('bg-white');
+        hiBtn.setAttribute('aria-pressed', 'false');
+        hiCheck.classList.add('hidden');
+        nextLabel.textContent = 'Next';
+      } else {
+        hiBtn.classList.remove('bg-white');
+        hiBtn.classList.add('bg-lagoon');
+        hiBtn.setAttribute('aria-pressed', 'true');
+        hiCheck.classList.remove('hidden');
+
+        enBtn.classList.remove('bg-lagoon');
+        enBtn.classList.add('bg-white');
+        enBtn.setAttribute('aria-pressed', 'false');
+        enCheck.classList.add('hidden');
+        nextLabel.textContent = 'आगे बढ़ें';
+      }
+    }
+  </script>
+
+
+</body></html>

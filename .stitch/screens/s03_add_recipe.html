@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Old Bowl — Add Recipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sunshine': '#FFDD00',
+        'lagoon': '#78C4C2',
+        'sand': '#FFF0BD',
+        'coral': '#F5800D',
+        'sea': '#528CDA',
+        'black': '#000000',
+        'white': '#FFFFFF',
+        'sunshine-tint': '#FFF199',
+        'lagoon-tint': '#C9E7E7',
+        'coral-tint': '#FBCC9E',
+        'sea-tint': '#BAD1F0',
+        'primary': '#FFDD00',
+        'on-primary': '#000000',
+        'secondary': '#78C4C2',
+        'on-secondary': '#000000',
+        'surface': '#FFF0BD',
+        'on-surface': '#000000',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#000000',
+        'accent-coral': '#F5800D',
+        'on-accent-coral': '#000000',
+        'accent-sea': '#528CDA',
+        'on-accent-sea': '#000000',
+        'outline': '#000000',
+      },
+      borderRadius: {
+        'badge': '12px',
+        'input': '16px',
+        'card': '20px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'screen-x': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Baloo 2"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Baloo 2"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'hindi-body': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sticker-border { border: 3px solid #000000 !important; }
+    .sticker-border-sm { border: 2px solid #000000; }
+    .sticker-shadow-card { box-shadow: 4px 4px 0px #000000; }
+    .sticker-shadow-btn { box-shadow: 3px 3px 0px #000000; }
+    .sticker-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+  </style>
+</head>
+<body class="bg-sand text-black antialiased">
+  <div class="min-h-[884px] w-full max-w-[393px] mx-auto bg-sand flex flex-col justify-between px-screen-x py-lg gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar: Back Arrow, Title "Add a recipe", EN | हि Toggle -->
+    <header class="flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-md min-w-0">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill w-[48px] h-[48px] shrink-0 inline-flex items-center justify-center transition-transform duration-press ease-press cursor-pointer">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-md" class="font-headline text-headline-md text-black leading-tight">Add a recipe</h1>
+      </div>
+
+      <!-- Language Toggle Pill -->
+      <button id="lang-toggle" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="toggleTopLang()" aria-label="Switch language between English and Hindi" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill min-h-[48px] px-md py-xs inline-flex items-center gap-xs shrink-0 transition-transform duration-press ease-press cursor-pointer">
+        <span id="lang-en-label" class="font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black">EN</span>
+        <span id="lang-hi-label" class="font-label text-label-sm px-xs text-black/60">हि</span>
+      </button>
+    </header>
+
+    <!-- Centre: Coral Record Button, Timer, Outlined Waveform -->
+    <main class="flex-1 flex flex-col justify-between gap-lg">
+      <section aria-label="Voice recorder" class="flex flex-col items-center justify-center gap-md py-sm">
+        <!-- Large Round Coral Record Button -->
+        <!-- COMPONENT: button-icon -->
+        <button id="record-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="toggleRecording()" aria-pressed="false" aria-label="Record dadi cooking" class="sticker-btn sticker-border sticker-shadow-card bg-coral text-black rounded-pill w-[96px] h-[96px] inline-flex items-center justify-center transition-transform duration-press ease-press cursor-pointer">
+          <span id="record-icon" class="material-symbols-outlined text-[44px]" aria-hidden="true">mic</span>
+        </button>
+
+        <!-- Recording Timer -->
+        <div class="flex flex-col items-center gap-xs">
+          <span id="record-timer" class="font-headline text-headline-lg text-black tabular-nums leading-none" data-design-text-token="headline-lg">00:42</span>
+          <span id="record-status" class="font-body text-label-sm text-black/60" data-design-text-token="label-sm">Tap mic to record dadi</span>
+        </div>
+
+        <!-- Playful Outlined Waveform Alternating Sunshine and Lagoon -->
+        <div class="flex items-center justify-center gap-sm h-[56px]" aria-hidden="true">
+          <span class="sticker-border-sm bg-sunshine rounded-pill w-3 h-4"></span>
+          <span class="sticker-border-sm bg-lagoon rounded-pill w-3 h-8"></span>
+          <span class="sticker-border-sm bg-sunshine rounded-pill w-3 h-12"></span>
+          <span class="sticker-border-sm bg-lagoon rounded-pill w-3 h-6"></span>
+          <span class="sticker-border-sm bg-sunshine rounded-pill w-3 h-14"></span>
+          <span class="sticker-border-sm bg-lagoon rounded-pill w-3 h-10"></span>
+          <span class="sticker-border-sm bg-sunshine rounded-pill w-3 h-12"></span>
+          <span class="sticker-border-sm bg-lagoon rounded-pill w-3 h-6"></span>
+          <span class="sticker-border-sm bg-sunshine rounded-pill w-3 h-8"></span>
+          <span class="sticker-border-sm bg-lagoon rounded-pill w-3 h-4"></span>
+        </div>
+      </section>
+
+      <!-- Bottom Form Controls -->
+      <section aria-label="Upload and recipe details" class="flex flex-col gap-md">
+
+        <!-- White Upload Card with Lagoon-tint Highlight -->
+        <!-- COMPONENT: card-interactive-2 -->
+        <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="sticker-btn sticker-border sticker-shadow-card bg-white rounded-card p-md flex items-center justify-between gap-md cursor-pointer transition-transform duration-press ease-press">
+          <div class="flex items-center gap-md">
+            <div class="sticker-border-sm bg-lagoon-tint rounded-badge w-[48px] h-[48px] shrink-0 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px] text-black" aria-hidden="true">audio_file</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-black leading-tight" data-design-text-token="title-md">or upload audio</span>
+              <span class="font-body text-label-sm text-black/60" data-design-text-token="label-sm">MP3, M4A, or WhatsApp voice note</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[22px] text-black shrink-0" aria-hidden="true">upload</span>
+        </div>
+
+        <!-- Spoken Language Selector (English / Hindi chips) -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-black/60" data-design-text-token="label-sm">Dadi spoke in</span>
+          <div class="grid grid-cols-2 gap-md" role="group" aria-label="Spoken recipe language">
+            <!-- COMPONENT: chip-selected -->
+            <button id="spoken-en" data-component-id="chip-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" onclick="selectSpokenLang(&#39;en&#39;)" class="sticker-btn sticker-border sticker-shadow-btn bg-lagoon text-black rounded-pill min-h-[48px] px-lg py-sm inline-flex items-center justify-center gap-sm transition-transform duration-press ease-press cursor-pointer">
+              <span id="spoken-check-en" class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">English</span>
+            </button>
+
+            <!-- COMPONENT: chip-action -->
+            <button id="spoken-hi" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="selectSpokenLang(&#39;hi&#39;)" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill min-h-[48px] px-lg py-sm inline-flex items-center justify-center gap-sm transition-transform duration-press ease-press cursor-pointer">
+              <span id="spoken-check-hi" class="material-symbols-outlined text-[20px] hidden" aria-hidden="true">check</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Hindi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Title Input -->
+        <div class="flex flex-col gap-xs">
+          <label for="recipe-name-input" class="sr-only">Recipe name (optional)</label>
+          <input id="recipe-name-input" type="text" placeholder="Recipe name (optional)" class="sticker-border bg-white text-black placeholder:text-black/60 rounded-input min-h-[52px] w-full px-lg py-md font-body text-body-md focus:outline-none focus:ring-0">
+        </div>
+
+        <!-- Big Sunshine "Cook it up!" Button -->
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="sticker-btn sticker-border sticker-shadow-btn bg-sunshine text-black rounded-pill min-h-[56px] w-full px-xl py-md inline-flex items-center justify-center gap-sm transition-transform duration-press ease-press cursor-pointer">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">skillet</span>
+          <span class="font-headline text-headline-md" data-design-text-token="headline-md">Cook it up!</span>
+        </button>
+
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    let currentTopLang = 'en';
+    function toggleTopLang() {
+      const enLabel = document.getElementById('lang-en-label');
+      const hiLabel = document.getElementById('lang-hi-label');
+      if (currentTopLang === 'en') {
+        currentTopLang = 'hi';
+        enLabel.className = 'font-label text-label-sm px-xs text-black/60';
+        hiLabel.className = 'font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black';
+      } else {
+        currentTopLang = 'en';
+        enLabel.className = 'font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black';
+        hiLabel.className = 'font-label text-label-sm px-xs text-black/60';
+      }
+    }
+
+    let isRecording = false;
+    function toggleRecording() {
+      isRecording = !isRecording;
+      const btn = document.getElementById('record-btn');
+      const icon = document.getElementById('record-icon');
+      const status = document.getElementById('record-status');
+      btn.setAttribute('aria-pressed', String(isRecording));
+      if (isRecording) {
+        icon.textContent = 'stop';
+        status.textContent = 'Listening to dadi…';
+      } else {
+        icon.textContent = 'mic';
+        status.textContent = 'Tap mic to record dadi';
+      }
+    }
+
+    function selectSpokenLang(lang) {
+      const enBtn = document.getElementById('spoken-en');
+      const hiBtn = document.getElementById('spoken-hi');
+      const enCheck = document.getElementById('spoken-check-en');
+      const hiCheck = document.getElementById('spoken-check-hi');
+
+      if (lang === 'en') {
+        enBtn.classList.remove('bg-white');
+        enBtn.classList.add('bg-lagoon');
+        enBtn.setAttribute('aria-pressed', 'true');
+        enCheck.classList.remove('hidden');
+
+        hiBtn.classList.remove('bg-lagoon');
+        hiBtn.classList.add('bg-white');
+        hiBtn.setAttribute('aria-pressed', 'false');
+        hiCheck.classList.add('hidden');
+      } else {
+        hiBtn.classList.remove('bg-white');
+        hiBtn.classList.add('bg-lagoon');
+        hiBtn.setAttribute('aria-pressed', 'true');
+        hiCheck.classList.remove('hidden');
+
+        enBtn.classList.remove('bg-lagoon');
+        enBtn.classList.add('bg-white');
+        enBtn.setAttribute('aria-pressed', 'false');
+        enCheck.classList.add('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Old Bowl — Dadi&#39;s Gajar ka Halwa (Steps)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sunshine': '#FFDD00',
+        'lagoon': '#78C4C2',
+        'sand': '#FFF0BD',
+        'coral': '#F5800D',
+        'sea': '#528CDA',
+        'black': '#000000',
+        'white': '#FFFFFF',
+        'sunshine-tint': '#FFF199',
+        'lagoon-tint': '#C9E7E7',
+        'coral-tint': '#FBCC9E',
+        'sea-tint': '#BAD1F0',
+        'primary': '#FFDD00',
+        'on-primary': '#000000',
+        'secondary': '#78C4C2',
+        'on-secondary': '#000000',
+        'surface': '#FFF0BD',
+        'on-surface': '#000000',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#000000',
+        'accent-coral': '#F5800D',
+        'on-accent-coral': '#000000',
+        'accent-sea': '#528CDA',
+        'on-accent-sea': '#000000',
+        'outline': '#000000',
+      },
+      borderRadius: {
+        'badge': '12px',
+        'input': '16px',
+        'card': '20px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'screen-x': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Baloo 2"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Baloo 2"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'hindi-body': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sticker-border { border: 3px solid #000000 !important; }
+    .sticker-border-sm { border: 2px solid #000000 !important; }
+    .sticker-shadow-card { box-shadow: 4px 4px 0px #000000; }
+    .sticker-shadow-btn { box-shadow: 3px 3px 0px #000000; }
+    .sticker-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+    .tilt-left { transform: rotate(-1.5deg); }
+  </style>
+</head>
+<body class="bg-sand text-black antialiased">
+  <div class="min-h-[884px] w-full max-w-[393px] mx-auto bg-sand flex flex-col px-screen-x py-lg gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar: Back Arrow, EN | हि Toggle, Overflow Menu -->
+    <header class="flex items-center justify-between gap-sm">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill w-12 h-12 shrink-0 inline-flex items-center justify-center transition-transform duration-press ease-press cursor-pointer">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <div class="flex items-center gap-sm">
+        <button id="lang-toggle" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="toggleTopLang()" aria-label="Switch language between English and Hindi" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill min-h-[48px] px-md py-xs inline-flex items-center gap-xs shrink-0 transition-transform duration-press ease-press cursor-pointer">
+          <span id="lang-en-label" class="font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black">EN</span>
+          <span id="lang-hi-label" class="font-label text-label-sm px-xs text-black/60">हि</span>
+        </button>
+
+        <button type="button" aria-label="More recipe options" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill w-12 h-12 shrink-0 inline-flex items-center justify-center transition-transform duration-press ease-press cursor-pointer">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">more_horiz</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Header Card (Sunshine tint) -->
+    <section aria-label="Recipe summary" class="sticker-border sticker-shadow-card bg-sunshine-tint rounded-card p-lg flex flex-col gap-md">
+      <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-md" class="font-headline text-headline-md text-black leading-tight">Dadi&#39;s Gajar ka Halwa</h1>
+
+      <div class="flex items-center justify-between gap-sm flex-wrap">
+        <div class="flex items-center gap-sm">
+          <button type="button" onclick="changeServings(-1)" aria-label="Decrease servings" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-white text-black rounded-pill w-12 h-12 inline-flex items-center justify-center transition-transform duration-press ease-press cursor-pointer">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">remove</span>
+          </button>
+
+          <div class="flex flex-col items-center px-xs">
+            <span id="servings-count" class="font-display text-headline-lg text-black tabular-nums leading-none">4</span>
+            <span class="font-label text-label-sm text-black/60" data-design-text-token="label-sm">servings</span>
+          </div>
+
+          <button type="button" onclick="changeServings(1)" aria-label="Increase servings" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-white text-black rounded-pill w-12 h-12 inline-flex items-center justify-center transition-transform duration-press ease-press cursor-pointer">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col items-end gap-xs">
+          <span class="sticker-border-sm bg-white text-black rounded-pill px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">assumed</span>
+          <a href="#edit-baseline" class="font-label text-label-sm text-black underline" data-design-text-token="label-sm">Edit baseline</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-md pt-xs">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="sticker-btn sticker-border sticker-shadow-btn bg-sunshine text-black rounded-pill min-h-[48px] px-md py-sm inline-flex items-center justify-center gap-xs transition-transform duration-press ease-press cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Start cooking</span>
+        </button>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="sticker-btn sticker-border sticker-shadow-btn bg-lagoon text-black rounded-pill min-h-[48px] px-md py-sm inline-flex items-center justify-center gap-xs transition-transform duration-press ease-press cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat_bubble</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Ask Bowly</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Pill-Shaped Segmented Tabs: Ingredients | Steps | Original -->
+    <nav aria-label="Recipe sections" class="sticker-border sticker-shadow-btn bg-white rounded-pill p-1 grid grid-cols-3 gap-xs">
+      <a href="#ingredients" class="text-black/60 hover:text-black rounded-pill min-h-[44px] inline-flex items-center justify-center font-label text-label-sm">Ingredients</a>
+      <a href="#steps" aria-current="page" class="sticker-border-sm bg-sunshine text-black rounded-pill min-h-[44px] inline-flex items-center justify-center font-label text-label-sm">Steps</a>
+      <a href="#original" class="text-black/60 hover:text-black rounded-pill min-h-[44px] inline-flex items-center justify-center font-label text-label-sm">Original</a>
+    </nav>
+
+    <!-- STEPS Tab Content -->
+    <main class="flex flex-col gap-md pb-lg">
+
+      <!-- Step 1 -->
+      <article class="sticker-border sticker-shadow-card bg-white rounded-card p-lg flex flex-col gap-md">
+        <header class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="sticker-border-sm bg-sunshine rounded-pill w-8 h-8 inline-flex items-center justify-center font-headline text-title-md text-black">1</span>
+            <span class="font-headline text-title-md text-black" data-design-text-token="title-md">Warm the ghee</span>
+          </div>
+          <button type="button" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-lagoon-tint text-black rounded-pill min-h-[40px] px-md py-xs inline-flex items-center gap-xs cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">0:18</span>
+          </button>
+        </header>
+
+        <p class="font-body text-body-md text-black" data-design-text-token="body-md">
+          Heat ghee in a heavy-bottomed kadhai on medium flame until melted and fragrant.
+        </p>
+
+        <div class="flex flex-wrap gap-sm">
+          <span class="sticker-border-sm bg-sand rounded-pill px-md py-xs font-label text-label-sm text-black">Ghee 3 tbsp</span>
+        </div>
+      </article>
+
+      <!-- Step 2 (with tilted cue sticker) -->
+      <article class="sticker-border sticker-shadow-card bg-white rounded-card p-lg flex flex-col gap-md">
+        <header class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="sticker-border-sm bg-sunshine rounded-pill w-8 h-8 inline-flex items-center justify-center font-headline text-title-md text-black">2</span>
+            <span class="font-headline text-title-md text-black" data-design-text-token="title-md">Sauté the carrots</span>
+          </div>
+          <button type="button" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-lagoon-tint text-black rounded-pill min-h-[40px] px-md py-xs inline-flex items-center gap-xs cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">0:42</span>
+          </button>
+        </header>
+
+        <p class="font-body text-body-md text-black" data-design-text-token="body-md">
+          Add grated carrots and stir gently for 8–10 minutes so they soften evenly.
+        </p>
+
+        <div class="flex flex-wrap gap-sm">
+          <span class="sticker-border-sm bg-sand rounded-pill px-md py-xs font-label text-label-sm text-black">Carrots, grated 1 kg</span>
+        </div>
+
+        <!-- Tilted Cue Sticker -->
+        <div class="sticker-border-sm sticker-shadow-btn bg-sunshine-tint rounded-card p-md flex items-start gap-sm tilt-left">
+          <span class="material-symbols-outlined text-[20px] text-black shrink-0" aria-hidden="true">visibility</span>
+          <p class="font-body text-label-sm text-black" data-design-text-token="label-sm">
+            Keep sautéing until the carrots turn a deeper orange and the raw smell is gone.
+          </p>
+        </div>
+      </article>
+
+      <!-- Step 3 -->
+      <article class="sticker-border sticker-shadow-card bg-white rounded-card p-lg flex flex-col gap-md">
+        <header class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="sticker-border-sm bg-sunshine rounded-pill w-8 h-8 inline-flex items-center justify-center font-headline text-title-md text-black">3</span>
+            <span class="font-headline text-title-md text-black" data-design-text-token="title-md">Simmer with milk &amp; sugar</span>
+          </div>
+          <button type="button" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-lagoon-tint text-black rounded-pill min-h-[40px] px-md py-xs inline-flex items-center gap-xs cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1:15</span>
+          </button>
+        </header>
+
+        <p class="font-body text-body-md text-black" data-design-text-token="body-md">
+          Pour in the milk and let it reduce slowly. Stir in sugar, cardamom, and toasted nuts at the end.
+        </p>
+
+        <div class="flex flex-wrap gap-sm">
+          <span class="sticker-border-sm bg-sand rounded-pill px-md py-xs font-label text-label-sm text-black">Milk 1 l</span>
+          <span class="sticker-border-sm bg-sand rounded-pill px-md py-xs font-label text-label-sm text-black">Cardamom ½ tsp</span>
+          <span class="sticker-border-sm bg-sand rounded-pill px-md py-xs font-label text-label-sm text-black">Nuts 1 handful</span>
+        </div>
+      </article>
+
+    </main>
+
+  </div>
+
+  <script>
+    let currentTopLang = 'en';
+    function toggleTopLang() {
+      const enLabel = document.getElementById('lang-en-label');
+      const hiLabel = document.getElementById('lang-hi-label');
+      if (currentTopLang === 'en') {
+        currentTopLang = 'hi';
+        enLabel.className = 'font-label text-label-sm px-xs text-black/60';
+        hiLabel.className = 'font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black';
+      } else {
+        currentTopLang = 'en';
+        enLabel.className = 'font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black';
+        hiLabel.className = 'font-label text-label-sm px-xs text-black/60';
+      }
+    }
+
+    let servings = 4;
+    function changeServings(delta) {
+      servings = Math.max(1, servings + delta);
+      document.getElementById('servings-count').textContent = String(servings);
+    }
+  </script>
+
+
+</body></html>

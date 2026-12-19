@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Old Bowl — Ask Bowly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sunshine': '#FFDD00',
+        'lagoon': '#78C4C2',
+        'sand': '#FFF0BD',
+        'coral': '#F5800D',
+        'sea': '#528CDA',
+        'black': '#000000',
+        'white': '#FFFFFF',
+        'sunshine-tint': '#FFF199',
+        'lagoon-tint': '#C9E7E7',
+        'coral-tint': '#FBCC9E',
+        'sea-tint': '#BAD1F0',
+        'primary': '#FFDD00',
+        'on-primary': '#000000',
+        'secondary': '#78C4C2',
+        'on-secondary': '#000000',
+        'surface': '#FFF0BD',
+        'on-surface': '#000000',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#000000',
+        'accent-coral': '#F5800D',
+        'on-accent-coral': '#000000',
+        'accent-sea': '#528CDA',
+        'on-accent-sea': '#000000',
+        'outline': '#000000',
+      },
+      borderRadius: {
+        'badge': '12px',
+        'input': '16px',
+        'card': '20px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'screen-x': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Baloo 2"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Baloo 2"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'hindi-body': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sticker-border { border: 3px solid #000000 !important; }
+    .sticker-border-sm { border: 2px solid #000000 !important; }
+    .sticker-shadow-card { box-shadow: 4px 4px 0px #000000; }
+    .sticker-shadow-btn { box-shadow: 3px 3px 0px #000000; }
+    .sticker-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+  </style>
+</head>
+<body class="bg-sand text-black antialiased">
+  <div class="min-h-[884px] w-full max-w-[393px] mx-auto bg-sand flex flex-col px-screen-x py-lg gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar: Back Button, Bowly Avatar + Title, EN | हि Toggle -->
+    <header class="flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill w-12 h-12 shrink-0 inline-flex items-center justify-center transition-transform duration-press ease-press cursor-pointer">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <div class="flex items-center gap-sm">
+          <div class="sticker-border-sm sticker-shadow-btn bg-sunshine rounded-pill w-10 h-10 shrink-0 inline-flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-[22px] text-black" style="font-variation-settings: &#39;FILL&#39; 1;">soup_kitchen</span>
+          </div>
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-md" class="font-headline text-headline-md text-black leading-none">Ask Bowly</h1>
+        </div>
+      </div>
+
+      <button id="lang-toggle" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="toggleTopLang()" aria-label="Switch language between English and Hindi" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill min-h-[48px] px-md py-xs inline-flex items-center gap-xs shrink-0 transition-transform duration-press ease-press cursor-pointer">
+        <span id="lang-en-label" class="font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black">EN</span>
+        <span id="lang-hi-label" class="font-label text-label-sm px-xs text-black/60">हि</span>
+      </button>
+    </header>
+
+    <!-- Chat Thread -->
+    <main id="chat-thread" class="flex-1 flex flex-col gap-md">
+
+      <!-- Bowly's Greeting Bubble (Lagoon tint + Avatar) -->
+      <div class="flex items-end gap-sm">
+        <div class="sticker-border-sm bg-sunshine rounded-pill w-9 h-9 shrink-0 inline-flex items-center justify-center" aria-hidden="true">
+          <span class="material-symbols-outlined text-[20px] text-black" style="font-variation-settings: &#39;FILL&#39; 1;">soup_kitchen</span>
+        </div>
+        <div class="sticker-border sticker-shadow-btn bg-lagoon-tint rounded-card px-md py-sm max-w-[85%]">
+          <p class="font-body text-body-md text-black text-pretty" data-design-text-token="body-md">
+            Namaste! Need a swap, taste tweak, or a quick check on your halwa?
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick-Reply Chips -->
+      <div class="flex flex-wrap gap-sm pl-11" role="group" aria-label="Quick replies">
+        <button type="button" onclick="fillPrompt(&#39;Make it less sweet&#39;)" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-white text-black rounded-pill px-md py-xs font-label text-label-sm inline-flex items-center gap-xs cursor-pointer">Make it less sweet</button>
+        <button type="button" onclick="fillPrompt(&#39;I don\&#39;t have an ingredient&#39;)" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-white text-black rounded-pill px-md py-xs font-label text-label-sm inline-flex items-center gap-xs cursor-pointer">I don&#39;t have an ingredient</button>
+        <button type="button" onclick="fillPrompt(&#39;Check my dish&#39;)" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-white text-black rounded-pill px-md py-xs font-label text-label-sm inline-flex items-center gap-xs cursor-pointer">
+          <span>Check my dish</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
+        </button>
+        <button type="button" onclick="fillPrompt(&#39;Why this step?&#39;)" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-white text-black rounded-pill px-md py-xs font-label text-label-sm inline-flex items-center gap-xs cursor-pointer">Why this step?</button>
+      </div>
+
+      <!-- User Message Bubble (Sunshine tint) -->
+      <div class="flex justify-end">
+        <div class="sticker-border sticker-shadow-btn bg-sunshine-tint rounded-card px-md py-sm max-w-[82%]">
+          <p class="font-body text-body-md text-black text-pretty" data-design-text-token="body-md">
+            Make it less sweet, and I&#39;m out of fresh milk.
+          </p>
+        </div>
+      </div>
+
+      <!-- Result Card 1: Taste Tweak (Sunshine tint) -->
+      <article class="flex items-end gap-sm">
+        <div class="sticker-border-sm bg-sunshine rounded-pill w-9 h-9 shrink-0 inline-flex items-center justify-center" aria-hidden="true">
+          <span class="material-symbols-outlined text-[20px] text-black" style="font-variation-settings: &#39;FILL&#39; 1;">soup_kitchen</span>
+        </div>
+        <div class="sticker-border sticker-shadow-card bg-sunshine-tint rounded-card p-md flex-1 flex flex-col gap-sm">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[20px] text-black" aria-hidden="true">tune</span>
+            <h2 class="font-title text-title-md text-black" data-design-text-token="title-md">Taste tweak</h2>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <p class="font-label text-label-lg text-black tabular-nums" data-design-text-token="label-lg">Sugar ¾ cup → ½ cup</p>
+            <p class="font-body text-body-md text-black/60" data-design-text-token="body-md">You prefer less sweet</p>
+          </div>
+          <div class="flex items-center gap-sm pt-xs">
+            <button id="apply-tweak-btn" type="button" onclick="applyTweak(this)" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-sunshine text-black rounded-pill min-h-[40px] px-lg py-xs font-label text-label-sm cursor-pointer">Apply</button>
+            <button type="button" class="sticker-btn sticker-border-sm bg-white text-black rounded-pill min-h-[40px] px-md py-xs font-label text-label-sm cursor-pointer">Not now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Result Card 2: Substitution Card (Lagoon tint) -->
+      <article class="flex items-end gap-sm">
+        <div class="w-9 shrink-0" aria-hidden="true"></div>
+        <div class="sticker-border sticker-shadow-card bg-lagoon-tint rounded-card p-md flex-1 flex flex-col gap-sm">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[20px] text-black" aria-hidden="true">swap_horiz</span>
+            <h2 class="font-title text-title-md text-black" data-design-text-token="title-md">Milk substitution</h2>
+          </div>
+          <p class="font-body text-body-md text-black text-pretty" data-design-text-token="body-md">
+            Milk powder + water, slightly less rich
+          </p>
+          <div>
+            <button type="button" onclick="useSub(this)" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-lagoon text-black rounded-pill min-h-[40px] px-lg py-xs font-label text-label-sm cursor-pointer">Use this</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Result Card 3: Photo-Check Card (Sea tint) -->
+      <article class="flex items-end gap-sm">
+        <div class="w-9 shrink-0" aria-hidden="true"></div>
+        <div data-component-id="card-photo-check-sea" class="sticker-border sticker-shadow-card bg-sea-tint rounded-card p-md flex-1 flex items-center gap-md">
+          <div class="sticker-border-sm bg-white rounded-input w-16 h-16 shrink-0 flex flex-col items-center justify-center gap-xs" aria-hidden="true">
+            <span class="material-symbols-outlined text-[26px] text-black" style="font-variation-settings: &#39;FILL&#39; 1;">skillet</span>
+            <span class="font-label text-label-sm text-black leading-none">Halwa</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-xs">
+            <div class="inline-flex items-center gap-xs bg-lagoon sticker-border-sm rounded-pill px-sm py-xs self-start">
+              <span class="material-symbols-outlined text-[16px] text-black" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-sm text-black leading-none" data-design-text-token="label-sm">On track</span>
+            </div>
+            <p class="font-body text-body-md text-black text-pretty" data-design-text-token="body-md">
+              Deep orange color looks great—keep stirring!
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Typing Indicator -->
+      <div class="flex items-center gap-sm">
+        <div class="sticker-border-sm bg-sunshine rounded-pill w-9 h-9 shrink-0 inline-flex items-center justify-center" aria-hidden="true">
+          <span class="material-symbols-outlined text-[20px] text-black" style="font-variation-settings: &#39;FILL&#39; 1;">soup_kitchen</span>
+        </div>
+        <div class="sticker-border-sm bg-lagoon-tint rounded-pill px-md py-xs inline-flex items-center gap-xs">
+          <span class="material-symbols-outlined text-[18px] text-black" aria-hidden="true">progress_activity</span>
+          <span class="font-label text-label-sm text-black" data-design-text-token="label-sm">Bowly is stirring…</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Input Bar -->
+    <footer class="mt-auto pt-xs">
+      <form onsubmit="handleSend(event)" class="sticker-border sticker-shadow-card bg-white rounded-card p-sm flex items-center gap-sm">
+        <button type="button" aria-label="Take or upload dish photo" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-lagoon-tint text-black rounded-pill w-11 h-11 shrink-0 inline-flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">photo_camera</span>
+        </button>
+
+        <input id="chat-input" type="text" placeholder="Ask Bowly anything…" aria-label="Ask Bowly anything" class="sticker-border-sm flex-1 min-w-0 bg-sand text-black rounded-input px-md py-sm font-body text-body-md placeholder:text-black/60 focus:outline-none focus:ring-0">
+
+        <button type="submit" aria-label="Send message" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-sunshine text-black rounded-pill w-11 h-11 shrink-0 inline-flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </footer>
+
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    function toggleTopLang() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      const en = document.getElementById('lang-en-label');
+      const hi = document.getElementById('lang-hi-label');
+      if (currentLang === 'en') {
+        en.className = 'font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black';
+        hi.className = 'font-label text-label-sm px-xs text-black/60';
+      } else {
+        hi.className = 'font-label text-label-sm bg-lagoon px-sm py-xs rounded-pill border-2 border-black';
+        en.className = 'font-label text-label-sm px-xs text-black/60';
+      }
+    }
+
+    function fillPrompt(text) {
+      const input = document.getElementById('chat-input');
+      input.value = text;
+      input.focus();
+    }
+
+    function applyTweak(btn) {
+      btn.textContent = 'Applied';
+      btn.classList.remove('bg-sunshine');
+      btn.classList.add('bg-lagoon');
+    }
+
+    function useSub(btn) {
+      btn.textContent = 'Selected';
+      btn.classList.remove('bg-lagoon');
+      btn.classList.add('bg-sunshine');
+    }
+
+    function handleSend(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      if (!input.value.trim()) return;
+      input.value = '';
+    }
+  </script>
+
+
+</body></html>

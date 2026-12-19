@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Old Bowl — Dadi said thoda sa…</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sunshine': '#FFDD00',
+        'lagoon': '#78C4C2',
+        'sand': '#FFF0BD',
+        'coral': '#F5800D',
+        'sea': '#528CDA',
+        'black': '#000000',
+        'white': '#FFFFFF',
+        'sunshine-tint': '#FFF199',
+        'lagoon-tint': '#C9E7E7',
+        'coral-tint': '#FBCC9E',
+        'sea-tint': '#BAD1F0',
+        'primary': '#FFDD00',
+        'on-primary': '#000000',
+        'secondary': '#78C4C2',
+        'on-secondary': '#000000',
+        'surface': '#FFF0BD',
+        'on-surface': '#000000',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#000000',
+        'accent-coral': '#F5800D',
+        'on-accent-coral': '#000000',
+        'accent-sea': '#528CDA',
+        'on-accent-sea': '#000000',
+        'outline': '#000000',
+      },
+      borderRadius: {
+        'badge': '12px',
+        'input': '16px',
+        'card': '20px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'screen-x': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Baloo 2"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Baloo 2"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'hindi-body': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sticker-border { border: 3px solid #000000 !important; }
+    .sticker-border-sm { border: 2px solid #000000 !important; }
+    .sticker-shadow-card { box-shadow: 4px 4px 0px #000000; }
+    .sticker-shadow-btn { box-shadow: 3px 3px 0px #000000; }
+    .sticker-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+  </style>
+</head>
+<body class="bg-sand text-black antialiased">
+  <div class="min-h-[884px] w-full max-w-[393px] mx-auto bg-sand flex flex-col justify-between px-screen-x py-lg gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar: Back Arrow, Title, EN | हि Toggle -->
+    <header class="flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-md min-w-0">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill w-[48px] h-[48px] shrink-0 inline-flex items-center justify-center transition-transform duration-press ease-press cursor-pointer">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-md" class="font-headline text-headline-md text-black leading-tight">Dadi said thoda sa…</h1>
+      </div>
+
+      <!-- Language Toggle Pill -->
+      <button id="lang-toggle" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="toggleTopLang()" aria-label="Switch language between English and Hindi" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill min-h-[48px] px-md py-xs inline-flex items-center gap-xs shrink-0 transition-transform duration-press ease-press cursor-pointer">
+        <span id="lang-en-label" class="font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black">EN</span>
+        <span id="lang-hi-label" class="font-label text-label-sm px-xs text-black/60">हि</span>
+      </button>
+    </header>
+
+    <!-- Step Dots: "2 of 3 sorted" -->
+    <section aria-label="Clarification progress" class="flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <!-- Completed: Lagoon + check -->
+        <span class="sticker-border-sm bg-lagoon rounded-pill w-8 h-8 inline-flex items-center justify-center" aria-label="Step 1 completed">
+          <span class="material-symbols-outlined text-[18px] text-black" aria-hidden="true">check</span>
+        </span>
+        <!-- Current: Sunshine -->
+        <span class="sticker-border bg-sunshine rounded-pill w-8 h-8 inline-flex items-center justify-center font-headline text-label-sm text-black" aria-current="step">2</span>
+        <!-- Pending: Outlined White -->
+        <span class="sticker-border-sm bg-white rounded-pill w-8 h-8 inline-flex items-center justify-center font-headline text-label-sm text-black/60">3</span>
+      </div>
+      <span class="font-headline text-title-md text-black" data-design-text-token="title-md">2 of 3 sorted</span>
+    </section>
+
+    <!-- Main White Uncertainty Card with Thinking Icon Peeking Over -->
+    <main class="flex-1 flex flex-col justify-between gap-lg pt-sm">
+      <div class="relative pt-md">
+        <!-- Peeking Thinking Icon Badge -->
+        <div class="sticker-border sticker-shadow-btn bg-sunshine rounded-pill w-12 h-12 flex items-center justify-center absolute -top-2 right-4 z-10" aria-hidden="true">
+          <span class="material-symbols-outlined text-[26px] text-black">psychology</span>
+        </div>
+
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="sticker-border sticker-shadow-card bg-white rounded-card p-lg flex flex-col gap-lg">
+          <!-- Question + Needs Input Status Badge -->
+          <header class="flex flex-col items-start gap-sm pr-xl">
+            <span class="sticker-border-sm bg-sunshine text-black rounded-pill px-md py-xs inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">front_hand</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Needs your input</span>
+            </span>
+            <h2 class="font-headline text-headline-md text-black leading-snug text-balance" data-design-text-token="headline-md">
+              Dadi said &#39;thoda sa&#39; sugar. How much did she add?
+            </h2>
+          </header>
+
+          <!-- Evidence Row: Play Button "Hear dadi" + Transcript Snippet -->
+          <div class="sticker-border-sm bg-sand rounded-card p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <button id="hear-btn" type="button" onclick="toggleAudio()" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-lagoon-tint text-black rounded-pill min-h-[48px] px-md py-xs inline-flex items-center gap-xs cursor-pointer transition-transform duration-press ease-press">
+                <span id="hear-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+                <span id="hear-text" class="font-label text-label-sm" data-design-text-token="label-sm">Hear dadi</span>
+              </button>
+              <span class="font-label text-label-sm text-black/60 tabular-nums" data-design-text-token="label-sm">0:34</span>
+            </div>
+            <p class="font-body text-body-md text-black italic" data-design-text-token="body-md">
+              &#34;…bas thoda sa cheeni daal do, zyada meetha nahi…&#34;
+            </p>
+          </div>
+
+          <!-- Answer Chips -->
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-sm text-black/60" data-design-text-token="label-sm">Pick an amount</span>
+            <div class="flex flex-wrap gap-sm" role="group" aria-label="Suggested sugar amounts">
+              <button type="button" data-chip-option aria-pressed="true" onclick="selectAmountChip(this)" class="sticker-btn sticker-border sticker-shadow-btn bg-lagoon text-black rounded-pill min-h-[48px] px-lg py-sm inline-flex items-center gap-xs cursor-pointer transition-transform duration-press ease-press">
+                <span class="material-symbols-outlined text-[18px]" data-chip-check aria-hidden="true">check</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">½ cup</span>
+              </button>
+
+              <button type="button" data-chip-option aria-pressed="false" onclick="selectAmountChip(this)" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill min-h-[48px] px-lg py-sm inline-flex items-center gap-xs cursor-pointer transition-transform duration-press ease-press">
+                <span class="material-symbols-outlined text-[18px] hidden" data-chip-check aria-hidden="true">check</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">¾ cup</span>
+              </button>
+
+              <button type="button" data-chip-option aria-pressed="false" onclick="selectAmountChip(this)" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill min-h-[48px] px-lg py-sm inline-flex items-center gap-xs cursor-pointer transition-transform duration-press ease-press">
+                <span class="material-symbols-outlined text-[18px] hidden" data-chip-check aria-hidden="true">check</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Keep &#39;to taste&#39;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Amount Input + Unit Picker -->
+          <div class="flex flex-col gap-xs">
+            <label for="custom-amount" class="font-label text-label-sm text-black/60" data-design-text-token="label-sm">Or enter custom amount</label>
+            <div class="grid grid-cols-3 gap-sm">
+              <input id="custom-amount" type="text" inputmode="decimal" placeholder="Amount" class="col-span-2 sticker-border bg-white text-black placeholder:text-black/60 rounded-input min-h-[48px] px-md py-sm font-body text-body-md focus:outline-none focus:ring-0">
+              <label for="unit-picker" class="sr-only">Unit</label>
+              <select id="unit-picker" class="sticker-border bg-white text-black rounded-input min-h-[48px] px-md py-sm font-label text-label-lg focus:outline-none focus:ring-0">
+                <option value="cup">cup</option>
+                <option value="tbsp">tbsp</option>
+                <option value="tsp">tsp</option>
+              </select>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Actions: Ghost Skip + Sunshine Next -->
+      <footer class="grid grid-cols-2 gap-md pb-xs">
+        <!-- COMPONENT: button-ghost -->
+        <button data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" type="button" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill min-h-[52px] px-lg py-md inline-flex items-center justify-center gap-xs transition-transform duration-press ease-press cursor-pointer">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Skip</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="sticker-btn sticker-border sticker-shadow-btn bg-sunshine text-black rounded-pill min-h-[52px] px-lg py-md inline-flex items-center justify-center gap-xs transition-transform duration-press ease-press cursor-pointer">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Save &amp; Next</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </footer>
+    </main>
+
+  </div>
+
+  <script>
+    let currentTopLang = 'en';
+    function toggleTopLang() {
+      const enLabel = document.getElementById('lang-en-label');
+      const hiLabel = document.getElementById('lang-hi-label');
+      if (currentTopLang === 'en') {
+        currentTopLang = 'hi';
+        enLabel.className = 'font-label text-label-sm px-xs text-black/60';
+        hiLabel.className = 'font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black';
+      } else {
+        currentTopLang = 'en';
+        enLabel.className = 'font-label text-label-sm bg-sunshine px-sm py-xs rounded-pill border-2 border-black';
+        hiLabel.className = 'font-label text-label-sm px-xs text-black/60';
+      }
+    }
+
+    let isPlaying = false;
+    function toggleAudio() {
+      isPlaying = !isPlaying;
+      document.getElementById('hear-icon').textContent = isPlaying ? 'pause' : 'play_arrow';
+      document.getElementById('hear-text').textContent = isPlaying ? 'Playing…' : 'Hear dadi';
+    }
+
+    function selectAmountChip(el) {
+      const chips = document.querySelectorAll('[data-chip-option]');
+      chips.forEach((chip) => {
+        chip.classList.remove('bg-lagoon');
+        chip.classList.add('bg-white');
+        chip.setAttribute('aria-pressed', 'false');
+        const check = chip.querySelector('[data-chip-check]');
+        if (check) check.classList.add('hidden');
+      });
+      el.classList.remove('bg-white');
+      el.classList.add('bg-lagoon');
+      el.setAttribute('aria-pressed', 'true');
+      const activeCheck = el.querySelector('[data-chip-check]');
+      if (activeCheck) activeCheck.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

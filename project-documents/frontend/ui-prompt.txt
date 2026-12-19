@@ -1,0 +1,53 @@
+Design a mobile app called "Old Bowl" (tagline: "Preserving Traditions, One Recipe at a Time"). It turns a grandmother's (dadi's) spoken cooking commentary into a recipe a first-time cook can follow, in English and Hindi. Mobile, portrait, 393x852.
+
+STYLE: a cheerful, cartoon-inspired sticker-book / scrapbook look. Thick black outlines, rounded shapes, sticker-like cards with HARD OFFSET BLACK SHADOWS (no blur), flat bright fills, hand-drawn cartoon food illustrations. Playful, colorful, friendly, never corporate. Mascot: "Bowly", a round old steel bowl with a smiling face, orange cheeks and a yellow spoon "hat".
+
+COLOR PALETTE - use ONLY these colors:
+- Sunshine #FFDD00 (primary: main buttons, current step, key highlights)
+- Lagoon #78C4C2 (secondary buttons, selected chips, success)
+- Sand #FFF0BD (default app background)
+- Coral #F5800D (accent: special cards, errors with a warning icon)
+- Sea #528CDA (accent: info highlights, video/mismatch cards)
+- Black #000000 (all text, outlines, shadows)
+- White #FFFFFF (card surfaces and input fills)
+Pastel card tints are allowed (the palette color at 40% over white): Sunshine tint #FFF199, Lagoon tint #C9E7E7, Coral tint #FBCC9E, Sea tint #BAD1F0.
+
+COLOR RULES: Background is Sand on every screen, except Welcome (flat Sunshine) and Processing (flat Lagoon). ALL text is Black. Never put white text on any colored fill. No gradients, no glassmorphism, flat fills only. Show at most 3 accent hues on one screen. Secondary text is Black at 60% opacity, only on White, Sand or tints.
+
+SHAPES: 3px black outline on cards, buttons, chips and inputs (2px on small badges). Hard offset shadow: 4px right/4px down on cards, 3px/3px on buttons and chips. Corner radius: 20 on cards, fully rounded pill on buttons and chips, 16 on inputs. Decorative stickers (badges, cue stickers, some cards) may tilt about 1.5 degrees; never tilt text-heavy content.
+
+TYPOGRAPHY: Baloo 2 (bold, rounded) for headings, titles, numbers and quantities. Nunito for English body text, 16sp. Noto Sans Devanagari for Hindi body text. Large clear hierarchy with generous spacing (screen padding 20, spacing 8/12/16/24). All touch targets at least 48dp.
+
+COMPONENTS: pill buttons (Sunshine primary, Lagoon secondary, Coral accent, White ghost) with bold black labels; selectable chips (White unselected, Lagoon selected); white rounded inputs with black outline; thick outlined progress bar with Sunshine fill; a bottom nav bar with 3 items: "My Bowl", a large round Sunshine centre "Add" button, and "Settings"; a language toggle pill "EN | हि" in the top bar of every screen except Welcome. Status always uses icon + text, never color alone (success = Lagoon + check, needs input = Sunshine + hand icon, error = Coral + warning icon, info = Sea tint + info icon).
+
+VOICE: warm and funny, sprinkled with Hindi words (thoda sa, shabaash, namaste). No gamification (no points, badges, levels or streaks).
+
+S01: Welcome / Language
+    Screen: Welcome / Language. Flat full-bleed Sunshine (#FFDD00) background. Large cartoon cooking illustration at the top with Bowly the bowl mascot, a kadhai, carrots, a ghee jar and a milk glass. Title "Old Bowl" in huge Baloo 2 and the tagline below. Two colourful intro cards (Lagoon tint and Coral tint) with short lines: "Record dadi cooking" and "We write it down, you cook it". Two big language-choice pill buttons: "English" and "हिन्दी". A bold "Next" button at the bottom. No bottom nav.
+
+S02: Home, "My Bowl" (generate two variants: empty and with recipes)
+    Screen: Home "My Bowl". Sand background. Top bar: greeting "Namaste! What's cooking today?" with Bowly, and the EN | हि toggle. Show a list of 3 tilted recipe sticker cards cycling Sunshine tint, Lagoon tint and Coral tint, each with a cartoon food thumbnail, a title (e.g. "Dadi's Gajar ka Halwa"), and a status badge: "Ready" (Lagoon + check), "Needs your input" (Sunshine + hand icon), "Cooking up…" (with a small progress indicator). A floating Coral-tint "Mix recipes" chip. Bottom nav with the big Sunshine centre Add button. ALSO design the empty state: a sleepy Bowly with an empty bowl illustration, text "Your bowl is empty. Let's add dadi's first recipe!" and a big Sunshine "Add dadi's recipe" button.
+
+S03: Add Recipe
+    Screen: Add Recipe. Sand background, top bar with back arrow, title "Add a recipe", EN | हि toggle. Centre: a large round Coral record button with a microphone cartoon icon, black outline and hard shadow, a recording timer under it, and a playful outlined waveform of bars alternating Sunshine and Lagoon. Below: a White upload card with a Lagoon-tint highlight, "or upload audio" with a file icon. A language selector (English / Hindi chips), an optional title input "Recipe name (optional)", and a big Sunshine "Cook it up!" button. Use only Coral, Sunshine and Lagoon as accents.
+
+S04: Processing
+    Screen: Processing "Cooking up your recipe". Flat full-bleed Lagoon (#78C4C2) background. Centre: a cartoon cooking scene with Bowly stirring a kadhai while carrots toss in the air. Current stage label in big Baloo 2, e.g. "Listening to dadi…", with a thick outlined progress bar (Sunshine fill) at about 35%. Small row of the six stages with icons: Cleaning the kitchen noise, Listening to dadi, Reading the recipe, Spotting the "thoda sa"s, Translating, Plating up (done = check, current = highlighted, upcoming = outlined). Footer text "You can leave, we'll keep cooking" and a ghost "Go Home" button.
+
+S05: Review
+    Screen: Review "Dadi said thoda sa…". Sand background. Top: step dots "2 of 3 sorted" (completed = Lagoon + check, current = Sunshine, pending = outlined). One large White uncertainty card with a bold outline: question "Dadi said 'thoda sa' sugar. How much did she add?", an evidence row with a play button "▶ Hear dadi" and a short transcript snippet, answer chips ("½ cup", "¾ cup", "Keep 'to taste'"), a custom amount input with a unit picker, and a ghost "Skip" button. Bowly with a thinking expression peeks over the card. Also design a VIDEO MISMATCH variant: Sea-tint card with a video frame thumbnail, text "Dadi said 3 tbsp butter, but the video looks like about 2. Which one?", and chips "Audio: 3 tbsp", "Video: ~2 tbsp", "My own".
+
+S06: Recipe Detail (generate Ingredients tab first, then Steps and Original)
+    Screen: Recipe Detail. Sand background. Header card tinted Sunshine tint with the title "Dadi's Gajar ka Halwa", EN | हि toggle, a "⋯" menu, a servings stepper (round − / + buttons with a big rolling number, 4) with a small "assumed" pill badge and an "Edit baseline" link, and two buttons: Sunshine "Start cooking" and Lagoon "Ask Bowly". Pill-shaped segmented tabs: Ingredients | Steps | Original. INGREDIENTS tab: checklist tiles (checkbox, name, quantity in chunky Baloo 2, pencil icon): "Carrots, grated 1 kg", "Ghee 3 tbsp", "Milk 1 l", "Sugar" with a yellow-tint pill "🤏 adjust to taste", "Cardamom", "Nuts 1 handful"; ticked rows get a Lagoon fill. A Sunshine banner "1 item needs your input". STEPS tab: numbered step cards, each with ingredient chips, a play-segment button, and a tilted cue sticker only on steps with a cue (e.g. "👀 Keep sautéing until the carrots turn a deeper orange and the raw smell is gone").
+
+S07: Cook Mode
+    Screen: Cook Mode. Highest readability. Sand background, minimal chrome, exit button top-left. Current step in a big Sunshine card with very large Black Baloo 2 text "Add the grated carrots and sauté.", a tilted cue sticker below it, small cartoon kadhai illustration kept away from the text. Previous / Next round buttons, "Replay this step", an audio playback bar with time, a captions strip, an "Ask Bowly" button and an ingredient checklist drawer handle at the bottom. Coral-tint accent used for the Cook Mode label.
+
+S08: Ask Bowly (Chat)
+    Screen: Chat "Ask Bowly". Sand background, Bowly avatar in the header. Message bubbles: user in Sunshine tint, Bowly in Lagoon tint with a mascot avatar. Bowly's greeting, then quick-reply chips: "Make it less sweet", "I don't have an ingredient", "Check my dish 📸", "Why this step?". Show three result cards: a "Taste tweak" card in Sunshine tint listing changes "Sugar ¾ cup → ½ cup, You prefer less sweet" with "Apply" (Sunshine) and "Not now" (ghost) buttons; a substitution card in Lagoon tint ("Milk powder + water, slightly less rich" + "Use this"); a photo-check card in Sea tint with a dish photo thumbnail and "✅ On track". Input bar with a camera button and text field, and the typing indicator "Bowly is stirring…".
+
+S09: Mix Two Recipes
+    Screen: Mix Two Recipes. Sand background. Two illustrated recipe cards (with check marks when selected) visually merging into one colourful result card in Coral and Sea tints. Optional taste preferences input, a big "Mix it!" button. Result preview with a "How we mixed it" summary ("Takes the carrot-sautéing method from Dadi's halwa and the milk base from Nani's kheer; sugar reduced to ½ cup") and an editable ingredient list with − / + steppers, plus a "Save" button.
+
+S10: Settings
+    Screen: Settings. Sand background. White setting tiles with Sunshine and Lagoon highlights: Language selector (English / हिन्दी pills); Taste preferences with a free-text input, a sweetness slider with 🍬 at the end, a spice slider with 🌶️ at the end, and an "Avoid" tag input (e.g. peanuts); "About Old Bowl" tile with the tagline and Bowly. Bottom nav with Settings active.

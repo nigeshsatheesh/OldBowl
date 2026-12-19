@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Old Bowl — Cook Mode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sunshine': '#FFDD00',
+        'lagoon': '#78C4C2',
+        'sand': '#FFF0BD',
+        'coral': '#F5800D',
+        'sea': '#528CDA',
+        'black': '#000000',
+        'white': '#FFFFFF',
+        'sunshine-tint': '#FFF199',
+        'lagoon-tint': '#C9E7E7',
+        'coral-tint': '#FBCC9E',
+        'sea-tint': '#BAD1F0',
+        'primary': '#FFDD00',
+        'on-primary': '#000000',
+        'secondary': '#78C4C2',
+        'on-secondary': '#000000',
+        'surface': '#FFF0BD',
+        'on-surface': '#000000',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#000000',
+        'accent-coral': '#F5800D',
+        'on-accent-coral': '#000000',
+        'accent-sea': '#528CDA',
+        'on-accent-sea': '#000000',
+        'outline': '#000000',
+      },
+      borderRadius: {
+        'badge': '12px',
+        'input': '16px',
+        'card': '20px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'screen-x': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Baloo 2"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Baloo 2"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'hindi-body': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sticker-border { border: 3px solid #000000 !important; }
+    .sticker-border-sm { border: 2px solid #000000 !important; }
+    .sticker-shadow-card { box-shadow: 4px 4px 0px #000000; }
+    .sticker-shadow-btn { box-shadow: 3px 3px 0px #000000; }
+    .sticker-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+    .tilt-left { transform: rotate(-1.5deg); }
+    .tilt-right { transform: rotate(1.5deg); }
+  </style>
+</head>
+<body class="bg-sand text-black antialiased">
+  <div class="min-h-[884px] w-full max-w-[393px] mx-auto bg-sand flex flex-col px-screen-x py-lg gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Minimal Top Chrome: Exit Button, Coral-Tint Cook Mode Label, Step Counter -->
+    <header class="flex items-center justify-between gap-sm">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Exit Cook Mode" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill w-12 h-12 shrink-0 inline-flex items-center justify-center transition-transform duration-press ease-press cursor-pointer">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">close</span>
+      </button>
+
+      <div data-component-id="chip-cook-mode" data-component-type="chip" data-component-variant="accent" class="sticker-border-sm bg-coral-tint text-black rounded-pill px-md py-xs inline-flex items-center gap-xs shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">skillet</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Cook Mode</span>
+      </div>
+
+      <div class="sticker-border-sm bg-white text-black rounded-pill px-md py-xs shrink-0">
+        <span id="step-counter" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Step 2 / 4</span>
+      </div>
+    </header>
+
+    <!-- Main Step Focus Card (Big Sunshine Card) -->
+    <main class="flex-1 flex flex-col gap-lg">
+      <section aria-label="Current cooking step" class="sticker-border sticker-shadow-card bg-sunshine rounded-card p-xl flex flex-col gap-lg">
+        <div class="flex items-start justify-between gap-md">
+          <span class="sticker-border-sm bg-white text-black rounded-pill px-md py-xs font-label text-label-sm" data-design-text-token="label-sm">Dadi&#39;s Gajar ka Halwa</span>
+
+          <!-- Small Kadhai Icon Sticker Kept Away From Text -->
+          <div class="sticker-border-sm sticker-shadow-btn bg-coral-tint rounded-card w-12 h-12 shrink-0 inline-flex items-center justify-center tilt-right" aria-hidden="true">
+            <span class="material-symbols-outlined text-[28px] text-black" style="font-variation-settings: &#39;FILL&#39; 1;">soup_kitchen</span>
+          </div>
+        </div>
+
+        <h1 id="step-instruction" data-component-id="typography-display-mobile" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-black leading-tight text-balance">Add the grated carrots and sauté.</h1>
+
+        <!-- Tilted Cue Sticker -->
+        <div id="step-cue-sticker" class="sticker-border sticker-shadow-btn bg-white rounded-card p-md tilt-left flex items-start gap-sm">
+          <span class="material-symbols-outlined text-[22px] text-black shrink-0" aria-hidden="true">visibility</span>
+          <p id="step-cue-text" class="font-body text-body-md text-black text-pretty" data-design-text-token="body-md">
+            Keep sautéing until the carrots turn a deeper orange and the raw smell is gone.
+          </p>
+        </div>
+      </section>
+
+      <!-- Previous / Replay This Step / Next Controls -->
+      <section aria-label="Step navigation" class="flex items-center justify-between gap-md">
+        <button id="prev-step-btn" type="button" onclick="changeStep(-1)" aria-label="Previous step" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill w-14 h-14 shrink-0 inline-flex items-center justify-center transition-transform duration-press ease-press cursor-pointer">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <button id="replay-step-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="replayStep()" class="sticker-btn sticker-border sticker-shadow-btn bg-lagoon text-black rounded-pill min-h-[56px] flex-1 px-md py-sm inline-flex items-center justify-center gap-xs transition-transform duration-press ease-press cursor-pointer">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">replay</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Replay this step</span>
+        </button>
+
+        <button id="next-step-btn" type="button" onclick="changeStep(1)" aria-label="Next step" class="sticker-btn sticker-border sticker-shadow-btn bg-white text-black rounded-pill w-14 h-14 shrink-0 inline-flex items-center justify-center transition-transform duration-press ease-press cursor-pointer">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </section>
+
+      <!-- Audio Playback Bar + Captions Strip -->
+      <section aria-label="Dadi&#39;s voice guidance" class="sticker-border sticker-shadow-card bg-white rounded-card p-md flex flex-col gap-md">
+        <div class="flex items-center gap-md">
+          <button id="audio-play-btn" type="button" onclick="togglePlayback()" aria-label="Play or pause dadi&#39;s audio" class="sticker-btn sticker-border-sm sticker-shadow-btn bg-sunshine text-black rounded-pill w-11 h-11 shrink-0 inline-flex items-center justify-center transition-transform duration-press ease-press cursor-pointer">
+            <span id="audio-play-icon" class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+          </button>
+
+          <div class="flex-1 flex flex-col gap-xs">
+            <div class="w-full h-3 bg-sand sticker-border-sm rounded-pill overflow-hidden">
+              <div id="audio-progress" class="h-full bg-lagoon w-2/5 border-r-2 border-black"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-black/60" data-design-text-token="label-sm">Dadi&#39;s voice</span>
+              <span id="audio-time" class="font-label text-label-sm text-black tabular-nums" data-design-text-token="label-sm">00:18 / 00:45</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Captions Strip -->
+        <div class="sticker-border-sm bg-lagoon-tint rounded-input px-md py-sm flex items-start gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-black shrink-0 mt-0.5" aria-hidden="true">subtitles</span>
+          <p id="caption-text" class="font-body text-body-md text-black text-pretty" data-design-text-token="body-md">
+            &#34;Ab ismein kaddukas ki hui gajar daal ke achhe se bhuno…&#34;
+          </p>
+        </div>
+      </section>
+
+      <!-- Ask Bowly Action -->
+      <button type="button" class="sticker-btn sticker-border sticker-shadow-btn bg-lagoon text-black rounded-pill min-h-[48px] w-full px-lg py-sm inline-flex items-center justify-center gap-xs transition-transform duration-press ease-press cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat_bubble</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Ask Bowly</span>
+      </button>
+    </main>
+
+    <!-- Ingredient Checklist Drawer Handle -->
+    <footer class="mt-auto">
+      <div class="sticker-border sticker-shadow-card bg-white rounded-card p-md flex flex-col gap-md">
+        <button id="drawer-toggle-btn" type="button" onclick="toggleIngredientsDrawer()" aria-expanded="false" aria-controls="step-ingredients-list" class="w-full flex flex-col gap-sm text-left cursor-pointer">
+          <span class="w-12 h-1.5 bg-black rounded-pill mx-auto" aria-hidden="true"></span>
+          <span class="flex items-center justify-between gap-sm w-full">
+            <span class="inline-flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[22px] text-black" aria-hidden="true">checklist</span>
+              <span class="font-title text-title-md text-black" data-design-text-token="title-md">Ingredients for this step (2)</span>
+            </span>
+            <span id="drawer-chevron" class="material-symbols-outlined text-[24px] text-black" aria-hidden="true">expand_less</span>
+          </span>
+        </button>
+
+        <ul id="step-ingredients-list" hidden class="flex flex-col gap-sm pt-xs border-t-2 border-black">
+          <li class="flex items-center justify-between gap-sm py-xs">
+            <span class="font-body text-body-md text-black" data-design-text-token="body-md">Carrots, grated</span>
+            <span class="font-display text-title-md text-black tabular-nums" data-design-text-token="title-md">1 kg</span>
+          </li>
+          <li class="flex items-center justify-between gap-sm py-xs">
+            <span class="font-body text-body-md text-black" data-design-text-token="body-md">Ghee</span>
+            <span class="font-display text-title-md text-black tabular-nums" data-design-text-token="title-md">3 tbsp</span>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const steps = [
+      {
+        instruction: "Warm 3 tbsp ghee in a heavy kadhai.",
+        cue: "Wait until the ghee melts completely and shimmers lightly.",
+        caption: "\"Sabse pehle kadhai mein ghee garam karo…\"",
+        time: "00:08 / 00:22",
+        progress: "w-1/3"
+      },
+      {
+        instruction: "Add the grated carrots and sauté.",
+        cue: "Keep sautéing until the carrots turn a deeper orange and the raw smell is gone.",
+        caption: "\"Ab ismein kaddukas ki hui gajar daal ke achhe se bhuno…\"",
+        time: "00:18 / 00:45",
+        progress: "w-2/5"
+      },
+      {
+        instruction: "Pour in 1 litre milk and simmer.",
+        cue: "Stir every few minutes so the milk does not stick to the bottom.",
+        caption: "\"Ab doodh daal ke dheemi aanch par pakne do…\"",
+        time: "00:12 / 00:38",
+        progress: "w-1/4"
+      },
+      {
+        instruction: "Stir in sugar, cardamom, and nuts.",
+        cue: "Cook until the halwa pulls away from the sides of the kadhai.",
+        caption: "\"Cheeni, elaichi aur kaju-badam daal ke mila lo…\"",
+        time: "00:24 / 00:40",
+        progress: "w-3/5"
+      }
+    ];
+
+    let currentIndex = 1;
+    let isPlaying = true;
+
+    function renderStep() {
+      const step = steps[currentIndex];
+      document.getElementById('step-counter').textContent = `Step ${currentIndex + 1} / ${steps.length}`;
+      document.getElementById('step-instruction').textContent = step.instruction;
+      document.getElementById('step-cue-text').textContent = step.cue;
+      document.getElementById('caption-text').textContent = step.caption;
+      document.getElementById('audio-time').textContent = step.time;
+      const bar = document.getElementById('audio-progress');
+      bar.className = `h-full bg-lagoon border-r-2 border-black ${step.progress}`;
+    }
+
+    function changeStep(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < steps.length) {
+        currentIndex = next;
+        renderStep();
+      }
+    }
+
+    function replayStep() {
+      isPlaying = true;
+      document.getElementById('audio-play-icon').textContent = 'pause';
+      renderStep();
+    }
+
+    function togglePlayback() {
+      isPlaying = !isPlaying;
+      document.getElementById('audio-play-icon').textContent = isPlaying ? 'pause' : 'play_arrow';
+    }
+
+    function toggleIngredientsDrawer() {
+      const list = document.getElementById('step-ingredients-list');
+      const btn = document.getElementById('drawer-toggle-btn');
+      const chevron = document.getElementById('drawer-chevron');
+      const isHidden = list.hasAttribute('hidden');
+      if (isHidden) {
+        list.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        chevron.textContent = 'expand_more';
+      } else {
+        list.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        chevron.textContent = 'expand_less';
+      }
+    }
+  </script>
+
+
+</body></html>

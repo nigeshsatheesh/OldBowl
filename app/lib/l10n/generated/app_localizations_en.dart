@@ -1,0 +1,354 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Old Bowl';
+
+  @override
+  String get languageToggleLabel => 'Language';
+
+  @override
+  String get englishLanguage => 'English';
+
+  @override
+  String get hindiLanguage => 'Hindi';
+
+  @override
+  String get homePlaceholderTitle => 'Namaste! What\'s cooking today?';
+
+  @override
+  String get homePlaceholderMessage =>
+      'Your bowl is ready for dadi\'s recipes.';
+
+  @override
+  String get welcomeLogo => 'OLD\nBOWL';
+
+  @override
+  String get welcomeTagline => 'Preserving Traditions, One Recipe at a Time';
+
+  @override
+  String get welcomeRecordCard => 'Record dadi cooking';
+
+  @override
+  String get welcomeCookCard => 'We write it down, you cook it';
+
+  @override
+  String get welcomeEnglishChoice => 'English';
+
+  @override
+  String get welcomeHindiChoice => 'हिन्दी';
+
+  @override
+  String get welcomeNext => 'Next →';
+
+  @override
+  String get placeholderTitle => 'Welcome to Old Bowl!';
+
+  @override
+  String get placeholderMessage => 'Your family\'s recipes, remembered.';
+
+  @override
+  String sortedProgress(int completed, int total) {
+    return '$completed of $total sorted';
+  }
+
+  @override
+  String stageProgressPending(int step) {
+    return 'Step $step, pending';
+  }
+
+  @override
+  String stageProgressCurrent(int step) {
+    return 'Step $step, current';
+  }
+
+  @override
+  String stageProgressCompleted(int step) {
+    return 'Step $step, completed';
+  }
+
+  @override
+  String get feedbackSuccess => 'Success';
+
+  @override
+  String get feedbackWarning => 'Needs your attention';
+
+  @override
+  String get feedbackError => 'Something went wrong';
+
+  @override
+  String get feedbackInfo => 'Information';
+
+  @override
+  String get closeLabel => 'Close';
+
+  @override
+  String get adjustToTaste => 'Adjust to taste';
+
+  @override
+  String get assumed => 'assumed';
+
+  @override
+  String get editBaseline => 'Edit baseline';
+
+  @override
+  String approximateQuantity(String quantity) {
+    return 'about $quantity';
+  }
+
+  @override
+  String get toTaste => 'to taste';
+
+  @override
+  String get unitTsp => 'tsp';
+
+  @override
+  String get unitTbsp => 'tbsp';
+
+  @override
+  String get unitCup => 'cup';
+
+  @override
+  String get unitMl => 'ml';
+
+  @override
+  String get unitL => 'l';
+
+  @override
+  String get unitG => 'g';
+
+  @override
+  String get unitKg => 'kg';
+
+  @override
+  String get unitPiece => 'piece';
+
+  @override
+  String get unitPinch => 'pinch';
+
+  @override
+  String get unitHandful => 'handful';
+
+  @override
+  String get unitOther => 'unit';
+
+  @override
+  String get increaseServings => 'Increase servings';
+
+  @override
+  String get decreaseServings => 'Decrease servings';
+
+  @override
+  String get editIngredient => 'Edit ingredient';
+
+  @override
+  String markIngredientComplete(String name) {
+    return 'Mark $name complete';
+  }
+
+  @override
+  String markIngredientIncomplete(String name) {
+    return 'Mark $name incomplete';
+  }
+
+  @override
+  String get recipeReady => 'Ready';
+
+  @override
+  String get recipeNeedsInput => 'Needs your input';
+
+  @override
+  String get recipeCooking => 'Cooking up';
+
+  @override
+  String get recipeFailed => 'Failed';
+
+  @override
+  String get navMyBowl => 'My Bowl';
+
+  @override
+  String get navAdd => 'Add';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get openGallery => 'Open widget gallery';
+
+  @override
+  String get galleryTitle => 'Widget gallery';
+
+  @override
+  String get galleryTextScale => 'Text size';
+
+  @override
+  String get galleryButtons => 'BowlyButton';
+
+  @override
+  String get galleryCards => 'StickerCard and RecipeCard';
+
+  @override
+  String get galleryChips => 'PopChip';
+
+  @override
+  String get galleryInputs => 'BowlyInput';
+
+  @override
+  String get galleryProgress => 'BowlyProgress and StageProgress';
+
+  @override
+  String get galleryFeedback => 'BowlyToast and BowlyDialog';
+
+  @override
+  String get galleryNavigation => 'BowlyNavBar';
+
+  @override
+  String get galleryQuantities => 'QuantityText and VagueBadge';
+
+  @override
+  String get galleryBadges => 'AssumedBadge';
+
+  @override
+  String get galleryServings => 'ServingsStepper';
+
+  @override
+  String get galleryChecklist => 'ChecklistTile';
+
+  @override
+  String get galleryCues => 'CueSticker';
+
+  @override
+  String get galleryRecipes => 'RecipeCard statuses';
+
+  @override
+  String get galleryEmptyState => 'EmptyState';
+
+  @override
+  String get galleryUncertainty => 'UncertaintyCard';
+
+  @override
+  String get galleryChat => 'ChatBubble';
+
+  @override
+  String get galleryPrimary => 'Primary';
+
+  @override
+  String get gallerySecondary => 'Secondary';
+
+  @override
+  String get galleryAccent => 'Accent';
+
+  @override
+  String get galleryGhost => 'Ghost';
+
+  @override
+  String get galleryDisabled => 'Disabled';
+
+  @override
+  String get galleryCardLabel => 'A little kitchen joy';
+
+  @override
+  String get galleryUnselected => 'Unselected';
+
+  @override
+  String get gallerySelected => 'Selected';
+
+  @override
+  String get galleryInputHint => 'Add a note';
+
+  @override
+  String get galleryInputError => 'Please check this detail.';
+
+  @override
+  String get galleryStage => 'Listening to dadi…';
+
+  @override
+  String get galleryDialogMessage => 'A small preview of this feedback dialog.';
+
+  @override
+  String get playEvidence => 'Hear dadi';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get customAmountHint => 'Enter an amount';
+
+  @override
+  String get galleryUncertaintyQuestion =>
+      'Dadi said “thoda sa”. How much was it?';
+
+  @override
+  String get galleryOptionHalfCup => '½ cup';
+
+  @override
+  String get galleryOptionThreeQuarterCup => '¾ cup';
+
+  @override
+  String get galleryOptionTaste => 'Keep to taste';
+
+  @override
+  String get galleryMismatchQuestion =>
+      'Dadi said 3 tbsp, but the video looks like about 2. Which one?';
+
+  @override
+  String get galleryMismatchAudio => '3 tbsp (audio)';
+
+  @override
+  String get galleryMismatchVideo => '2 tbsp (video)';
+
+  @override
+  String get galleryFrameLabel => 'Video frame';
+
+  @override
+  String get galleryQuantityName => 'Sugar';
+
+  @override
+  String get galleryCueVisual => 'Look for a deeper orange colour.';
+
+  @override
+  String get galleryCueTime => 'Let it simmer for five minutes.';
+
+  @override
+  String get galleryRecipeTitle => 'Dadi’s gajar halwa';
+
+  @override
+  String get galleryEmptyHeadline =>
+      'Your bowl is empty. Let’s add dadi’s first recipe!';
+
+  @override
+  String get galleryEmptyAction => 'Add a recipe';
+
+  @override
+  String get galleryChatUser => 'Can I make it less sweet?';
+
+  @override
+  String get galleryChatBowly =>
+      'Of course! Add a little less sugar, thoda sa at a time.';
+
+  @override
+  String get gallerySaved => 'Saved';
+
+  @override
+  String get galleryEditApplied => 'Edit action selected';
+
+  @override
+  String get backLabel => 'Back';
+
+  @override
+  String get galleryToastMessage => 'Shabaash! Your recipe is ready.';
+
+  @override
+  String get galleryCarrots => 'Carrots';
+
+  @override
+  String get galleryMilk => 'Milk';
+}
