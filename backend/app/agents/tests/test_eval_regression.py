@@ -405,3 +405,35 @@ def test_t44_eval_cli_runs_on_json_files(tmp_path: Path, capsys) -> None:
     out = capsys.readouterr().out
     assert code == 0
     assert "PASS" in out
+
+
+def test_t44_fraction_label_consistency() -> None:
+    import pytest
+
+    fixture_path = (
+        Path(__file__).resolve().parents[4]
+        / "fixtures"
+        / "output_recipe.json"
+    )
+
+    if not fixture_path.exists():
+        pytest.skip("Recipe fixture pending branch integration")
+
+    recipe = json.loads(
+        fixture_path.read_text(encoding="utf-8")
+    )
+
+    uncertainty = next(
+        u for u in recipe["uncertainties"]
+        if u["id"] == "unc_3"
+    )
+
+    option = next(
+        o for o in uncertainty["options"]
+        if o["id"] == "opt_2"
+    )
+
+    assert option["value"]["value"] == 0.33
+    assert option["value"]["unit"] == "cup"
+    assert option["label"]["en"] == "⅓ cup"
+    assert option["label"]["hi"] == "⅓ कप"
