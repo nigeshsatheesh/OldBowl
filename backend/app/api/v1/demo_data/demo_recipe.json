@@ -1,0 +1,213 @@
+﻿{
+  "id": "demo-gajar-halwa-001",
+  "device_id": "550e8400-e29b-41d4-a716-446655440000",
+  "kind": "recorded",
+  "parent_recipe_ids": [],
+  "status": "needs_review",
+  "title": {
+    "en": "Gajar Ka Halwa",
+    "hi": "गाजर का हलवा"
+  },
+  "summary": {
+    "en": "A traditional Indian carrot dessert cooked with milk, ghee, sugar, cardamom and nuts.",
+    "hi": "दूध, घी, चीनी, इलायची और मेवों से बनी पारंपरिक भारतीय गाजर की मिठाई।"
+  },
+  "source_language": "hi",
+  "display_language": "en",
+  "base_servings": 4,
+  "base_servings_assumed": true,
+  "media": null,
+  "transcript": null,
+  "ingredients": [
+    {
+      "id": "carrots",
+      "name": {"en": "Carrots", "hi": "गाजर"},
+      "quantity": {"value": 1, "unit": "kg", "qualifier": "exact", "source": "audio"},
+      "raw_phrase": "एक किलो गाजर",
+      "note": null,
+      "timestamp_s": null,
+      "optional": false,
+      "uncertainty_ids": []
+    },
+    {
+      "id": "ghee",
+      "name": {"en": "Ghee", "hi": "घी"},
+      "quantity": {"value": 3, "unit": "tbsp", "qualifier": "exact", "source": "audio"},
+      "raw_phrase": "तीन चम्मच घी",
+      "note": null,
+      "timestamp_s": null,
+      "optional": false,
+      "uncertainty_ids": []
+    },
+    {
+      "id": "milk",
+      "name": {"en": "Milk", "hi": "दूध"},
+      "quantity": {"value": 1, "unit": "l", "qualifier": "exact", "source": "audio"},
+      "raw_phrase": "एक लीटर दूध",
+      "note": null,
+      "timestamp_s": null,
+      "optional": false,
+      "uncertainty_ids": []
+    },
+    {
+      "id": "sugar",
+      "name": {"en": "Sugar", "hi": "चीनी"},
+      "quantity": {"value": null, "unit": "to_taste", "qualifier": "vague", "source": "audio", "vague_text": "थोड़ा सा"},
+      "raw_phrase": "थोड़ा सा चीनी",
+      "note": null,
+      "timestamp_s": null,
+      "optional": false,
+      "uncertainty_ids": ["uncertainty-sugar"]
+    },
+    {
+      "id": "cardamom",
+      "name": {"en": "Cardamom", "hi": "इलायची"},
+      "quantity": {"value": null, "unit": "pinch", "qualifier": "missing", "source": "audio"},
+      "raw_phrase": "इलायची",
+      "note": null,
+      "timestamp_s": null,
+      "optional": false,
+      "uncertainty_ids": ["uncertainty-cardamom"]
+    },
+    {
+      "id": "nuts",
+      "name": {"en": "Mixed nuts", "hi": "मिश्रित मेवे"},
+      "quantity": {"value": null, "unit": "handful", "qualifier": "vague", "source": "audio", "vague_text": "एक मुट्ठी"},
+      "raw_phrase": "एक मुट्ठी मेवे",
+      "note": null,
+      "timestamp_s": null,
+      "optional": false,
+      "uncertainty_ids": ["uncertainty-nuts"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-1",
+      "order": 1,
+      "text": {"en": "Wash, peel and grate the carrots.", "hi": "गाजर धोकर छील लें और कद्दूकस करें।"},
+      "cue": null,
+      "cue_type": null,
+      "stage": "prep",
+      "start_s": null,
+      "end_s": null,
+      "ingredient_ids": ["carrots"],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step-2",
+      "order": 2,
+      "text": {"en": "Heat the ghee in a heavy pan.", "hi": "एक भारी कड़ाही में घी गरम करें।"},
+      "cue": null,
+      "cue_type": null,
+      "stage": "heat",
+      "start_s": null,
+      "end_s": null,
+      "ingredient_ids": ["ghee"],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step-3",
+      "order": 3,
+      "text": {"en": "Add the grated carrots and sauté until they soften and the raw smell disappears.", "hi": "कद्दूकस की हुई गाजर डालें और नरम होने तथा कच्ची महक जाने तक भूनें।"},
+      "cue": {"en": "Carrots become softer and their raw smell disappears.", "hi": "गाजर नरम हो जाती है और कच्ची महक चली जाती है।"},
+      "cue_type": "smell",
+      "stage": "saute",
+      "start_s": null,
+      "end_s": null,
+      "ingredient_ids": ["carrots"],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step-4",
+      "order": 4,
+      "text": {"en": "Pour in the milk and simmer, stirring occasionally.", "hi": "दूध डालें और बीच-बीच में चलाते हुए धीमी आँच पर पकाएँ।"},
+      "cue": {"en": "The carrots absorb the milk and the mixture thickens.", "hi": "गाजर दूध सोख लेती है और मिश्रण गाढ़ा हो जाता है।"},
+      "cue_type": "texture",
+      "stage": "simmer",
+      "start_s": null,
+      "end_s": null,
+      "ingredient_ids": ["milk"],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step-5",
+      "order": 5,
+      "text": {"en": "Add sugar and cardamom, then mix well.", "hi": "चीनी और इलायची डालकर अच्छी तरह मिलाएँ।"},
+      "cue": null,
+      "cue_type": null,
+      "stage": "season",
+      "start_s": null,
+      "end_s": null,
+      "ingredient_ids": ["sugar", "cardamom"],
+      "uncertainty_ids": ["uncertainty-sugar", "uncertainty-cardamom"]
+    },
+    {
+      "id": "step-6",
+      "order": 6,
+      "text": {"en": "Add the mixed nuts and stir.", "hi": "मिश्रित मेवे डालें और चलाएँ।"},
+      "cue": null,
+      "cue_type": null,
+      "stage": "finish",
+      "start_s": null,
+      "end_s": null,
+      "ingredient_ids": ["nuts"],
+      "uncertainty_ids": ["uncertainty-nuts"]
+    },
+    {
+      "id": "step-7",
+      "order": 7,
+      "text": {"en": "Cook until the halwa thickens and ghee begins to leave the sides of the pan.", "hi": "हलवा गाढ़ा होने और कड़ाही के किनारों से घी छूटने तक पकाएँ।"},
+      "cue": {"en": "The mixture is thick and ghee is visible around the edges.", "hi": "मिश्रण गाढ़ा हो जाता है और किनारों पर घी दिखाई देता है।"},
+      "cue_type": "visual",
+      "stage": "finish",
+      "start_s": null,
+      "end_s": null,
+      "ingredient_ids": ["ghee", "carrots", "milk"],
+      "uncertainty_ids": []
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "uncertainty-sugar",
+      "type": "vague_quantity",
+      "state": "open",
+      "target": {"kind": "ingredient", "id": "sugar"},
+      "question": {"en": "How much sugar should be added?", "hi": "कितनी चीनी डालनी चाहिए?"},
+      "options": [
+        {"id": "sugar-50g", "label": {"en": "50 g", "hi": "50 ग्राम"}, "value": {"value": 50, "unit": "g"}, "source": "agent_suggestion"},
+        {"id": "sugar-75g", "label": {"en": "75 g", "hi": "75 ग्राम"}, "value": {"value": 75, "unit": "g"}, "source": "agent_suggestion"}
+      ],
+      "evidence": {"segment_id": null, "timestamp_s": null, "frame_t_s": null},
+      "resolution": null
+    },
+    {
+      "id": "uncertainty-cardamom",
+      "type": "missing_quantity",
+      "state": "open",
+      "target": {"kind": "ingredient", "id": "cardamom"},
+      "question": {"en": "How much cardamom should be added?", "hi": "कितनी इलायची डालनी चाहिए?"},
+      "options": [
+        {"id": "cardamom-1-pinch", "label": {"en": "1 pinch", "hi": "1 चुटकी"}, "value": {"value": 1, "unit": "pinch"}, "source": "agent_suggestion"},
+        {"id": "cardamom-2-pinch", "label": {"en": "2 pinches", "hi": "2 चुटकी"}, "value": {"value": 2, "unit": "pinch"}, "source": "agent_suggestion"}
+      ],
+      "evidence": {"segment_id": null, "timestamp_s": null, "frame_t_s": null},
+      "resolution": null
+    },
+    {
+      "id": "uncertainty-nuts",
+      "type": "vague_quantity",
+      "state": "open",
+      "target": {"kind": "ingredient", "id": "nuts"},
+      "question": {"en": "How many nuts should be added?", "hi": "कितने मेवे डालने चाहिए?"},
+      "options": [
+        {"id": "nuts-20g", "label": {"en": "20 g", "hi": "20 ग्राम"}, "value": {"value": 20, "unit": "g"}, "source": "agent_suggestion"},
+        {"id": "nuts-30g", "label": {"en": "30 g", "hi": "30 ग्राम"}, "value": {"value": 30, "unit": "g"}, "source": "agent_suggestion"}
+      ],
+      "evidence": {"segment_id": null, "timestamp_s": null, "frame_t_s": null},
+      "resolution": null
+    }
+  ],
+  "user_overrides": [],
+  "created_at": "2026-12-20T00:00:00Z",
+  "updated_at": "2026-12-20T00:00:00Z"
+}

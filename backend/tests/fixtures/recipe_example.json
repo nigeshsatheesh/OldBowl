@@ -1,0 +1,58 @@
+
+{
+  "id": "recipe-test-001",
+  "device_id": "550e8400-e29b-41d4-a716-446655440000",
+  "kind": "recorded",
+  "parent_recipe_ids": [],
+  "status": "ready",
+  "title": {
+    "en": "Chicken Curry",
+    "hi": "चिकन करी"
+  },
+  "summary": {
+    "en": "A simple chicken curry",
+    "hi": "एक सरल चिकन करी"
+  },
+  "source_language": "en",
+  "display_language": "en",
+  "base_servings": 2,
+  "base_servings_assumed": false,
+  "media": null,
+  "transcript": null,
+  "ingredients": [
+    {
+      "id": "ing_1",
+      "name": {
+        "en": "Chicken",
+        "hi": "चिकन"
+      },
+      "quantity": {
+        "value": 500,
+        "unit": "g",
+        "qualifier": "exact",
+        "source": "audio"
+      },
+      "raw_phrase": "500 grams chicken",
+      "note": null,
+      "optional": false,
+      "uncertainty_ids": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "order": 1,
+      "text": {
+        "en": "Cook the chicken",
+        "hi": "चिकन पकाएं"
+      },
+      "stage": "heat",
+      "ingredient_ids": ["ing_1"],
+      "uncertainty_ids": []
+    }
+  ],
+  "uncertainties": [],
+  "user_overrides": [],
+  "created_at": "2026-12-20T10:00:00Z",
+  "updated_at": "2026-12-20T10:00:00Z"
+}
