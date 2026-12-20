@@ -197,6 +197,18 @@ abstract class AppLocalizations {
   /// **'Recipe'**
   String get routeRecipeTitle;
 
+  /// No description provided for @routeCookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook mode'**
+  String get routeCookTitle;
+
+  /// No description provided for @routeChatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Bowly'**
+  String get routeChatTitle;
+
   /// No description provided for @routePlaceholderMessage.
   ///
   /// In en, this message translates to:
@@ -208,6 +220,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to My Bowl'**
   String get routeBackHome;
+
+  /// No description provided for @ingredientsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get ingredientsTab;
+
+  /// No description provided for @stepsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get stepsTab;
+
+  /// No description provided for @originalTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get originalTab;
+
+  /// No description provided for @howWeMixedItTab.
+  ///
+  /// In en, this message translates to:
+  /// **'How we mixed it'**
+  String get howWeMixedItTab;
+
+  /// No description provided for @detailTabComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'This part of the recipe is coming soon.'**
+  String get detailTabComingSoon;
+
+  /// No description provided for @servingsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'servings'**
+  String get servingsLabel;
+
+  /// No description provided for @customServings.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get customServings;
+
+  /// No description provided for @startCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Start cooking'**
+  String get startCooking;
+
+  /// No description provided for @askBowly.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Bowly'**
+  String get askBowly;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
+
+  /// No description provided for @recipeOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe options'**
+  String get recipeOptions;
+
+  /// No description provided for @editRecipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit title'**
+  String get editRecipeTitle;
+
+  /// No description provided for @deleteRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete recipe'**
+  String get deleteRecipe;
+
+  /// No description provided for @deleteRecipeConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Toss this recipe?'**
+  String get deleteRecipeConfirmTitle;
+
+  /// No description provided for @deleteRecipeConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will remove it from your bowl. Are you sure?'**
+  String get deleteRecipeConfirmMessage;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @requiredField.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add a title.'**
+  String get requiredField;
+
+  /// No description provided for @recipeTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe title'**
+  String get recipeTitleLabel;
+
+  /// No description provided for @invalidServings.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number greater than zero.'**
+  String get invalidServings;
+
+  /// No description provided for @quantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get quantityLabel;
+
+  /// No description provided for @ingredientNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get ingredientNote;
+
+  /// No description provided for @invalidQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount or leave it blank.'**
+  String get invalidQuantity;
+
+  /// No description provided for @itemsNeedInput.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items need your input'**
+  String itemsNeedInput(int count);
+
+  /// No description provided for @noIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'This recipe doesn\'t have any ingredients yet.'**
+  String get noIngredients;
+
+  /// No description provided for @progressSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t save your checklist.'**
+  String get progressSaveFailed;
+
+  /// No description provided for @recipeLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t open this recipe. Please try again.'**
+  String get recipeLoadFailed;
+
+  /// No description provided for @recipeActionFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen hit a snag.'**
+  String get recipeActionFailedTitle;
+
+  /// No description provided for @recipeActionFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'That change wasn\'t saved. Please try again.'**
+  String get recipeActionFailedMessage;
+
+  /// No description provided for @translating.
+  ///
+  /// In en, this message translates to:
+  /// **'Translating…'**
+  String get translating;
+
+  /// No description provided for @translationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Hindi isn\'t ready — Retry'**
+  String get translationUnavailable;
 
   /// No description provided for @welcomeLogo.
   ///

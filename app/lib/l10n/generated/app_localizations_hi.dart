@@ -64,10 +64,114 @@ class AppLocalizationsHi extends AppLocalizations {
   String get routeRecipeTitle => 'रेसिपी';
 
   @override
+  String get routeCookTitle => 'पकाने का तरीका';
+
+  @override
+  String get routeChatTitle => 'बाउली से पूछें';
+
+  @override
   String get routePlaceholderMessage => 'यह रसोई अभी तैयार हो रही है।';
 
   @override
   String get routeBackHome => 'मेरे कटोरे पर लौटें';
+
+  @override
+  String get ingredientsTab => 'सामग्री';
+
+  @override
+  String get stepsTab => 'कदम';
+
+  @override
+  String get originalTab => 'मूल';
+
+  @override
+  String get howWeMixedItTab => 'हमने कैसे मिलाया';
+
+  @override
+  String get detailTabComingSoon => 'रेसिपी का यह हिस्सा जल्द आ रहा है।';
+
+  @override
+  String get servingsLabel => 'लोगों के लिए';
+
+  @override
+  String get customServings => 'अपनी संख्या';
+
+  @override
+  String get startCooking => 'पकाना शुरू करें';
+
+  @override
+  String get askBowly => 'बाउली से पूछें';
+
+  @override
+  String get comingSoon => 'जल्द आ रहा है';
+
+  @override
+  String get recipeOptions => 'रेसिपी विकल्प';
+
+  @override
+  String get editRecipeTitle => 'शीर्षक बदलें';
+
+  @override
+  String get deleteRecipe => 'रेसिपी हटाएँ';
+
+  @override
+  String get deleteRecipeConfirmTitle => 'यह रेसिपी हटाएँ?';
+
+  @override
+  String get deleteRecipeConfirmMessage =>
+      'यह आपके कटोरे से हट जाएगी। क्या आप पक्का चाहते हैं?';
+
+  @override
+  String get cancel => 'रद्द करें';
+
+  @override
+  String get save => 'सहेजें';
+
+  @override
+  String get requiredField => 'कृपया शीर्षक लिखें।';
+
+  @override
+  String get recipeTitleLabel => 'रेसिपी का शीर्षक';
+
+  @override
+  String get invalidServings => 'शून्य से बड़ी पूरी संख्या लिखें।';
+
+  @override
+  String get quantityLabel => 'मात्रा';
+
+  @override
+  String get ingredientNote => 'नोट';
+
+  @override
+  String get invalidQuantity => 'सही मात्रा लिखें या खाली छोड़ें।';
+
+  @override
+  String itemsNeedInput(int count) {
+    return '$count चीज़ों में आपकी मदद चाहिए';
+  }
+
+  @override
+  String get noIngredients => 'इस रेसिपी में अभी सामग्री नहीं है।';
+
+  @override
+  String get progressSaveFailed => 'बाउली आपकी सूची सहेज नहीं सकी।';
+
+  @override
+  String get recipeLoadFailed =>
+      'बाउली यह रेसिपी नहीं खोल सकी। फिर कोशिश करें।';
+
+  @override
+  String get recipeActionFailedTitle => 'रसोई में थोड़ी गड़बड़ हुई।';
+
+  @override
+  String get recipeActionFailedMessage =>
+      'बदलाव सहेजा नहीं गया। कृपया फिर कोशिश करें।';
+
+  @override
+  String get translating => 'अनुवाद हो रहा है…';
+
+  @override
+  String get translationUnavailable => 'हिन्दी तैयार नहीं है — फिर कोशिश करें';
 
   @override
   String get welcomeLogo => 'ओल्ड\nबाउल';

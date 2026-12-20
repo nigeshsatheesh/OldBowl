@@ -1,6 +1,7 @@
 import 'package:app/data/models/models.dart';
 import 'package:app/data/models/enums.dart' as model;
 import 'package:app/data/recipe_repository.dart';
+import 'package:app/features/recipe_detail/recipe_detail_screen.dart';
 import 'package:app/main.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -73,7 +74,7 @@ void main() {
       expect(find.text('दादी की खीर'), findsOneWidget);
       await tester.tap(find.text('दादी की खीर'));
       await tester.pumpAndSettle();
-      expect(find.text('रेसिपी'), findsOneWidget);
+      expect(find.byType(RecipeDetailScreen), findsOneWidget);
       expect(tester.takeException(), isNull);
       await _returnToWelcome(tester);
     },
@@ -140,19 +141,45 @@ RecipeSummary _summary({
 }
 
 class TestRecipeRepository implements RecipeRepository {
-  const TestRecipeRepository(this.recipes);
+  TestRecipeRepository(this.recipes);
 
   final List<RecipeSummary> recipes;
+  final _detailRepository = MockRecipeRepository();
 
   @override
   Future<List<RecipeSummary>> getRecipes() async => recipes;
 
   @override
-  Future<Recipe> getRecipe(String id) => throw UnimplementedError();
+  Future<Recipe> getRecipe(String id) => _detailRepository.getDemoRecipe();
 
   @override
   Future<Recipe> getDemoRecipe() => throw UnimplementedError();
 
   @override
   Future<Recipe> getDemoCombinedRecipe() => throw UnimplementedError();
+
+  @override
+  Future<RecipeProgress> getProgress(String recipeId) =>
+      Future.value(const RecipeProgress(servings: 4));
+
+  @override
+  Future<RecipeProgress> putProgress(
+    String recipeId,
+    RecipeProgress progress,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<ScaleResult> scale(String recipeId, {required int servings}) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Recipe> patchRecipe(String recipeId, JsonMap patch) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> deleteRecipe(String recipeId) => throw UnimplementedError();
+
+  @override
+  Future<Recipe> translate(String recipeId, {required String targetLanguage}) =>
+      _detailRepository.translate(recipeId, targetLanguage: targetLanguage);
 }

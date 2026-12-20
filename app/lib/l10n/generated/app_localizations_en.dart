@@ -64,10 +64,114 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routeRecipeTitle => 'Recipe';
 
   @override
+  String get routeCookTitle => 'Cook mode';
+
+  @override
+  String get routeChatTitle => 'Ask Bowly';
+
+  @override
   String get routePlaceholderMessage => 'This kitchen is still being set up.';
 
   @override
   String get routeBackHome => 'Back to My Bowl';
+
+  @override
+  String get ingredientsTab => 'Ingredients';
+
+  @override
+  String get stepsTab => 'Steps';
+
+  @override
+  String get originalTab => 'Original';
+
+  @override
+  String get howWeMixedItTab => 'How we mixed it';
+
+  @override
+  String get detailTabComingSoon => 'This part of the recipe is coming soon.';
+
+  @override
+  String get servingsLabel => 'servings';
+
+  @override
+  String get customServings => 'Custom';
+
+  @override
+  String get startCooking => 'Start cooking';
+
+  @override
+  String get askBowly => 'Ask Bowly';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get recipeOptions => 'Recipe options';
+
+  @override
+  String get editRecipeTitle => 'Edit title';
+
+  @override
+  String get deleteRecipe => 'Delete recipe';
+
+  @override
+  String get deleteRecipeConfirmTitle => 'Toss this recipe?';
+
+  @override
+  String get deleteRecipeConfirmMessage =>
+      'This will remove it from your bowl. Are you sure?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get requiredField => 'Please add a title.';
+
+  @override
+  String get recipeTitleLabel => 'Recipe title';
+
+  @override
+  String get invalidServings => 'Enter a whole number greater than zero.';
+
+  @override
+  String get quantityLabel => 'Amount';
+
+  @override
+  String get ingredientNote => 'Note';
+
+  @override
+  String get invalidQuantity => 'Enter a valid amount or leave it blank.';
+
+  @override
+  String itemsNeedInput(int count) {
+    return '$count items need your input';
+  }
+
+  @override
+  String get noIngredients => 'This recipe doesn\'t have any ingredients yet.';
+
+  @override
+  String get progressSaveFailed => 'Bowly couldn\'t save your checklist.';
+
+  @override
+  String get recipeLoadFailed =>
+      'Bowly couldn\'t open this recipe. Please try again.';
+
+  @override
+  String get recipeActionFailedTitle => 'The kitchen hit a snag.';
+
+  @override
+  String get recipeActionFailedMessage =>
+      'That change wasn\'t saved. Please try again.';
+
+  @override
+  String get translating => 'Translating…';
+
+  @override
+  String get translationUnavailable => 'Hindi isn\'t ready — Retry';
 
   @override
   String get welcomeLogo => 'OLD\nBOWL';

@@ -39,6 +39,7 @@ class ChecklistTile extends StatelessWidget {
             child: Material(
               color: Colors.transparent,
               child: InkWell(
+                key: const ValueKey('checklist-toggle'),
                 onTap: () => onCompletedChanged(!completed),
                 customBorder: const CircleBorder(),
                 child: SizedBox(

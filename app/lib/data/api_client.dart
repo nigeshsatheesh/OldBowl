@@ -137,6 +137,10 @@ class ApiClient {
     ),
   );
 
+  Future<void> deleteRecipe(String id) => _request(() async {
+    await _dio.delete<void>('recipes/$id');
+  });
+
   Future<Recipe> resolveUncertainty(
     String recipeId,
     String uncertaintyId, {

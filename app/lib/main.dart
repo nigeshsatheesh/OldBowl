@@ -7,6 +7,7 @@ import 'state/locale_provider.dart';
 import 'theme/tokens.dart';
 import 'features/gallery/gallery_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/recipe_detail/recipe_detail_screen.dart';
 import 'features/welcome/welcome_screen.dart';
 import 'widgets/bowly_button.dart';
 import 'widgets/lang_toggle.dart';
@@ -66,10 +67,25 @@ GoRouter _createRouter() => GoRouter(
     ),
     GoRoute(
       path: '/recipe/:id',
+      builder: (context, state) =>
+          RecipeDetailScreen(recipeId: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/cook/:id',
       builder: (context, state) {
         final strings = AppLocalizations.of(context)!;
         return _DestinationPlaceholderScreen(
-          title: strings.routeRecipeTitle,
+          title: strings.routeCookTitle,
+          message: strings.routePlaceholderMessage,
+        );
+      },
+    ),
+    GoRoute(
+      path: '/chat/:id',
+      builder: (context, state) {
+        final strings = AppLocalizations.of(context)!;
+        return _DestinationPlaceholderScreen(
+          title: strings.routeChatTitle,
           message: strings.routePlaceholderMessage,
         );
       },
