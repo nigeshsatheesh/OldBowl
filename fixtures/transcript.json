@@ -1,0 +1,69 @@
+{
+  "language_code": "hi-IN",
+  "text": "Sabse pehle ek kilo gajar kaddukas kar lo. Kadhai mein teen chammach ghee garam karo. Gajar daalo aur bhuno... jab tak gajar ka rang thoda gehra ho jaye aur kachchi khushboo chali jaye — tab doodh daalna. Ab ek litre doodh daalo aur dheemi aanch pe pakne do. Cheeni thoda sa daalo, chakh ke dekhna. Elaichi kootkar daal do. Aakhir mein ek mutthi kaju-badam. Jab doodh sookh jaye aur ghee kinare chhodne lage, halwa tayyar hai.",
+  "segments": [
+    {
+      "id": "seg_1",
+      "start_s": 2.4,
+      "end_s": 7.8,
+      "text": "Sabse pehle ek kilo gajar kaddukas kar lo.",
+      "confidence": 0.94
+    },
+    {
+      "id": "seg_2",
+      "start_s": 10.5,
+      "end_s": 15.8,
+      "text": "Kadhai mein teen chammach ghee garam karo.",
+      "confidence": 0.92
+    },
+    {
+      "id": "seg_3",
+      "start_s": 18.2,
+      "end_s": 22.6,
+      "text": "Gajar daalo aur bhuno...",
+      "confidence": 0.91
+    },
+    {
+      "id": "seg_4",
+      "start_s": 24.0,
+      "end_s": 33.4,
+      "text": "jab tak gajar ka rang thoda gehra ho jaye aur kachchi khushboo chali jaye — tab doodh daalna.",
+      "confidence": 0.89
+    },
+    {
+      "id": "seg_5",
+      "start_s": 38.0,
+      "end_s": 44.5,
+      "text": "Ab ek litre doodh daalo aur dheemi aanch pe pakne do.",
+      "confidence": 0.93
+    },
+    {
+      "id": "seg_6",
+      "start_s": 74.2,
+      "end_s": 79.8,
+      "text": "Cheeni thoda sa daalo, chakh ke dekhna.",
+      "confidence": 0.87
+    },
+    {
+      "id": "seg_7",
+      "start_s": 86.5,
+      "end_s": 90.4,
+      "text": "Elaichi kootkar daal do.",
+      "confidence": 0.90
+    },
+    {
+      "id": "seg_8",
+      "start_s": 112.0,
+      "end_s": 116.8,
+      "text": "Aakhir mein ek mutthi kaju-badam.",
+      "confidence": 0.88
+    },
+    {
+      "id": "seg_9",
+      "start_s": 124.5,
+      "end_s": 133.2,
+      "text": "Jab doodh sookh jaye aur ghee kinare chhodne lage, halwa tayyar hai.",
+      "confidence": 0.93
+    }
+  ]
+}
