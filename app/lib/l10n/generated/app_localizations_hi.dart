@@ -220,6 +220,76 @@ class AppLocalizationsHi extends AppLocalizations {
   String get routeSettingsTitle => 'सेटिंग्स';
 
   @override
+  String get settingsHeaderSubtitle => 'आपकी रसोई, आपके नियम';
+
+  @override
+  String get settingsLanguageTitle => 'भाषा';
+
+  @override
+  String get settingsTasteTitle => 'स्वाद की पसंद';
+
+  @override
+  String get settingsTasteTextLabel => 'खाना पकाने की शैली का नोट';
+
+  @override
+  String get settingsTasteTextHint => 'घर जैसा स्वाद, घी थोड़ा कम';
+
+  @override
+  String get settingsSweetness => 'मिठास';
+
+  @override
+  String get settingsSpice => 'मसाले का स्तर';
+
+  @override
+  String get settingsAvoidTitle => 'इन सामग्रियों से बचें';
+
+  @override
+  String get settingsAvoidHint => 'सामग्री जोड़ें (जैसे मूँगफली)';
+
+  @override
+  String get settingsAddTag => 'जोड़ें';
+
+  @override
+  String get settingsAboutTitle => 'ओल्ड बाउल के बारे में';
+
+  @override
+  String get settingsLoading => 'सेटिंग्स लोड हो रही हैं';
+
+  @override
+  String get settingsLoadFailed =>
+      'बाउली सेटिंग्स नहीं ला सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get settingsSaveFailed =>
+      'बाउली सेटिंग्स सहेज नहीं सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get settingsSaved => 'आपकी पसंद सहेज ली गई है।';
+
+  @override
+  String get settingsSaving => 'सहेज रहे हैं…';
+
+  @override
+  String get settingsLevelUnset => 'तय नहीं';
+
+  @override
+  String get settingsLevelMild => 'हल्का';
+
+  @override
+  String get settingsLevelLow => 'कम';
+
+  @override
+  String get settingsLevelMedium => 'मध्यम';
+
+  @override
+  String get settingsLevelHigh => 'ज़्यादा';
+
+  @override
+  String settingsSliderValue(String name, String value) {
+    return '$name: $value';
+  }
+
+  @override
   String get routeReviewTitle => 'रेसिपी की समीक्षा';
 
   @override
@@ -230,6 +300,131 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get routeChatTitle => 'बाउली से पूछें';
+
+  @override
+  String get chatGreeting =>
+      'नमस्ते! हलवे के लिए अदला-बदली, स्वाद में बदलाव या झटपट जाँच चाहिए?';
+
+  @override
+  String get chatTyping => 'बाउली चला रही है…';
+
+  @override
+  String get chatQuickMakeLessSweet => 'कम मीठा करें';
+
+  @override
+  String get chatQuickNoIngredient => 'मेरे पास एक सामग्री नहीं है';
+
+  @override
+  String get chatQuickCheckDish => 'मेरे पकवान की जाँच करें 📸';
+
+  @override
+  String get chatQuickWhyStep => 'यह चरण क्यों?';
+
+  @override
+  String chatCurrentStepContext(String step) {
+    return 'वर्तमान चरण: $step';
+  }
+
+  @override
+  String get chatInputHint => 'बाउली से कुछ भी पूछें…';
+
+  @override
+  String get chatSendMessage => 'संदेश भेजें';
+
+  @override
+  String get chatPickPhoto => 'पकवान की तस्वीर जोड़ें';
+
+  @override
+  String get chatPhotoSourceTitle => 'तस्वीर कहाँ से लें?';
+
+  @override
+  String get chatTakePhoto => 'तस्वीर लें';
+
+  @override
+  String get chatChooseGallery => 'गैलरी से चुनें';
+
+  @override
+  String get chatPhotoSent => 'आपके पकवान की जाँच हो रही है';
+
+  @override
+  String get chatPhotoStatusOnTrack => 'सब ठीक चल रहा है';
+
+  @override
+  String get chatPhotoStatusNotSure => 'पक्का नहीं';
+
+  @override
+  String get chatPhotoStatusCheck => 'इसे जाँचें';
+
+  @override
+  String get chatPhotoOpenStep => 'यह चरण खोलें';
+
+  @override
+  String get chatPhotoUnavailable => 'तस्वीर का पूर्वावलोकन उपलब्ध नहीं है।';
+
+  @override
+  String get chatChooseIngredient => 'आप किस सामग्री की जगह कुछ और चाहते हैं?';
+
+  @override
+  String get chatNoIngredients =>
+      'इस रेसिपी में बदलने के लिए अभी कोई सामग्री नहीं है।';
+
+  @override
+  String get chatNoSubstitutions =>
+      'बाउली को अभी इस सामग्री का अच्छा विकल्प नहीं मिला।';
+
+  @override
+  String chatNoIngredientFor(String ingredient) {
+    return 'मेरे पास $ingredient नहीं है';
+  }
+
+  @override
+  String chatSubstitutionTitle(String ingredient) {
+    return '$ingredient का विकल्प';
+  }
+
+  @override
+  String get chatTasteTweakTitle => 'स्वाद में बदलाव';
+
+  @override
+  String chatChangeAmount(String name, String from, String to) {
+    return '$name $from → $to';
+  }
+
+  @override
+  String get chatApply => 'लागू करें';
+
+  @override
+  String get chatNotNow => 'अभी नहीं';
+
+  @override
+  String get chatUseThis => 'यह चुनें';
+
+  @override
+  String get chatNotNowAck => 'कोई बदलाव नहीं किया। आपकी रेसिपी पहले जैसी है।';
+
+  @override
+  String get chatChangesApplied => 'आपकी रेसिपी अपडेट कर दी गई है।';
+
+  @override
+  String get chatErrorGeneric => 'बाउली यह नहीं कर सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get chatErrorNetwork =>
+      'बाउली रसोई तक नहीं पहुँच सकी। इंटरनेट जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get chatErrorMissingRecipe =>
+      'बाउली को यह रेसिपी नहीं मिली। कृपया इसे फिर खोलें।';
+
+  @override
+  String get chatPhotoPickFailed =>
+      'बाउली यह तस्वीर नहीं खोल सकी। फिर कोशिश करें।';
+
+  @override
+  String get chatMatchedStep => 'मिला हुआ चरण';
+
+  @override
+  String get chatUnknownIngredient => 'सामग्री';
 
   @override
   String get routePlaceholderMessage => 'यह रसोई अभी तैयार हो रही है।';

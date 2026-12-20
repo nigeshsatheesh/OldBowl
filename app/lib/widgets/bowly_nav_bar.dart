@@ -3,17 +3,21 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../theme/tokens.dart';
 
+enum BowlyNavItem { myBowl, settings }
+
 class BowlyNavBar extends StatelessWidget {
   const BowlyNavBar({
     required this.onMyBowl,
     required this.onAdd,
     required this.onSettings,
+    this.activeItem,
     super.key,
   });
 
   final VoidCallback onMyBowl;
   final VoidCallback onAdd;
   final VoidCallback onSettings;
+  final BowlyNavItem? activeItem;
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +38,7 @@ class BowlyNavBar extends StatelessWidget {
               icon: Icons.menu_book_rounded,
               label: strings.navMyBowl,
               onTap: onMyBowl,
+              selected: activeItem == BowlyNavItem.myBowl,
             ),
           ),
           Expanded(
@@ -86,6 +91,7 @@ class BowlyNavBar extends StatelessWidget {
               icon: Icons.settings_rounded,
               label: strings.navSettings,
               onTap: onSettings,
+              selected: activeItem == BowlyNavItem.settings,
             ),
           ),
         ],
@@ -99,24 +105,31 @@ class _NavItem extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
+    required this.selected,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+  final bool selected;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
       label: label,
+      selected: selected,
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(OB.radiusPill),
-          child: ConstrainedBox(
+          child: Container(
             constraints: const BoxConstraints(minHeight: 64),
+            decoration: BoxDecoration(
+              color: selected ? OB.lagoonTint : Colors.transparent,
+              borderRadius: BorderRadius.circular(OB.radiusPill),
+            ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -125,8 +138,10 @@ class _NavItem extends StatelessWidget {
                 Text(
                   label,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.labelSmall
-                      ?.copyWith(color: OB.black),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: OB.black,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
+                  ),
                 ),
               ],
             ),

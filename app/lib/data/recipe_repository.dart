@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api_client.dart';
 import 'models/models.dart';
@@ -26,6 +27,25 @@ abstract interface class RecipeRepository {
   Future<Job> retryJob(String id);
   Future<Recipe> getDemoRecipe();
   Future<Recipe> getDemoCombinedRecipe();
+  Future<User> getUser();
+  Future<User> putUser(User user);
+  Future<ChatReply> sendChat(
+    String recipeId, {
+    required String message,
+    String? sessionId,
+    String? photoPath,
+    required String language,
+  });
+  Future<CustomiseResult> customise(
+    String recipeId, {
+    required String preferencesText,
+    required int servings,
+  });
+  Future<SubstitutionResult> getSubstitutions(
+    String recipeId, {
+    required String ingredientId,
+    required String reason,
+  });
   Future<String?> getMediaUrl(
     String recipeId, {
     required String type,
@@ -83,6 +103,49 @@ class ApiRecipeRepository implements RecipeRepository {
   Future<Recipe> getDemoCombinedRecipe() => _apiClient.getDemoCombinedRecipe();
 
   @override
+  Future<User> getUser() => _apiClient.getUser();
+
+  @override
+  Future<User> putUser(User user) => _apiClient.putUser(user);
+
+  @override
+  Future<ChatReply> sendChat(
+    String recipeId, {
+    required String message,
+    String? sessionId,
+    String? photoPath,
+    required String language,
+  }) => _apiClient.sendChat(
+    recipeId,
+    message: message,
+    sessionId: sessionId,
+    photoPath: photoPath,
+    language: language,
+  );
+
+  @override
+  Future<CustomiseResult> customise(
+    String recipeId, {
+    required String preferencesText,
+    required int servings,
+  }) => _apiClient.customise(
+    recipeId,
+    preferencesText: preferencesText,
+    servings: servings,
+  );
+
+  @override
+  Future<SubstitutionResult> getSubstitutions(
+    String recipeId, {
+    required String ingredientId,
+    required String reason,
+  }) => _apiClient.getSubstitutions(
+    recipeId,
+    ingredientId: ingredientId,
+    reason: reason,
+  );
+
+  @override
   Future<String?> getMediaUrl(
     String recipeId, {
     required String type,
@@ -132,14 +195,20 @@ class ApiRecipeRepository implements RecipeRepository {
 }
 
 class MockRecipeRepository implements RecipeRepository {
-  MockRecipeRepository({AssetBundle? bundle, DateTime Function()? now})
-    : _bundle = bundle ?? rootBundle,
-      _now = now ?? DateTime.now;
+  MockRecipeRepository({
+    AssetBundle? bundle,
+    DateTime Function()? now,
+    Future<SharedPreferences> Function()? loadPreferences,
+  }) : _bundle = bundle ?? rootBundle,
+       _now = now ?? DateTime.now,
+       _loadPreferences = loadPreferences ?? SharedPreferences.getInstance;
 
   static const _demoPath = 'assets/fixtures/demo_recipe.json';
   static const _readyPath = 'assets/fixtures/ready_recipes.json';
+  static const _mockUserKey = 'oldbowl.mock.user';
   final AssetBundle _bundle;
   final DateTime Function() _now;
+  final Future<SharedPreferences> Function() _loadPreferences;
   final Map<String, Recipe> _updatedRecipes = {};
   final Map<String, _MockJobRecord> _mockJobs = {};
   final Map<String, RecipeProgress> _progressByRecipe = {};
@@ -322,6 +391,176 @@ class MockRecipeRepository implements RecipeRepository {
   }
 
   @override
+  Future<User> getUser() async {
+    final preferences = await _loadPreferences();
+    final storedUser = preferences.getString(_mockUserKey);
+    if (storedUser == null) {
+      return const User(language: 'en', preferences: UserPreferences());
+    }
+    return User.fromJson(jsonDecode(storedUser) as JsonMap);
+  }
+
+  @override
+  Future<User> putUser(User user) async {
+    final preferences = await _loadPreferences();
+    final saved = await preferences.setString(
+      _mockUserKey,
+      jsonEncode(user.toJson()),
+    );
+    if (!saved) {
+      throw StateError('Could not persist user preferences.');
+    }
+    return user;
+  }
+
+  @override
+  Future<ChatReply> sendChat(
+    String recipeId, {
+    required String message,
+    String? sessionId,
+    String? photoPath,
+    required String language,
+  }) async {
+    final recipe = await getRecipe(recipeId);
+    final hasPhoto = photoPath != null;
+    final replyText = hasPhoto
+        ? const LocalizedText(
+            en: 'Your halwa looks on track. Keep stirring until glossy!',
+            hi: 'आपका हलवा सही लग रहा है। चमक आने तक चलाते रहें!',
+          )
+        : message.toLowerCase().contains('why') || message.contains('क्यों')
+        ? const LocalizedText(
+            en: 'This step helps the carrots soften and deepen in colour.',
+            hi: 'इस चरण से गाजर नरम होती है और उसका रंग गहरा होता है।',
+          )
+        : const LocalizedText(
+            en: 'I’m here to help with your recipe. What would you like to know?',
+            hi: 'मैं आपकी रेसिपी में मदद के लिए हूँ। आप क्या जानना चाहेंगे?',
+          );
+    final firstStepId = recipe.steps.isEmpty ? null : recipe.steps.first.id;
+
+    return ChatReply(
+      sessionId: sessionId ?? 'mock-chat-${recipe.id}',
+      messageId: 'mock-message-${_now().microsecondsSinceEpoch}',
+      reply: replyText,
+      quickReplies: const [
+        LocalizedText(en: 'Make it less sweet', hi: 'कम मीठा करें'),
+        LocalizedText(
+          en: 'I don’t have an ingredient',
+          hi: 'मेरे पास एक सामग्री नहीं है',
+        ),
+      ],
+      photoFeedback: hasPhoto
+          ? PhotoFeedback(
+              onTrack: true,
+              matchedStepId: firstStepId,
+              observations: const [
+                LocalizedText(
+                  en: 'The carrots look deep orange and glossy.',
+                  hi: 'गाजर गहरे नारंगी और चमकदार दिख रही हैं।',
+                ),
+              ],
+              advice: const LocalizedText(
+                en: 'Keep stirring, then add the milk.',
+                hi: 'चलाते रहें, फिर दूध डालें।',
+              ),
+            )
+          : null,
+    );
+  }
+
+  @override
+  Future<CustomiseResult> customise(
+    String recipeId, {
+    required String preferencesText,
+    required int servings,
+  }) async {
+    final recipe = await getRecipe(recipeId);
+    final sugar = recipe.ingredients.where(
+      (ingredient) =>
+          ingredient.name.en?.toLowerCase().contains('sugar') ?? false,
+    );
+    final ingredient = sugar.isNotEmpty
+        ? sugar.first
+        : recipe.ingredients.isNotEmpty
+        ? recipe.ingredients.first
+        : throw StateError('The mock recipe has no ingredients to customise.');
+
+    return CustomiseResult(
+      summary: const LocalizedText(
+        en: 'I made it less sweet to match your taste.',
+        hi: 'आपकी पसंद के अनुसार मिठास कम की है।',
+      ),
+      changes: [
+        CustomiseChange(
+          ingredientId: ingredient.id,
+          change: 'reduce',
+          from: const Quantity(
+            value: 0.75,
+            unit: Unit.cup,
+            qualifier: Qualifier.exact,
+            source: QuantitySource.audio,
+          ),
+          to: const Quantity(
+            value: 0.5,
+            unit: Unit.cup,
+            qualifier: Qualifier.exact,
+            source: QuantitySource.user,
+          ),
+          reason: const LocalizedText(
+            en: 'You prefer less sweet.',
+            hi: 'आपको कम मीठा पसंद है।',
+          ),
+        ),
+      ],
+      applyHint: 'PATCH /recipes/$recipeId',
+    );
+  }
+
+  @override
+  Future<SubstitutionResult> getSubstitutions(
+    String recipeId, {
+    required String ingredientId,
+    required String reason,
+  }) async {
+    final recipe = await getRecipe(recipeId);
+    Ingredient? ingredient;
+    for (final item in recipe.ingredients) {
+      if (item.id == ingredientId) {
+        ingredient = item;
+        break;
+      }
+    }
+    if (ingredient == null) {
+      throw _notFound(ingredientId);
+    }
+
+    return SubstitutionResult(
+      ingredientId: ingredientId,
+      options: ingredient.name.en?.toLowerCase().contains('milk') ?? false
+          ? const [
+              SubstitutionOption(
+                name: LocalizedText(
+                  en: 'Milk powder + water',
+                  hi: 'मिल्क पाउडर + पानी',
+                ),
+                quantity: Quantity(
+                  value: 0.5,
+                  unit: Unit.cup,
+                  qualifier: Qualifier.approx,
+                  source: QuantitySource.agent_suggestion,
+                ),
+                impact: LocalizedText(
+                  en: 'Slightly less rich',
+                  hi: 'थोड़ा कम मलाईदार',
+                ),
+              ),
+            ]
+          : const [],
+    );
+  }
+
+  @override
   Future<String?> getMediaUrl(
     String recipeId, {
     required String type,
@@ -408,9 +647,15 @@ class MockRecipeRepository implements RecipeRepository {
       };
       json['ingredients'] = recipe.ingredients.map((ingredient) {
         final change = byId[ingredient.id];
-        return change == null
-            ? ingredient.toJson()
-            : {...ingredient.toJson(), ...change};
+        if (change == null) return ingredient.toJson();
+        final updated = {...ingredient.toJson(), ...change};
+        if (change.containsKey('quantity')) {
+          updated['quantity'] = {
+            ...(change['quantity'] as JsonMap),
+            'source': QuantitySource.user.name,
+          };
+        }
+        return updated;
       }).toList();
     }
 

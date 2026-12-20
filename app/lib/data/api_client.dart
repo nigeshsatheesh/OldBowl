@@ -210,6 +210,55 @@ class ApiClient {
         ),
       );
 
+  Future<ChatReply> sendChat(
+    String recipeId, {
+    required String message,
+    String? sessionId,
+    String? photoPath,
+    required String language,
+  }) => _request(() async {
+    final photo = photoPath == null
+        ? null
+        : await MultipartFile.fromFile(photoPath);
+    final data = <String, dynamic>{
+      'message': message,
+      'language': language,
+      'session_id': ?sessionId,
+      'photo': ?photo,
+    };
+    final response = await _dio.post<JsonMap>(
+      'recipes/$recipeId/chat',
+      data: FormData.fromMap(data),
+    );
+    return ChatReply.fromJson(response.data!);
+  });
+
+  Future<CustomiseResult> customise(
+    String recipeId, {
+    required String preferencesText,
+    required int servings,
+  }) => _request(
+    () async => CustomiseResult.fromJson(
+      (await _dio.post<JsonMap>(
+        'recipes/$recipeId/customise',
+        data: {'preferences_text': preferencesText, 'servings': servings},
+      )).data!,
+    ),
+  );
+
+  Future<SubstitutionResult> getSubstitutions(
+    String recipeId, {
+    required String ingredientId,
+    required String reason,
+  }) => _request(
+    () async => SubstitutionResult.fromJson(
+      (await _dio.post<JsonMap>(
+        'recipes/$recipeId/substitutions',
+        data: {'ingredient_id': ingredientId, 'reason': reason},
+      )).data!,
+    ),
+  );
+
   Future<JsonMap> createRecipe({
     String? audioPath,
     String? videoPath,

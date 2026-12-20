@@ -6,11 +6,13 @@ import 'l10n/generated/app_localizations.dart';
 import 'state/locale_provider.dart';
 import 'theme/tokens.dart';
 import 'features/add_recipe/add_recipe_screen.dart';
+import 'features/chat/chat_screen.dart';
 import 'features/gallery/gallery_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/processing/processing_screen.dart';
 import 'features/review/review_screen.dart';
 import 'features/recipe_detail/recipe_detail_screen.dart';
+import 'features/settings/settings_screen.dart';
 import 'features/welcome/welcome_screen.dart';
 import 'widgets/bowly_button.dart';
 import 'widgets/lang_toggle.dart';
@@ -36,13 +38,7 @@ GoRouter _createRouter() => GoRouter(
     ),
     GoRoute(
       path: '/settings',
-      builder: (context, state) {
-        final strings = AppLocalizations.of(context)!;
-        return _DestinationPlaceholderScreen(
-          title: strings.routeSettingsTitle,
-          message: strings.routePlaceholderMessage,
-        );
-      },
+      builder: (context, state) => const SettingsScreen(),
     ),
     GoRoute(
       path: '/mix',
@@ -79,10 +75,10 @@ GoRouter _createRouter() => GoRouter(
     GoRoute(
       path: '/chat/:id',
       builder: (context, state) {
-        final strings = AppLocalizations.of(context)!;
-        return _DestinationPlaceholderScreen(
-          title: strings.routeChatTitle,
-          message: strings.routePlaceholderMessage,
+        return ChatScreen(
+          key: ValueKey(state.pathParameters['id']),
+          recipeId: state.pathParameters['id']!,
+          stepId: state.uri.queryParameters['step_id'],
         );
       },
     ),

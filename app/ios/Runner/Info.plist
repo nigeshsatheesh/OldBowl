@@ -18,6 +18,10 @@
 	<string>app</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Record family recipes with Old Bowl.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Take a photo of your dish to get cooking feedback.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose a photo of your dish to get cooking feedback.</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

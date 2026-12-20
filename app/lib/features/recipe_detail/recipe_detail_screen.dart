@@ -488,9 +488,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                 child: BowlyButton(
                   label: strings.askBowly,
                   variant: BowlyButtonVariant.secondary,
-                  onPressed: enableM2
-                      ? () => context.push('/chat/${recipe.id}')
-                      : null,
+                  onPressed: enableM2 ? () => _openChat(context, recipe) : null,
                 ),
               ),
             ],
@@ -1349,6 +1347,15 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     } finally {
       if (mounted) setState(() => _savingMutation = false);
     }
+  }
+
+  Future<void> _openChat(BuildContext context, Recipe recipe) async {
+    final updated = await context.push<Recipe>('/chat/${recipe.id}');
+    if (!mounted || updated == null) return;
+    setState(() {
+      _recipeOverride = updated;
+      _scaledQuantities = null;
+    });
   }
 
   Future<void> _editTitle(

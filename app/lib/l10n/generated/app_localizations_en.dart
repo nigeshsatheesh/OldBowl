@@ -222,6 +222,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routeSettingsTitle => 'Settings';
 
   @override
+  String get settingsHeaderSubtitle => 'Your kitchen, your rules';
+
+  @override
+  String get settingsLanguageTitle => 'Language';
+
+  @override
+  String get settingsTasteTitle => 'Taste preferences';
+
+  @override
+  String get settingsTasteTextLabel => 'Cooking style note';
+
+  @override
+  String get settingsTasteTextHint => 'Home-style, light on ghee';
+
+  @override
+  String get settingsSweetness => 'Sweetness';
+
+  @override
+  String get settingsSpice => 'Spice level';
+
+  @override
+  String get settingsAvoidTitle => 'Avoid ingredients';
+
+  @override
+  String get settingsAvoidHint => 'Add ingredient (e.g. peanuts)';
+
+  @override
+  String get settingsAddTag => 'Add';
+
+  @override
+  String get settingsAboutTitle => 'About Old Bowl';
+
+  @override
+  String get settingsLoading => 'Loading your settings';
+
+  @override
+  String get settingsLoadFailed =>
+      'Bowly couldn\'t load your settings. Please try again.';
+
+  @override
+  String get settingsSaveFailed =>
+      'Bowly couldn\'t save your settings. Please try again.';
+
+  @override
+  String get settingsSaved => 'Your preferences are saved.';
+
+  @override
+  String get settingsSaving => 'Saving…';
+
+  @override
+  String get settingsLevelUnset => 'Not set';
+
+  @override
+  String get settingsLevelMild => 'Mild';
+
+  @override
+  String get settingsLevelLow => 'Low';
+
+  @override
+  String get settingsLevelMedium => 'Medium';
+
+  @override
+  String get settingsLevelHigh => 'High';
+
+  @override
+  String settingsSliderValue(String name, String value) {
+    return '$name: $value';
+  }
+
+  @override
   String get routeReviewTitle => 'Recipe review';
 
   @override
@@ -232,6 +302,132 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routeChatTitle => 'Ask Bowly';
+
+  @override
+  String get chatGreeting =>
+      'Namaste! Need a swap, taste tweak, or a quick check on your halwa?';
+
+  @override
+  String get chatTyping => 'Bowly is stirring…';
+
+  @override
+  String get chatQuickMakeLessSweet => 'Make it less sweet';
+
+  @override
+  String get chatQuickNoIngredient => 'I don\'t have an ingredient';
+
+  @override
+  String get chatQuickCheckDish => 'Check my dish 📸';
+
+  @override
+  String get chatQuickWhyStep => 'Why this step?';
+
+  @override
+  String chatCurrentStepContext(String step) {
+    return 'Current step: $step';
+  }
+
+  @override
+  String get chatInputHint => 'Ask Bowly anything…';
+
+  @override
+  String get chatSendMessage => 'Send message';
+
+  @override
+  String get chatPickPhoto => 'Add a dish photo';
+
+  @override
+  String get chatPhotoSourceTitle => 'Where should we pick the photo from?';
+
+  @override
+  String get chatTakePhoto => 'Take a photo';
+
+  @override
+  String get chatChooseGallery => 'Choose from gallery';
+
+  @override
+  String get chatPhotoSent => 'Checking your dish';
+
+  @override
+  String get chatPhotoStatusOnTrack => 'On track';
+
+  @override
+  String get chatPhotoStatusNotSure => 'Not sure';
+
+  @override
+  String get chatPhotoStatusCheck => 'Check this';
+
+  @override
+  String get chatPhotoOpenStep => 'Open this step';
+
+  @override
+  String get chatPhotoUnavailable => 'Photo preview is unavailable.';
+
+  @override
+  String get chatChooseIngredient => 'Which ingredient do you need to replace?';
+
+  @override
+  String get chatNoIngredients =>
+      'This recipe doesn\'t have ingredients to replace yet.';
+
+  @override
+  String get chatNoSubstitutions =>
+      'Bowly couldn\'t find a good substitute for this ingredient yet.';
+
+  @override
+  String chatNoIngredientFor(String ingredient) {
+    return 'I don\'t have $ingredient';
+  }
+
+  @override
+  String chatSubstitutionTitle(String ingredient) {
+    return '$ingredient substitution';
+  }
+
+  @override
+  String get chatTasteTweakTitle => 'Taste tweak';
+
+  @override
+  String chatChangeAmount(String name, String from, String to) {
+    return '$name $from → $to';
+  }
+
+  @override
+  String get chatApply => 'Apply';
+
+  @override
+  String get chatNotNow => 'Not now';
+
+  @override
+  String get chatUseThis => 'Use this';
+
+  @override
+  String get chatNotNowAck => 'No changes made. Your recipe stays as it is.';
+
+  @override
+  String get chatChangesApplied => 'Your recipe has been updated.';
+
+  @override
+  String get chatErrorGeneric =>
+      'Bowly couldn\'t finish that. Please try again.';
+
+  @override
+  String get chatErrorNetwork =>
+      'Bowly can\'t reach the kitchen. Check your connection and retry.';
+
+  @override
+  String get chatErrorMissingRecipe =>
+      'Bowly couldn\'t find that recipe. Please reopen it.';
+
+  @override
+  String get chatPhotoPickFailed =>
+      'Bowly couldn\'t open that photo. Please try again.';
+
+  @override
+  String get chatMatchedStep => 'Matched step';
+
+  @override
+  String get chatUnknownIngredient => 'Ingredient';
 
   @override
   String get routePlaceholderMessage => 'This kitchen is still being set up.';

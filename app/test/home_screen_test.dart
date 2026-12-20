@@ -173,6 +173,49 @@ class TestRecipeRepository implements RecipeRepository {
   Future<Recipe> getDemoCombinedRecipe() => throw UnimplementedError();
 
   @override
+  Future<User> getUser() => _detailRepository.getUser();
+
+  @override
+  Future<User> putUser(User user) => _detailRepository.putUser(user);
+
+  @override
+  Future<ChatReply> sendChat(
+    String recipeId, {
+    required String message,
+    String? sessionId,
+    String? photoPath,
+    required String language,
+  }) => _detailRepository.sendChat(
+    recipeId,
+    message: message,
+    sessionId: sessionId,
+    photoPath: photoPath,
+    language: language,
+  );
+
+  @override
+  Future<CustomiseResult> customise(
+    String recipeId, {
+    required String preferencesText,
+    required int servings,
+  }) => _detailRepository.customise(
+    recipeId,
+    preferencesText: preferencesText,
+    servings: servings,
+  );
+
+  @override
+  Future<SubstitutionResult> getSubstitutions(
+    String recipeId, {
+    required String ingredientId,
+    required String reason,
+  }) => _detailRepository.getSubstitutions(
+    recipeId,
+    ingredientId: ingredientId,
+    reason: reason,
+  );
+
+  @override
   Future<String?> getMediaUrl(
     String recipeId, {
     required String type,

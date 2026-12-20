@@ -91,6 +91,87 @@ void main() {
     expect(form.files.map((file) => file.key), contains('video'));
     dio.close();
   });
+
+  test(
+    'sends chat text, language, session, and optional photo as multipart',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('oldbowl-chat-');
+      addTearDown(() => directory.delete(recursive: true));
+      final photo = File('${directory.path}${Platform.pathSeparator}dish.jpg');
+      await photo.writeAsBytes([1]);
+      final adapter = _CapturingAdapter(
+        responseBody: '{"session_id":"session-1","message_id":"message-1","reply":{"en":"Looks good.","hi":"अच्छा लग रहा है।"},"quick_replies":[],"photo_feedback":{"on_track":true,"matched_step_id":"step-1","observations":[],"advice":{"en":"Keep stirring.","hi":"चलाते रहें।"}}}',
+      );
+      final dio = Dio(BaseOptions(baseUrl: apiBaseUrl))
+        ..httpClientAdapter = adapter;
+
+      final reply = await ApiClient(dio).sendChat(
+        'recipe-id',
+        message: 'Check this dish',
+        sessionId: 'session-1',
+        photoPath: photo.path,
+        language: 'hi',
+      );
+
+      final form = adapter.requestOptions?.data as FormData;
+      expect(adapter.requestOptions?.path, contains('recipes/recipe-id/chat'));
+      expect(
+        form.fields.map((field) => field.key),
+        containsAll(['message', 'language', 'session_id']),
+      );
+      expect(form.files.map((file) => file.key), contains('photo'));
+      expect(reply.photoFeedback?.onTrack, isTrue);
+      expect(reply.photoFeedback?.matchedStepId, 'step-1');
+      dio.close();
+    },
+  );
+
+  test('posts customise preferences and servings', () async {
+    final adapter = _CapturingAdapter(
+      responseBody: '{"summary":{"en":"Less sweet.","hi":"कम मीठा।"},"changes":[],"apply_hint":"PATCH /recipes/recipe-id"}',
+    );
+    final dio = Dio(BaseOptions(baseUrl: apiBaseUrl))
+      ..httpClientAdapter = adapter;
+
+    final result = await ApiClient(dio)
+        .customise('recipe-id', preferencesText: 'Less sweet', servings: 4);
+
+    expect(
+      adapter.requestOptions?.path,
+      contains('recipes/recipe-id/customise'),
+    );
+    expect(adapter.requestOptions?.data, {
+      'preferences_text': 'Less sweet',
+      'servings': 4,
+    });
+    expect(result.summary.en, 'Less sweet.');
+    dio.close();
+  });
+
+  test('posts ingredient substitution requests', () async {
+    final adapter = _CapturingAdapter(
+      responseBody: '{"ingredient_id":"ing_milk","options":[{"name":{"en":"Milk powder + water","hi":"मिल्क पाउडर + पानी"},"quantity":{"value":0.5,"unit":"cup","qualifier":"approx","source":"agent_suggestion"},"impact":{"en":"Less rich","hi":"कम मलाईदार"}}]}',
+    );
+    final dio = Dio(BaseOptions(baseUrl: apiBaseUrl))
+      ..httpClientAdapter = adapter;
+
+    final result = await ApiClient(dio).getSubstitutions(
+      'recipe-id',
+      ingredientId: 'ing_milk',
+      reason: "I don't have milk",
+    );
+
+    expect(
+      adapter.requestOptions?.path,
+      contains('recipes/recipe-id/substitutions'),
+    );
+    expect(adapter.requestOptions?.data, {
+      'ingredient_id': 'ing_milk',
+      'reason': "I don't have milk",
+    });
+    expect(result.options.single.name.en, 'Milk powder + water');
+    dio.close();
+  });
 }
 
 class _CapturingAdapter implements HttpClientAdapter {

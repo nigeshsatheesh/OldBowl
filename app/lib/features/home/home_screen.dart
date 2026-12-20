@@ -125,6 +125,7 @@ class HomeScreen extends ConsumerWidget {
                 onMyBowl: () => context.go('/home'),
                 onAdd: () => context.push('/add'),
                 onSettings: () => context.push('/settings'),
+                activeItem: BowlyNavItem.myBowl,
               ),
             ),
           ],

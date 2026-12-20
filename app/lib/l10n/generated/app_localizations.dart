@@ -473,6 +473,138 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get routeSettingsTitle;
 
+  /// No description provided for @settingsHeaderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kitchen, your rules'**
+  String get settingsHeaderSubtitle;
+
+  /// No description provided for @settingsLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguageTitle;
+
+  /// No description provided for @settingsTasteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Taste preferences'**
+  String get settingsTasteTitle;
+
+  /// No description provided for @settingsTasteTextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking style note'**
+  String get settingsTasteTextLabel;
+
+  /// No description provided for @settingsTasteTextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Home-style, light on ghee'**
+  String get settingsTasteTextHint;
+
+  /// No description provided for @settingsSweetness.
+  ///
+  /// In en, this message translates to:
+  /// **'Sweetness'**
+  String get settingsSweetness;
+
+  /// No description provided for @settingsSpice.
+  ///
+  /// In en, this message translates to:
+  /// **'Spice level'**
+  String get settingsSpice;
+
+  /// No description provided for @settingsAvoidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid ingredients'**
+  String get settingsAvoidTitle;
+
+  /// No description provided for @settingsAvoidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ingredient (e.g. peanuts)'**
+  String get settingsAvoidHint;
+
+  /// No description provided for @settingsAddTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get settingsAddTag;
+
+  /// No description provided for @settingsAboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About Old Bowl'**
+  String get settingsAboutTitle;
+
+  /// No description provided for @settingsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your settings'**
+  String get settingsLoading;
+
+  /// No description provided for @settingsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t load your settings. Please try again.'**
+  String get settingsLoadFailed;
+
+  /// No description provided for @settingsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t save your settings. Please try again.'**
+  String get settingsSaveFailed;
+
+  /// No description provided for @settingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your preferences are saved.'**
+  String get settingsSaved;
+
+  /// No description provided for @settingsSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get settingsSaving;
+
+  /// No description provided for @settingsLevelUnset.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get settingsLevelUnset;
+
+  /// No description provided for @settingsLevelMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get settingsLevelMild;
+
+  /// No description provided for @settingsLevelLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get settingsLevelLow;
+
+  /// No description provided for @settingsLevelMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get settingsLevelMedium;
+
+  /// No description provided for @settingsLevelHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get settingsLevelHigh;
+
+  /// No description provided for @settingsSliderValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {value}'**
+  String settingsSliderValue(String name, String value);
+
   /// No description provided for @routeReviewTitle.
   ///
   /// In en, this message translates to:
@@ -496,6 +628,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask Bowly'**
   String get routeChatTitle;
+
+  /// No description provided for @chatGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Namaste! Need a swap, taste tweak, or a quick check on your halwa?'**
+  String get chatGreeting;
+
+  /// No description provided for @chatTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly is stirring…'**
+  String get chatTyping;
+
+  /// No description provided for @chatQuickMakeLessSweet.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it less sweet'**
+  String get chatQuickMakeLessSweet;
+
+  /// No description provided for @chatQuickNoIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t have an ingredient'**
+  String get chatQuickNoIngredient;
+
+  /// No description provided for @chatQuickCheckDish.
+  ///
+  /// In en, this message translates to:
+  /// **'Check my dish 📸'**
+  String get chatQuickCheckDish;
+
+  /// No description provided for @chatQuickWhyStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this step?'**
+  String get chatQuickWhyStep;
+
+  /// No description provided for @chatCurrentStepContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Current step: {step}'**
+  String chatCurrentStepContext(String step);
+
+  /// No description provided for @chatInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Bowly anything…'**
+  String get chatInputHint;
+
+  /// No description provided for @chatSendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get chatSendMessage;
+
+  /// No description provided for @chatPickPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a dish photo'**
+  String get chatPickPhoto;
+
+  /// No description provided for @chatPhotoSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where should we pick the photo from?'**
+  String get chatPhotoSourceTitle;
+
+  /// No description provided for @chatTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get chatTakePhoto;
+
+  /// No description provided for @chatChooseGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chatChooseGallery;
+
+  /// No description provided for @chatPhotoSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your dish'**
+  String get chatPhotoSent;
+
+  /// No description provided for @chatPhotoStatusOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get chatPhotoStatusOnTrack;
+
+  /// No description provided for @chatPhotoStatusNotSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure'**
+  String get chatPhotoStatusNotSure;
+
+  /// No description provided for @chatPhotoStatusCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check this'**
+  String get chatPhotoStatusCheck;
+
+  /// No description provided for @chatPhotoOpenStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this step'**
+  String get chatPhotoOpenStep;
+
+  /// No description provided for @chatPhotoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo preview is unavailable.'**
+  String get chatPhotoUnavailable;
+
+  /// No description provided for @chatChooseIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Which ingredient do you need to replace?'**
+  String get chatChooseIngredient;
+
+  /// No description provided for @chatNoIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'This recipe doesn\'t have ingredients to replace yet.'**
+  String get chatNoIngredients;
+
+  /// No description provided for @chatNoSubstitutions.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t find a good substitute for this ingredient yet.'**
+  String get chatNoSubstitutions;
+
+  /// No description provided for @chatNoIngredientFor.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t have {ingredient}'**
+  String chatNoIngredientFor(String ingredient);
+
+  /// No description provided for @chatSubstitutionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{ingredient} substitution'**
+  String chatSubstitutionTitle(String ingredient);
+
+  /// No description provided for @chatTasteTweakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Taste tweak'**
+  String get chatTasteTweakTitle;
+
+  /// No description provided for @chatChangeAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {from} → {to}'**
+  String chatChangeAmount(String name, String from, String to);
+
+  /// No description provided for @chatApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get chatApply;
+
+  /// No description provided for @chatNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get chatNotNow;
+
+  /// No description provided for @chatUseThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this'**
+  String get chatUseThis;
+
+  /// No description provided for @chatNotNowAck.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes made. Your recipe stays as it is.'**
+  String get chatNotNowAck;
+
+  /// No description provided for @chatChangesApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recipe has been updated.'**
+  String get chatChangesApplied;
+
+  /// No description provided for @chatErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t finish that. Please try again.'**
+  String get chatErrorGeneric;
+
+  /// No description provided for @chatErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly can\'t reach the kitchen. Check your connection and retry.'**
+  String get chatErrorNetwork;
+
+  /// No description provided for @chatErrorMissingRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t find that recipe. Please reopen it.'**
+  String get chatErrorMissingRecipe;
+
+  /// No description provided for @chatPhotoPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t open that photo. Please try again.'**
+  String get chatPhotoPickFailed;
+
+  /// No description provided for @chatMatchedStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched step'**
+  String get chatMatchedStep;
+
+  /// No description provided for @chatUnknownIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredient'**
+  String get chatUnknownIngredient;
 
   /// No description provided for @routePlaceholderMessage.
   ///
