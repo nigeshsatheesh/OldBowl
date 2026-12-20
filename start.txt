@@ -1,0 +1,9 @@
+Android Emulator:
+    Pixel 7
+
+Commands:
+    cd app
+    flutter run -d emulator-5554
+        r - hot reload
+        R - hot restart
+        q - quit
