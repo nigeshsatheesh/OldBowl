@@ -543,8 +543,8 @@
         {
           "id": "opt_2",
           "label": {
-            "en": "⅓  cup",
-            "hi": "⅓  कप"
+            "en": "⅓ cup",
+"hi": "⅓ कप"
           },
           "value": {
             "value": 0.33,
