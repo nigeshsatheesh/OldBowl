@@ -1,0 +1,579 @@
+{
+  "id": "demo-recipe-001",
+  "device_id": "local",
+  "kind": "recorded",
+  "parent_recipe_ids": [],
+  "status": "needs_review",
+  "title": {
+    "en": "Gajar ka Halwa",
+    "hi": "गाजर का हलवा"
+  },
+  "summary": null,
+  "source_language": "hi",
+  "display_language": "en",
+  "base_servings": 4,
+  "base_servings_assumed": true,
+  "media": null,
+  "transcript": {
+    "language_code": "hi-IN",
+    "text": "Sabse pehle ek kilo gajar kaddukas kar lo. Kadhai mein teen chammach ghee garam karo. Gajar daalo aur bhuno... jab tak gajar ka rang thoda gehra ho jaye aur kachchi khushboo chali jaye — tab doodh daalna. Ab ek litre doodh daalo aur dheemi aanch pe pakne do. Cheeni thoda sa daalo, chakh ke dekhna. Elaichi kootkar daal do. Aakhir mein ek mutthi kaju-badam. Jab doodh sookh jaye aur ghee kinare chhodne lage, halwa tayyar hai.",
+    "segments": [
+      {
+        "id": "seg_1",
+        "start_s": 2.4,
+        "end_s": 7.8,
+        "text": "Sabse pehle ek kilo gajar kaddukas kar lo.",
+        "confidence": 0.94,
+        "translations": {
+          "en": "Sabse pehle ek kilo gajar kaddukas kar lo.",
+          "hi": "सबसे पहले एक किलो गाजर कद्दूकस कर लो।"
+        }
+      },
+      {
+        "id": "seg_2",
+        "start_s": 10.5,
+        "end_s": 15.8,
+        "text": "Kadhai mein teen chammach ghee garam karo.",
+        "confidence": 0.92,
+        "translations": {
+          "en": "Kadhai mein teen chammach ghee garam karo.",
+          "hi": "कड़ाही में तीन चम्मच घी गरम करो।"
+        }
+      },
+      {
+        "id": "seg_3",
+        "start_s": 18.2,
+        "end_s": 22.6,
+        "text": "Gajar daalo aur bhuno...",
+        "confidence": 0.91,
+        "translations": {
+          "en": "Gajar daalo aur bhuno...",
+          "hi": "गाजर डालो और भूनो..."
+        }
+      },
+      {
+        "id": "seg_4",
+        "start_s": 24.0,
+        "end_s": 33.4,
+        "text": "jab tak gajar ka rang thoda gehra ho jaye aur kachchi khushboo chali jaye — tab doodh daalna.",
+        "confidence": 0.89,
+        "translations": {
+          "en": "jab tak gajar ka rang thoda gehra ho jaye aur kachchi khushboo chali jaye — tab doodh daalna.",
+          "hi": "जब तक गाजर का रंग थोड़ा गहरा हो जाए और कच्ची खुशबू चली जाए — तब दूध डालना।"
+        }
+      },
+      {
+        "id": "seg_5",
+        "start_s": 38.0,
+        "end_s": 44.5,
+        "text": "Ab ek litre doodh daalo aur dheemi aanch pe pakne do.",
+        "confidence": 0.93,
+        "translations": {
+          "en": "Ab ek litre doodh daalo aur dheemi aanch pe pakne do.",
+          "hi": "अब एक लीटर दूध डालो और धीमी आंच पे पकने दो।"
+        }
+      },
+      {
+        "id": "seg_6",
+        "start_s": 74.2,
+        "end_s": 79.8,
+        "text": "Cheeni thoda sa daalo, chakh ke dekhna.",
+        "confidence": 0.87,
+        "translations": {
+          "en": "Cheeni thoda sa daalo, chakh ke dekhna.",
+          "hi": "चीनी थोड़ा सा डालो, चख के देखना।"
+        }
+      },
+      {
+        "id": "seg_7",
+        "start_s": 86.5,
+        "end_s": 90.4,
+        "text": "Elaichi kootkar daal do.",
+        "confidence": 0.9,
+        "translations": {
+          "en": "Elaichi kootkar daal do.",
+          "hi": "इलायची कूटक़र डाल दो।"
+        }
+      },
+      {
+        "id": "seg_8",
+        "start_s": 112.0,
+        "end_s": 116.8,
+        "text": "Aakhir mein ek mutthi kaju-badam.",
+        "confidence": 0.88,
+        "translations": {
+          "en": "Aakhir mein ek mutthi kaju-badam.",
+          "hi": "आख़िर में एक मुट्ठी काजू-बादाम।"
+        }
+      },
+      {
+        "id": "seg_9",
+        "start_s": 124.5,
+        "end_s": 133.2,
+        "text": "Jab doodh sookh jaye aur ghee kinare chhodne lage, halwa tayyar hai.",
+        "confidence": 0.93,
+        "translations": {
+          "en": "Jab doodh sookh jaye aur ghee kinare chhodne lage, halwa tayyar hai.",
+          "hi": "जब दूध सूख जाए और घी किनारे छोड़ने लगे, हलवा तैयार है।"
+        }
+      }
+    ]
+  },
+  "ingredients": [
+    {
+      "id": "ing_1",
+      "name": {
+        "en": "Carrots",
+        "hi": "गाजर"
+      },
+      "quantity": {
+        "value": 1.0,
+        "unit": "kg",
+        "qualifier": "exact",
+        "source": "audio",
+        "vague_text": null
+      },
+      "raw_phrase": "ek kilo gajar",
+      "note": null,
+      "timestamp_s": 2.4,
+      "optional": false,
+      "uncertainty_ids": []
+    },
+    {
+      "id": "ing_2",
+      "name": {
+        "en": "Ghee",
+        "hi": "घी"
+      },
+      "quantity": {
+        "value": 3.0,
+        "unit": "tbsp",
+        "qualifier": "exact",
+        "source": "audio",
+        "vague_text": null
+      },
+      "raw_phrase": "teen chammach ghee",
+      "note": null,
+      "timestamp_s": 10.5,
+      "optional": false,
+      "uncertainty_ids": []
+    },
+    {
+      "id": "ing_3",
+      "name": {
+        "en": "Milk",
+        "hi": "दूध"
+      },
+      "quantity": {
+        "value": 1.0,
+        "unit": "l",
+        "qualifier": "exact",
+        "source": "audio",
+        "vague_text": null
+      },
+      "raw_phrase": "ek litre doodh",
+      "note": null,
+      "timestamp_s": 38.0,
+      "optional": false,
+      "uncertainty_ids": []
+    },
+    {
+      "id": "ing_4",
+      "name": {
+        "en": "Sugar",
+        "hi": "चीनी"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "to_taste",
+        "qualifier": "vague",
+        "source": "audio",
+        "vague_text": "thoda sa"
+      },
+      "raw_phrase": "Cheeni thoda sa",
+      "note": null,
+      "timestamp_s": 74.2,
+      "optional": false,
+      "uncertainty_ids": [
+        "unc_1"
+      ]
+    },
+    {
+      "id": "ing_5",
+      "name": {
+        "en": "Cardamom",
+        "hi": "इलायची"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "other",
+        "qualifier": "missing",
+        "source": "audio",
+        "vague_text": null
+      },
+      "raw_phrase": "Elaichi kootkar",
+      "note": {
+        "en": "crushed",
+        "hi": "कुचला हुआ"
+      },
+      "timestamp_s": 86.5,
+      "optional": false,
+      "uncertainty_ids": [
+        "unc_2"
+      ]
+    },
+    {
+      "id": "ing_6",
+      "name": {
+        "en": "Cashews and almonds",
+        "hi": "काजू-बादाम"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "handful",
+        "qualifier": "vague",
+        "source": "audio",
+        "vague_text": "ek mutthi"
+      },
+      "raw_phrase": "ek mutthi kaju-badam",
+      "note": null,
+      "timestamp_s": 112.0,
+      "optional": false,
+      "uncertainty_ids": [
+        "unc_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "order": 1,
+      "text": {
+        "en": "Grate the carrots.",
+        "hi": "गाजर को कद्दूकस कर लें।"
+      },
+      "cue": null,
+      "cue_type": null,
+      "stage": "prep",
+      "start_s": 2.4,
+      "end_s": 7.8,
+      "ingredient_ids": [
+        "ing_1"
+      ],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step_2",
+      "order": 2,
+      "text": {
+        "en": "Heat the ghee in a kadhai.",
+        "hi": "कड़ाही में घी गरम करें।"
+      },
+      "cue": null,
+      "cue_type": null,
+      "stage": "heat",
+      "start_s": 10.5,
+      "end_s": 15.8,
+      "ingredient_ids": [
+        "ing_2"
+      ],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step_3",
+      "order": 3,
+      "text": {
+        "en": "Add the grated carrots and sauté until the color deepens and the raw smell goes away.",
+        "hi": "कद्दूकस की हुई गाजर डालें और तब तक भूनें जब तक रंग गहरा न हो जाए और कच्ची खुशबू न चली जाए।"
+      },
+      "cue": {
+        "en": "the color deepens and the raw smell goes away",
+        "hi": "रंग गहरा हो जाए और कच्ची खुशबू चली जाए"
+      },
+      "cue_type": "visual",
+      "stage": "saute",
+      "start_s": 18.2,
+      "end_s": 33.4,
+      "ingredient_ids": [
+        "ing_1"
+      ],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step_4",
+      "order": 4,
+      "text": {
+        "en": "Add the milk and simmer on low heat.",
+        "hi": "दूध डालें और धीमी आंच पर उबालें।"
+      },
+      "cue": null,
+      "cue_type": null,
+      "stage": "simmer",
+      "start_s": 38.0,
+      "end_s": 44.5,
+      "ingredient_ids": [
+        "ing_3"
+      ],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step_5",
+      "order": 5,
+      "text": {
+        "en": "Add a little sugar and taste.",
+        "hi": "थोड़ी चीनी डालें और चखें।"
+      },
+      "cue": null,
+      "cue_type": null,
+      "stage": "season",
+      "start_s": 74.2,
+      "end_s": 79.8,
+      "ingredient_ids": [
+        "ing_4"
+      ],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step_6",
+      "order": 6,
+      "text": {
+        "en": "Add crushed cardamom.",
+        "hi": "कुचली हुई इलायची डालें।"
+      },
+      "cue": null,
+      "cue_type": null,
+      "stage": "season",
+      "start_s": 86.5,
+      "end_s": 90.4,
+      "ingredient_ids": [
+        "ing_5"
+      ],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step_7",
+      "order": 7,
+      "text": {
+        "en": "Add a handful of cashews and almonds.",
+        "hi": "एक मुट्ठी काजू-बादाम डालें।"
+      },
+      "cue": null,
+      "cue_type": null,
+      "stage": "finish",
+      "start_s": 112.0,
+      "end_s": 116.8,
+      "ingredient_ids": [
+        "ing_6"
+      ],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step_8",
+      "order": 8,
+      "text": {
+        "en": "When the milk is absorbed and the ghee leaves the sides, the halwa is ready.",
+        "hi": "जब दूध सोख जाए और घी किनारे छोड़ने लगे, हलवा तैयार है।"
+      },
+      "cue": {
+        "en": "the milk is absorbed and the ghee leaves the sides",
+        "hi": "दूध सोख जाए और घी किनारे छोड़ने लगे"
+      },
+      "cue_type": "visual",
+      "stage": "finish",
+      "start_s": 124.5,
+      "end_s": 133.2,
+      "ingredient_ids": [
+        "ing_3"
+      ],
+      "uncertainty_ids": []
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "unc_1",
+      "type": "vague_quantity",
+      "state": "open",
+      "target": {
+        "kind": "ingredient",
+        "id": "ing_4"
+      },
+      "question": {
+        "en": "Dadi said 'thoda sa' sugar. How much did she add?",
+        "hi": "दादी ने 'थोड़ा सा' चीनी कहा। उन्होंने कितनी डाली?"
+      },
+      "options": [
+        {
+          "id": "opt_1",
+          "label": {
+            "en": "½ cup",
+            "hi": "½ कप"
+          },
+          "value": {
+            "value": 0.5,
+            "unit": "cup"
+          },
+          "source": "agent_suggestion"
+        },
+        {
+          "id": "opt_2",
+          "label": {
+            "en": "¾ cup",
+            "hi": "¾ कप"
+          },
+          "value": {
+            "value": 0.75,
+            "unit": "cup"
+          },
+          "source": "agent_suggestion"
+        },
+        {
+          "id": "opt_3",
+          "label": {
+            "en": "Keep 'to taste'",
+            "hi": "स्वादानुसार रखें"
+          },
+          "value": {
+            "value": null,
+            "unit": "to_taste"
+          },
+          "source": "user"
+        }
+      ],
+      "evidence": {
+        "segment_id": "seg_6",
+        "timestamp_s": 74.2,
+        "frame_t_s": null
+      },
+      "resolution": null
+    },
+    {
+      "id": "unc_2",
+      "type": "missing_quantity",
+      "state": "open",
+      "target": {
+        "kind": "ingredient",
+        "id": "ing_5"
+      },
+      "question": {
+        "en": "Dadi didn't say how much cardamom to add. How much would you like to use?",
+        "hi": "दादी ने इलायची की मात्रा नहीं बताई। आप कितनी इलायची डालना चाहेंगे?"
+      },
+      "options": [
+        {
+          "id": "opt_1",
+          "label": {
+            "en": "¼ tsp",
+            "hi": "¼ छोटा चम्मच"
+          },
+          "value": {
+            "value": 0.25,
+            "unit": "tsp"
+          },
+          "source": "agent_suggestion"
+        },
+        {
+          "id": "opt_2",
+          "label": {
+            "en": "½ tsp",
+            "hi": "½ छोटा चम्मच"
+          },
+          "value": {
+            "value": 0.5,
+            "unit": "tsp"
+          },
+          "source": "agent_suggestion"
+        },
+        {
+          "id": "opt_3",
+          "label": {
+            "en": "2 pieces",
+            "hi": "2 दाने"
+          },
+          "value": {
+            "value": 2.0,
+            "unit": "piece"
+          },
+          "source": "agent_suggestion"
+        },
+        {
+          "id": "opt_4",
+          "label": {
+            "en": "Keep 'to taste'",
+            "hi": "स्वादानुसार रखें"
+          },
+          "value": {
+            "value": null,
+            "unit": "to_taste"
+          },
+          "source": "user"
+        }
+      ],
+      "evidence": {
+        "segment_id": "seg_7",
+        "timestamp_s": 86.5,
+        "frame_t_s": null
+      },
+      "resolution": null
+    },
+    {
+      "id": "unc_3",
+      "type": "vague_quantity",
+      "state": "open",
+      "target": {
+        "kind": "ingredient",
+        "id": "ing_6"
+      },
+      "question": {
+        "en": "Dadi said 'ek mutthi' cashews and almonds. How much should we add?",
+        "hi": "दादी ने 'एक मुट्ठी' काजू-बादाम कहा। हम कितना डालें?"
+      },
+      "options": [
+        {
+          "id": "opt_1",
+          "label": {
+            "en": "¼ cup",
+            "hi": "¼ कप"
+          },
+          "value": {
+            "value": 0.25,
+            "unit": "cup"
+          },
+          "source": "agent_suggestion"
+        },
+        {
+          "id": "opt_2",
+          "label": {
+            "en": "¼ cup",
+            "hi": "¼ कप"
+          },
+          "value": {
+            "value": 0.33,
+            "unit": "cup"
+          },
+          "source": "agent_suggestion"
+        },
+        {
+          "id": "opt_3",
+          "label": {
+            "en": "Keep 'to taste'",
+            "hi": "स्वादानुसार रखें"
+          },
+          "value": {
+            "value": null,
+            "unit": "to_taste"
+          },
+          "source": "user"
+        }
+      ],
+      "evidence": {
+        "segment_id": "seg_8",
+        "timestamp_s": 112.0,
+        "frame_t_s": null
+      },
+      "resolution": null
+    }
+  ],
+  "user_overrides": [],
+  "created_at": "2026-12-20T12:10:52.262247Z",
+  "updated_at": "2026-12-20T12:10:52.262247Z"
+}

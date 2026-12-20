@@ -23,7 +23,10 @@ class LocalizedText(BaseModel):
     en: str | None = None
     hi: str | None = None
 
-
+class QuantityValue(BaseModel):
+    value: float | None = None
+    unit: Unit
+    
 # 2. Quantity model
 class Quantity(BaseModel):
     value: float | None = None
@@ -123,6 +126,9 @@ class Transcript(BaseModel):
     text: str
     segments: list[TranscriptSegment] = Field(default_factory=list)
 
+class EstimatedQuantity(BaseModel):
+    ingredient_id: str
+    text: str
 
 # 13. Video frame
 class Frame(BaseModel):
