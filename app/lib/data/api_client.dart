@@ -1,16 +1,18 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
+
+import 'models/models.dart';
 
 const apiBaseUrl = String.fromEnvironment(
   'API_BASE_URL',
-  defaultValue: 'http://localhost:8000/api/v1',
+  defaultValue: 'http://10.0.2.2:8000/api/v1',
 );
 
-final deviceIdStoreProvider = Provider<DeviceIdStore>(
-  (ref) => DeviceIdStore(const FlutterSecureStorage()),
-);
+final deviceIdStoreProvider = Provider<DeviceIdStore>((ref) => DeviceIdStore());
 
 final dioProvider = Provider<Dio>((ref) {
   final dio = Dio(BaseOptions(baseUrl: apiBaseUrl));
@@ -21,13 +23,18 @@ final dioProvider = Provider<Dio>((ref) {
   return dio;
 });
 
+final apiClientProvider = Provider<ApiClient>(
+  (ref) => ApiClient(ref.watch(dioProvider)),
+);
+
 class DeviceIdStore {
-  DeviceIdStore(this._storage, {this._uuid = const Uuid()});
+  DeviceIdStore({Future<SharedPreferences> Function()? loadPreferences})
+    : _loadPreferences = loadPreferences ?? SharedPreferences.getInstance;
 
   static const _storageKey = 'device_id';
 
-  final FlutterSecureStorage _storage;
-  final Uuid _uuid;
+  final Future<SharedPreferences> Function() _loadPreferences;
+  final Uuid _uuid = const Uuid();
   Future<String>? _deviceIdFuture;
 
   Future<String> getOrCreate() async {
@@ -43,13 +50,15 @@ class DeviceIdStore {
   }
 
   Future<String> _readOrCreate() async {
-    final storedId = await _storage.read(key: _storageKey);
-    if (storedId != null && storedId.isNotEmpty) {
-      return storedId;
-    }
+    final preferences = await _loadPreferences();
+    final storedId = preferences.getString(_storageKey);
+    if (storedId != null && storedId.isNotEmpty) return storedId;
 
     final deviceId = _uuid.v4();
-    await _storage.write(key: _storageKey, value: deviceId);
+    final saved = await preferences.setString(_storageKey, deviceId);
+    if (!saved) {
+      throw StateError('Could not persist the device ID.');
+    }
     return deviceId;
   }
 }
@@ -76,5 +85,215 @@ class DeviceIdInterceptor extends Interceptor {
         ),
       );
     }
+  }
+}
+
+class ApiException implements Exception {
+  const ApiException({
+    required this.code,
+    required this.message,
+    this.statusCode,
+  });
+
+  final String code;
+  final String message;
+  final int? statusCode;
+
+  @override
+  String toString() => 'ApiException($code): $message';
+}
+
+class ApiClient {
+  ApiClient(this._dio);
+
+  final Dio _dio;
+
+  Future<List<RecipeSummary>> getRecipes() => _request(() async {
+    final json = await _dio.get<JsonMap>('recipes');
+    final items = (json.data!['items'] as List)
+        .map((item) => RecipeSummary.fromJson(item as JsonMap))
+        .toList();
+    return items;
+  });
+
+  Future<Recipe> getRecipe(String id) => _request(
+    () async => Recipe.fromJson((await _dio.get<JsonMap>('recipes/$id')).data!),
+  );
+
+  Future<Recipe> getDemoRecipe() => _request(
+    () async =>
+        Recipe.fromJson((await _dio.get<JsonMap>('recipes/demo')).data!),
+  );
+
+  Future<Recipe> getDemoCombinedRecipe() => _request(
+    () async => Recipe.fromJson(
+      (await _dio.get<JsonMap>('recipes/demo-combined')).data!,
+    ),
+  );
+
+  Future<Recipe> patchRecipe(String id, JsonMap patch) => _request(
+    () async => Recipe.fromJson(
+      (await _dio.patch<JsonMap>('recipes/$id', data: patch)).data!,
+    ),
+  );
+
+  Future<Recipe> resolveUncertainty(
+    String recipeId,
+    String uncertaintyId, {
+    required String action,
+    String? optionId,
+    Quantity? custom,
+  }) => _request(
+    () async => Recipe.fromJson(
+      (await _dio.patch<JsonMap>(
+        'recipes/$recipeId/uncertainties/$uncertaintyId',
+        data: {
+          'action': action,
+          'option_id': optionId,
+          'custom': custom?.toJson(),
+        },
+      )).data!,
+    ),
+  );
+
+  Future<RecipeProgress> getProgress(String recipeId) => _request(
+    () async => RecipeProgress.fromJson(
+      (await _dio.get<JsonMap>('recipes/$recipeId/progress')).data!,
+    ),
+  );
+
+  Future<RecipeProgress> putProgress(
+    String recipeId,
+    RecipeProgress progress,
+  ) => _request(
+    () async => RecipeProgress.fromJson(
+      (await _dio.put<JsonMap>(
+        'recipes/$recipeId/progress',
+        data: progress.toJson(),
+      )).data!,
+    ),
+  );
+
+  Future<ScaleResult> scale(String recipeId, {required int servings}) =>
+      _request(
+        () async => ScaleResult.fromJson(
+          (await _dio.post<JsonMap>(
+            'recipes/$recipeId/scale',
+            data: {'servings': servings},
+          )).data!,
+        ),
+      );
+
+  Future<Recipe> translate(String recipeId, {required String targetLanguage}) =>
+      _request(
+        () async => Recipe.fromJson(
+          (await _dio.post<JsonMap>(
+            'recipes/$recipeId/translate',
+            data: {'target_language': targetLanguage},
+          )).data!,
+        ),
+      );
+
+  Future<JsonMap> createRecipe({
+    String? audioPath,
+    String? videoPath,
+    required String language,
+    String? title,
+  }) => _request(() async {
+    if ((audioPath == null || audioPath.isEmpty) &&
+        (videoPath == null || videoPath.isEmpty)) {
+      throw ArgumentError('An audio or video file is required.');
+    }
+    final data = <String, dynamic>{'language': language};
+    if (title != null) data['title'] = title;
+    if (audioPath != null) {
+      data['audio'] = await MultipartFile.fromFile(audioPath);
+    }
+    if (videoPath != null) {
+      data['video'] = await MultipartFile.fromFile(videoPath);
+    }
+    final response = await _dio.post<JsonMap>(
+      'recipes',
+      data: FormData.fromMap(data),
+    );
+    return response.data!;
+  });
+
+  Future<Job> getJob(String id) => _request(
+    () async => Job.fromJson((await _dio.get<JsonMap>('jobs/$id')).data!),
+  );
+
+  Future<Job> retryJob(String id) => _request(
+    () async =>
+        Job.fromJson((await _dio.post<JsonMap>('jobs/$id/retry')).data!),
+  );
+
+  Future<User> getUser() => _request(
+    () async => User.fromJson((await _dio.get<JsonMap>('users/me')).data!),
+  );
+
+  Future<User> putUser(User user) => _request(
+    () async => User.fromJson(
+      (await _dio.put<JsonMap>(
+        'users/me',
+        data: {
+          'language': user.language,
+          'preferences': user.preferences.toJson(),
+        },
+      )).data!,
+    ),
+  );
+
+  Future<T> _request<T>(Future<T> Function() callback) async {
+    try {
+      return await callback();
+    } on DioException catch (error) {
+      throw _mapDioException(error);
+    }
+  }
+
+  ApiException _mapDioException(DioException error) {
+    final response = error.response;
+    final data = response?.data;
+    if (data is String) {
+      try {
+        return _exceptionFromJson(
+          jsonDecode(data) as Map<String, dynamic>,
+          response?.statusCode,
+        );
+      } on FormatException {
+        // Fall through to the transport-level error below.
+      } on TypeError {
+        // Fall through to the transport-level error below.
+      }
+    } else if (data is Map) {
+      return _exceptionFromJson(
+        Map<String, dynamic>.from(data),
+        response?.statusCode,
+      );
+    }
+
+    return ApiException(
+      code: response == null ? 'NETWORK_ERROR' : 'HTTP_ERROR',
+      message: error.message ?? 'The request could not be completed.',
+      statusCode: response?.statusCode,
+    );
+  }
+
+  ApiException _exceptionFromJson(Map<String, dynamic> json, int? statusCode) {
+    final envelope = json['error'];
+    if (envelope is Map) {
+      final error = Map<String, dynamic>.from(envelope);
+      return ApiException(
+        code: error['code'] as String? ?? 'INTERNAL',
+        message: error['message'] as String? ?? 'The request failed.',
+        statusCode: statusCode,
+      );
+    }
+    return ApiException(
+      code: statusCode == null ? 'NETWORK_ERROR' : 'HTTP_ERROR',
+      message: 'The request could not be completed.',
+      statusCode: statusCode,
+    );
   }
 }

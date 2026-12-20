@@ -1,0 +1,456 @@
+{
+  "id": "demo-gajar-halwa",
+  "device_id": "00000000-0000-4000-8000-000000000001",
+  "kind": "recorded",
+  "parent_recipe_ids": [],
+  "status": "needs_review",
+  "title": {
+    "en": "Dadi's Carrot Halwa",
+    "hi": "दादी का गाजर का हलवा"
+  },
+  "summary": null,
+  "source_language": "hi",
+  "display_language": "hi",
+  "base_servings": 4,
+  "base_servings_assumed": true,
+  "media": {
+    "audio_s3_key": "devices/demo/recipes/demo-gajar-halwa/raw/audio.m4a",
+    "clean_audio_s3_key": "devices/demo/recipes/demo-gajar-halwa/clean/audio.wav",
+    "video_s3_key": null,
+    "duration_s": 164.2,
+    "frames": [],
+    "captions": {
+      "en": "devices/demo/recipes/demo-gajar-halwa/captions/en.vtt",
+      "hi": "devices/demo/recipes/demo-gajar-halwa/captions/hi.vtt"
+    }
+  },
+  "transcript": {
+    "language_code": "hi-IN",
+    "text": "सबसे पहले गाजर कद्दूकस करें। घी गरम करके गाजर भूनें। दूध डालकर पकाएं।",
+    "segments": [
+      {
+        "id": "seg_1",
+        "start_s": 3.1,
+        "end_s": 7.8,
+        "text": "Sabse pehle ek kilo gajar kaddukas kar lo.",
+        "confidence": 0.94,
+        "translations": {
+          "en": "First, grate one kilogram of carrots.",
+          "hi": "सबसे पहले एक किलो गाजर कद्दूकस करें।"
+        }
+      },
+      {
+        "id": "seg_2",
+        "start_s": 28.0,
+        "end_s": 71.5,
+        "text": "Ghee garam karke gajar ko gahra rang aane tak bhuno.",
+        "confidence": 0.91,
+        "translations": {
+          "en": "Heat the ghee and sauté the carrots until deeply coloured.",
+          "hi": "घी गरम करके गाजर को गहरा रंग आने तक भूनें।"
+        }
+      }
+    ]
+  },
+  "ingredients": [
+    {
+      "id": "ing_carrots",
+      "name": {
+        "en": "Carrots, grated",
+        "hi": "गाजर, कद्दूकस की हुई"
+      },
+      "quantity": {
+        "value": 1,
+        "unit": "kg",
+        "qualifier": "exact",
+        "source": "audio"
+      },
+      "raw_phrase": "ek kilo gajar kaddukas kar lo",
+      "note": {
+        "en": null,
+        "hi": null
+      },
+      "timestamp_s": 3.1,
+      "optional": false,
+      "uncertainty_ids": []
+    },
+    {
+      "id": "ing_ghee",
+      "name": {
+        "en": "Ghee",
+        "hi": "घी"
+      },
+      "quantity": {
+        "value": 3,
+        "unit": "tbsp",
+        "qualifier": "exact",
+        "source": "audio"
+      },
+      "raw_phrase": "teen bade chamach ghee",
+      "note": {
+        "en": null,
+        "hi": null
+      },
+      "timestamp_s": 18.2,
+      "optional": false,
+      "uncertainty_ids": []
+    },
+    {
+      "id": "ing_milk",
+      "name": {
+        "en": "Milk",
+        "hi": "दूध"
+      },
+      "quantity": {
+        "value": 1,
+        "unit": "l",
+        "qualifier": "exact",
+        "source": "audio"
+      },
+      "raw_phrase": "ek liter doodh",
+      "note": {
+        "en": null,
+        "hi": null
+      },
+      "timestamp_s": 72.1,
+      "optional": false,
+      "uncertainty_ids": []
+    },
+    {
+      "id": "ing_sugar",
+      "name": {
+        "en": "Sugar",
+        "hi": "चीनी"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "to_taste",
+        "qualifier": "vague",
+        "source": "audio",
+        "vague_text": "thoda sa"
+      },
+      "raw_phrase": "cheeni thoda sa daalo, chakh ke dekhna",
+      "note": {
+        "en": "Dadi said 'a little'; confirm the amount.",
+        "hi": "दादी ने 'थोड़ी सी' कहा — मात्रा की पुष्टि करें।"
+      },
+      "timestamp_s": 92.4,
+      "optional": false,
+      "uncertainty_ids": [
+        "unc_sugar"
+      ]
+    },
+    {
+      "id": "ing_cardamom",
+      "name": {
+        "en": "Cardamom",
+        "hi": "इलायची"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "other",
+        "qualifier": "missing",
+        "source": "audio"
+      },
+      "raw_phrase": "elaichi daal dena",
+      "note": {
+        "en": "The amount was not specified.",
+        "hi": "मात्रा नहीं बताई गई।"
+      },
+      "timestamp_s": 119.0,
+      "optional": false,
+      "uncertainty_ids": [
+        "unc_cardamom"
+      ]
+    },
+    {
+      "id": "ing_nuts",
+      "name": {
+        "en": "Chopped nuts",
+        "hi": "कटे हुए मेवे"
+      },
+      "quantity": {
+        "value": null,
+        "unit": "handful",
+        "qualifier": "vague",
+        "source": "audio",
+        "vague_text": "ek mutthi"
+      },
+      "raw_phrase": "upar se ek mutthi meve daal do",
+      "note": {
+        "en": "A handful; adjust to taste.",
+        "hi": "एक मुट्ठी; स्वादानुसार बदलें।"
+      },
+      "timestamp_s": 137.6,
+      "optional": true,
+      "uncertainty_ids": [
+        "unc_nuts"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_grate",
+      "order": 1,
+      "text": {
+        "en": "Wash, peel, and grate the carrots.",
+        "hi": "गाजर धोकर, छीलकर कद्दूकस करें।"
+      },
+      "cue": null,
+      "cue_type": null,
+      "stage": "prep",
+      "start_s": 3.1,
+      "end_s": 17.9,
+      "ingredient_ids": [
+        "ing_carrots"
+      ],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step_heat_ghee",
+      "order": 2,
+      "text": {
+        "en": "Warm the ghee in a heavy pan.",
+        "hi": "भारी कड़ाही में घी गरम करें।"
+      },
+      "cue": null,
+      "cue_type": null,
+      "stage": "heat",
+      "start_s": 18.0,
+      "end_s": 27.9,
+      "ingredient_ids": [
+        "ing_ghee"
+      ],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step_saute",
+      "order": 3,
+      "text": {
+        "en": "Add the grated carrots and sauté.",
+        "hi": "कद्दूकस की हुई गाजर डालकर भूनें।"
+      },
+      "cue": {
+        "en": "Keep sautéing until the carrots turn a deeper colour and the raw smell is gone.",
+        "hi": "गाजर का रंग गहरा होने और कच्ची खुशबू जाने तक भूनते रहें।"
+      },
+      "cue_type": "visual",
+      "stage": "saute",
+      "start_s": 28.0,
+      "end_s": 71.5,
+      "ingredient_ids": [
+        "ing_carrots",
+        "ing_ghee"
+      ],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step_milk",
+      "order": 4,
+      "text": {
+        "en": "Pour in the milk and simmer until the carrots soften.",
+        "hi": "दूध डालें और गाजर नरम होने तक धीमी आँच पर पकाएँ।"
+      },
+      "cue": null,
+      "cue_type": null,
+      "stage": "simmer",
+      "start_s": 72.0,
+      "end_s": 91.9,
+      "ingredient_ids": [
+        "ing_milk",
+        "ing_carrots"
+      ],
+      "uncertainty_ids": []
+    },
+    {
+      "id": "step_sugar_cardamom",
+      "order": 5,
+      "text": {
+        "en": "Add sugar to taste and the cardamom.",
+        "hi": "स्वादानुसार चीनी और इलायची डालें।"
+      },
+      "cue": null,
+      "cue_type": null,
+      "stage": "season",
+      "start_s": 92.0,
+      "end_s": 136.9,
+      "ingredient_ids": [
+        "ing_sugar",
+        "ing_cardamom"
+      ],
+      "uncertainty_ids": [
+        "unc_sugar",
+        "unc_cardamom"
+      ]
+    },
+    {
+      "id": "step_nuts",
+      "order": 6,
+      "text": {
+        "en": "Scatter the nuts over the halwa.",
+        "hi": "हलवे के ऊपर मेवे डालें।"
+      },
+      "cue": null,
+      "cue_type": null,
+      "stage": "finish",
+      "start_s": 137.0,
+      "end_s": 148.0,
+      "ingredient_ids": [
+        "ing_nuts"
+      ],
+      "uncertainty_ids": [
+        "unc_nuts"
+      ]
+    },
+    {
+      "id": "step_finish",
+      "order": 7,
+      "text": {
+        "en": "Cook until the milk is absorbed and ghee begins to leave the sides.",
+        "hi": "दूध सूखने और घी किनारे छोड़ने तक पकाएँ।"
+      },
+      "cue": {
+        "en": "The milk should be absorbed and a little ghee should leave the sides of the pan.",
+        "hi": "दूध सूख जाए और कड़ाही के किनारों पर थोड़ा घी दिखने लगे।"
+      },
+      "cue_type": "visual",
+      "stage": "finish",
+      "start_s": 148.1,
+      "end_s": 164.2,
+      "ingredient_ids": [
+        "ing_carrots",
+        "ing_ghee",
+        "ing_milk"
+      ],
+      "uncertainty_ids": []
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "unc_sugar",
+      "type": "vague_quantity",
+      "state": "open",
+      "target": {
+        "kind": "ingredient",
+        "id": "ing_sugar"
+      },
+      "question": {
+        "en": "How much sugar did Dadi add?",
+        "hi": "दादी ने कितनी चीनी डाली?"
+      },
+      "options": [
+        {
+          "id": "sugar_half_cup",
+          "label": {
+            "en": "½ cup",
+            "hi": "½ कप"
+          },
+          "value": {
+            "value": 0.5,
+            "unit": "cup"
+          },
+          "source": "agent_suggestion"
+        },
+        {
+          "id": "sugar_to_taste",
+          "label": {
+            "en": "Keep it to taste",
+            "hi": "स्वादानुसार रखें"
+          },
+          "value": {
+            "value": null,
+            "unit": "to_taste"
+          },
+          "source": "user"
+        }
+      ],
+      "evidence": {
+        "segment_id": "seg_2",
+        "timestamp_s": 92.4,
+        "frame_t_s": null
+      },
+      "resolution": null
+    },
+    {
+      "id": "unc_cardamom",
+      "type": "missing_quantity",
+      "state": "open",
+      "target": {
+        "kind": "ingredient",
+        "id": "ing_cardamom"
+      },
+      "question": {
+        "en": "How much cardamom should be added?",
+        "hi": "कितनी इलायची डालनी चाहिए?"
+      },
+      "options": [
+        {
+          "id": "cardamom_two_pods",
+          "label": {
+            "en": "2 pods",
+            "hi": "2 फली"
+          },
+          "value": {
+            "value": 2,
+            "unit": "piece"
+          },
+          "source": "agent_suggestion"
+        },
+        {
+          "id": "cardamom_pinch",
+          "label": {
+            "en": "A pinch of ground cardamom",
+            "hi": "एक चुटकी पिसी इलायची"
+          },
+          "value": {
+            "value": 1,
+            "unit": "pinch"
+          },
+          "source": "agent_suggestion"
+        }
+      ],
+      "evidence": {
+        "segment_id": "seg_2",
+        "timestamp_s": 119.0,
+        "frame_t_s": null
+      },
+      "resolution": null
+    },
+    {
+      "id": "unc_nuts",
+      "type": "vague_quantity",
+      "state": "open",
+      "target": {
+        "kind": "ingredient",
+        "id": "ing_nuts"
+      },
+      "question": {
+        "en": "Would you like to keep the nuts as a handful or specify an amount?",
+        "hi": "मेवे एक मुट्ठी रखें या कोई निश्चित मात्रा बताएँ?"
+      },
+      "options": [
+        {
+          "id": "nuts_handful",
+          "label": {
+            "en": "Keep a handful",
+            "hi": "एक मुट्ठी रखें"
+          },
+          "value": {
+            "value": null,
+            "unit": "handful"
+          },
+          "source": "user"
+        }
+      ],
+      "evidence": {
+        "segment_id": "seg_2",
+        "timestamp_s": 137.6,
+        "frame_t_s": null
+      },
+      "resolution": null
+    }
+  ],
+  "user_overrides": [],
+  "created_at": "2026-12-18T09:00:00Z",
+  "updated_at": "2026-12-18T09:02:10Z"
+}

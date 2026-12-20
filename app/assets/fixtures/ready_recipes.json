@@ -1,0 +1,116 @@
+[
+  {
+    "id": "ready-kheer",
+    "kind": "recorded",
+    "parent_recipe_ids": [],
+    "status": "ready",
+    "title": {
+      "en": "Nani's Rice Kheer",
+      "hi": "नानी की चावल की खीर"
+    },
+    "summary": null,
+    "source_language": "hi",
+    "display_language": "hi",
+    "base_servings": 4,
+    "base_servings_assumed": false,
+    "media": {
+      "audio_s3_key": null,
+      "clean_audio_s3_key": null,
+      "video_s3_key": null,
+      "duration_s": 120.0,
+      "frames": [],
+      "captions": {}
+    },
+    "transcript": null,
+    "ingredients": [
+      {
+        "id": "kheer_rice",
+        "name": {"en": "Rice", "hi": "चावल"},
+        "quantity": {"value": 0.5, "unit": "cup", "qualifier": "exact", "source": "audio"},
+        "raw_phrase": null,
+        "note": {"en": null, "hi": null},
+        "timestamp_s": 4.0,
+        "optional": false,
+        "uncertainty_ids": []
+      },
+      {
+        "id": "kheer_milk",
+        "name": {"en": "Milk", "hi": "दूध"},
+        "quantity": {"value": 1, "unit": "l", "qualifier": "exact", "source": "audio"},
+        "raw_phrase": null,
+        "note": {"en": null, "hi": null},
+        "timestamp_s": 8.0,
+        "optional": false,
+        "uncertainty_ids": []
+      }
+    ],
+    "steps": [
+      {
+        "id": "kheer_step_1",
+        "order": 1,
+        "text": {"en": "Simmer the rice in milk until creamy.", "hi": "चावल को दूध में मलाईदार होने तक पकाएँ।"},
+        "cue": null,
+        "cue_type": null,
+        "stage": "simmer",
+        "start_s": 10.0,
+        "end_s": 120.0,
+        "ingredient_ids": ["kheer_rice", "kheer_milk"],
+        "uncertainty_ids": []
+      }
+    ],
+    "uncertainties": [],
+    "user_overrides": [],
+    "created_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "id": "ready-family-dessert",
+    "kind": "combined",
+    "parent_recipe_ids": ["ready-kheer", "demo-gajar-halwa"],
+    "status": "ready",
+    "title": {
+      "en": "Family Dessert Fusion",
+      "hi": "परिवार की मिठाई का संगम"
+    },
+    "summary": {
+      "en": "A creamy milk base inspired by kheer with the warm carrot and cardamom notes of halwa.",
+      "hi": "खीर से प्रेरित मलाईदार दूध का आधार, जिसमें हलवे के गाजर और इलायची के स्वाद हैं।"
+    },
+    "source_language": "hi",
+    "display_language": "en",
+    "base_servings": 4,
+    "base_servings_assumed": false,
+    "media": null,
+    "transcript": null,
+    "ingredients": [
+      {
+        "id": "fusion_milk",
+        "name": {"en": "Milk", "hi": "दूध"},
+        "quantity": {"value": 1, "unit": "l", "qualifier": "exact", "source": "audio"},
+        "raw_phrase": null,
+        "note": {"en": null, "hi": null},
+        "timestamp_s": null,
+        "optional": false,
+        "uncertainty_ids": []
+      }
+    ],
+    "steps": [
+      {
+        "id": "fusion_step_1",
+        "order": 1,
+        "text": {"en": "Simmer the milk until creamy, then fold in the cooked carrots.", "hi": "दूध को मलाईदार होने तक पकाएँ, फिर पकी गाजर मिलाएँ।"},
+        "cue": null,
+        "cue_type": null,
+        "stage": "simmer",
+        "start_s": null,
+        "end_s": null,
+        "ingredient_ids": ["fusion_milk"],
+        "uncertainty_ids": []
+      }
+    ],
+    "uncertainties": [],
+    "user_overrides": [],
+    "created_at": "2026-12-19T11:00:00Z",
+    "updated_at": "2026-12-19T11:00:00Z"
+  }
+]
