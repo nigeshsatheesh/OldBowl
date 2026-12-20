@@ -1,119 +1,42 @@
-"""Pydantic v2 models and enums mirroring backend-schema.md §2, §3.2, and §7."""
-
-from __future__ import annotations
 
 from datetime import datetime
-from enum import Enum
-from typing import Any, Literal
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, Field
 
-
-# ---------------------------------------------------------------------------
-# Enums (backend-schema.md §2)
-# ---------------------------------------------------------------------------
-
-
-class RecipeStatus(str, Enum):
-    processing = "processing"
-    needs_review = "needs_review"
-    ready = "ready"
-    failed = "failed"
-
-
-class RecipeKind(str, Enum):
-    recorded = "recorded"
-    combined = "combined"
+from .enums import (
+    Language,
+    RecipeStatus,
+    RecipeKind,
+    Unit,
+    Qualifier,
+    QuantitySource,
+    CueType,
+    Stage,
+    UncertaintyType,
+    UncertaintyState,
+)
 
 
-class Unit(str, Enum):
-    tsp = "tsp"
-    tbsp = "tbsp"
-    cup = "cup"
-    ml = "ml"
-    l = "l"
-    g = "g"
-    kg = "kg"
-    piece = "piece"
-    pinch = "pinch"
-    handful = "handful"
-    to_taste = "to_taste"
-    other = "other"
-
-
-class Qualifier(str, Enum):
-    exact = "exact"
-    approx = "approx"
-    vague = "vague"
-    missing = "missing"
-
-
-class QuantitySource(str, Enum):
-    audio = "audio"
-    video = "video"
-    user = "user"
-    agent_suggestion = "agent_suggestion"
-
-
-class CueType(str, Enum):
-    visual = "visual"
-    smell = "smell"
-    sound = "sound"
-    texture = "texture"
-    time = "time"
-    other = "other"
-
-
-class Stage(str, Enum):
-    prep = "prep"
-    heat = "heat"
-    saute = "saute"
-    add_liquid = "add_liquid"
-    simmer = "simmer"
-    reduce = "reduce"
-    season = "season"
-    finish = "finish"
-    serve = "serve"
-    other = "other"
-
-
-class UncertaintyType(str, Enum):
-    missing_quantity = "missing_quantity"
-    vague_quantity = "vague_quantity"
-    unclear_step = "unclear_step"
-    inconsistency = "inconsistency"
-    audio_video_mismatch = "audio_video_mismatch"
-
-
-class UncertaintyState(str, Enum):
-    open = "open"
-    resolved = "resolved"
-    skipped = "skipped"
-
-
-# ---------------------------------------------------------------------------
-# Shared & nested models (backend-schema.md §1, §3.2, §7)
-# ---------------------------------------------------------------------------
-
-
+# 1. Localized text
 class LocalizedText(BaseModel):
-    en: str
+    en: str | None = None
     hi: str | None = None
-
 
 class QuantityValue(BaseModel):
     value: float | None = None
     unit: Unit
-
-
+    
+# 2. Quantity model
 class Quantity(BaseModel):
     value: float | None = None
     unit: Unit
     qualifier: Qualifier
-    source: QuantitySource = QuantitySource.audio
+    source: QuantitySource
     vague_text: str | None = None
 
 
+# 3. Ingredient model
 class Ingredient(BaseModel):
     id: str
     name: LocalizedText
@@ -125,43 +48,55 @@ class Ingredient(BaseModel):
     uncertainty_ids: list[str] = Field(default_factory=list)
 
 
+# 4. Recipe step
 class Step(BaseModel):
     id: str
     order: int
     text: LocalizedText
     cue: LocalizedText | None = None
     cue_type: CueType | None = None
-    stage: Stage = Stage.other
+    stage: Stage
     start_s: float | None = None
     end_s: float | None = None
     ingredient_ids: list[str] = Field(default_factory=list)
     uncertainty_ids: list[str] = Field(default_factory=list)
 
 
+# 5. Suggested quantity value
+class OptionValue(BaseModel):
+    value: float | None = None
+    unit: Unit
+
+
+# 6. Uncertainty option
+class UncertaintyOption(BaseModel):
+    id: str
+    label: LocalizedText
+    value: OptionValue
+    source: QuantitySource
+
+
+# 7. Uncertainty target
 class UncertaintyTarget(BaseModel):
     kind: Literal["ingredient", "step"]
     id: str
 
 
+# 8. Evidence supporting uncertainty
 class UncertaintyEvidence(BaseModel):
     segment_id: str | None = None
     timestamp_s: float | None = None
     frame_t_s: float | None = None
 
 
+# 9. Resolution details
 class UncertaintyResolution(BaseModel):
     option_id: str | None = None
-    custom: QuantityValue | None = None
-    resolved_at: datetime
+    custom: OptionValue | None = None
+    resolved_at: datetime | None = None
 
 
-class UncertaintyOption(BaseModel):
-    id: str
-    label: LocalizedText
-    value: QuantityValue | None = None
-    source: QuantitySource = QuantitySource.agent_suggestion
-
-
+# 10. Complete uncertainty model
 class Uncertainty(BaseModel):
     id: str
     type: UncertaintyType
@@ -169,73 +104,143 @@ class Uncertainty(BaseModel):
     target: UncertaintyTarget
     question: LocalizedText
     options: list[UncertaintyOption] = Field(default_factory=list)
-    evidence: UncertaintyEvidence = Field(default_factory=UncertaintyEvidence)
+    evidence: UncertaintyEvidence = Field(
+        default_factory=UncertaintyEvidence
+    )
     resolution: UncertaintyResolution | None = None
 
 
+# 11. Transcript segment
 class TranscriptSegment(BaseModel):
     id: str
     start_s: float
     end_s: float
     text: str
-    confidence: float = Field(ge=0.0, le=1.0)
+    confidence: float | None = None
     translations: LocalizedText | None = None
 
 
+# 12. Complete transcript
 class Transcript(BaseModel):
     language_code: str
     text: str
     segments: list[TranscriptSegment] = Field(default_factory=list)
 
-
 class EstimatedQuantity(BaseModel):
     ingredient_id: str
     text: str
 
-
+# 13. Video frame
 class Frame(BaseModel):
     t_s: float
     s3_key: str
     stage: Stage | None = None
     observed_ingredients: list[str] = Field(default_factory=list)
-    estimated_quantities: list[EstimatedQuantity] = Field(default_factory=list)
+    estimated_quantities: list[dict] = Field(default_factory=list)
 
 
+# 14. Media information
 class Media(BaseModel):
-    audio_s3_key: str | None = None
+    audio_s3_key: str
     clean_audio_s3_key: str | None = None
     video_s3_key: str | None = None
     duration_s: float | None = None
     frames: list[Frame] = Field(default_factory=list)
-    captions: dict[str, str | None] = Field(default_factory=dict)
+    captions: dict[str, str] = Field(default_factory=dict)
 
 
+# 15. User override
 class UserOverride(BaseModel):
     ingredient_id: str
-    field: str
-    value: Any
+    field: Literal["quantity"]
+    value: Quantity
     at: datetime
 
 
+# 16. Main Recipe model
 class Recipe(BaseModel):
-    model_config = ConfigDict(populate_by_name=True)
-
-    id: str | None = Field(default=None, alias="_id")
+    id: str
     device_id: str
-    kind: RecipeKind = RecipeKind.recorded
+
+    kind: RecipeKind
     parent_recipe_ids: list[str] = Field(default_factory=list)
-    status: RecipeStatus = RecipeStatus.processing
+    status: RecipeStatus
+
     title: LocalizedText
     summary: LocalizedText | None = None
-    source_language: Literal["en", "hi"] = "hi"
-    display_language: Literal["en", "hi"] = "en"
-    base_servings: int = Field(default=4, ge=1)
-    base_servings_assumed: bool = True
+
+    source_language: Language
+    display_language: Language
+
+    base_servings: int
+    base_servings_assumed: bool = False
+
     media: Media | None = None
     transcript: Transcript | None = None
+
     ingredients: list[Ingredient] = Field(default_factory=list)
     steps: list[Step] = Field(default_factory=list)
     uncertainties: list[Uncertainty] = Field(default_factory=list)
+
     user_overrides: list[UserOverride] = Field(default_factory=list)
-    created_at: datetime | None = None
-    updated_at: datetime | None = None
+
+    created_at: datetime
+    updated_at: datetime
+
+
+# 17. Recipe summary
+class RecipeSummary(BaseModel):
+    id: str
+    title: LocalizedText
+    status: RecipeStatus
+    kind: RecipeKind
+    display_language: Language
+
+    ingredient_count: int
+    step_count: int
+    has_video: bool
+    open_uncertainties: int
+
+    created_at: datetime
+
+
+# 18. Ingredient update model
+class IngredientUpdate(BaseModel):
+    name: LocalizedText | None = None
+    quantity: Quantity | None = None
+    note: LocalizedText | None = None
+
+
+# 19. Recipe update model
+class RecipeUpdate(BaseModel):
+    title: LocalizedText | None = None
+    display_language: Language | None = None
+    base_servings: int | None = Field(default=None, gt=0)
+    ingredients: dict[str, IngredientUpdate] | None = None
+
+
+# 20. Recipe progress model
+class RecipeProgress(BaseModel):
+    servings: int = Field(gt=0)
+    checked_ingredient_ids: list[str] = Field(default_factory=list)
+    current_step_id: str | None = None
+
+
+# 21. Recipe scaling request
+class ScaleRequest(BaseModel):
+    servings: int = Field(gt=0)
+
+
+# 22. Scaled ingredient
+class ScaledIngredient(BaseModel):
+    id: str
+    quantity: Quantity
+    display_hint: Literal["adjust_to_taste"] | None = None
+
+
+# 23. Recipe scaling result
+class ScaleResult(BaseModel):
+    servings: int
+    base_servings: int
+    base_servings_assumed: bool
+    ingredients: list[ScaledIngredient] = Field(default_factory=list)

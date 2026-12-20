@@ -122,11 +122,19 @@ app.*.symbols
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
 !/dev/ci/**/Gemfile.lock
 
-<<<<<<< HEAD
 # MCP configuration
 .vscode/mcp.json
 .mcp.json
 
 # Environment variables
 .env
+.env.*
+!*.env.example
 backend/.env
+
+# Python backend
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
