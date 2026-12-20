@@ -41,6 +41,9 @@ class _BowlyButtonState extends State<BowlyButton> {
   Widget build(BuildContext context) {
     final enabled = widget.onPressed != null;
     final pressed = enabled && _pressed;
+    final duration = MediaQuery.of(context).disableAnimations
+        ? Duration.zero
+        : const Duration(milliseconds: 120);
 
     return Semantics(
       button: true,
@@ -51,7 +54,7 @@ class _BowlyButtonState extends State<BowlyButton> {
         onTapCancel: enabled ? () => _setPressed(false) : null,
         onTap: widget.onPressed,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 120),
+          duration: duration,
           curve: Curves.easeOut,
           constraints: const BoxConstraints(minHeight: 48),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),

@@ -10,7 +10,7 @@ class ChecklistTile extends StatelessWidget {
     required this.quantity,
     required this.completed,
     required this.onCompletedChanged,
-    required this.onEdit,
+    this.onEdit,
     super.key,
   });
 
@@ -18,11 +18,14 @@ class ChecklistTile extends StatelessWidget {
   final Widget quantity;
   final bool completed;
   final ValueChanged<bool> onCompletedChanged;
-  final VoidCallback onEdit;
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
+    final animationDuration = MediaQuery.of(context).disableAnimations
+        ? Duration.zero
+        : const Duration(milliseconds: 320);
     final checkLabel = completed
         ? strings.markIngredientIncomplete(name)
         : strings.markIngredientComplete(name);
@@ -56,7 +59,7 @@ class ChecklistTile extends StatelessWidget {
                       ),
                       child: AnimatedScale(
                         scale: completed ? 1 : 0.4,
-                        duration: const Duration(milliseconds: 320),
+                        duration: animationDuration,
                         curve: Curves.elasticOut,
                         child: completed
                             ? const Icon(
@@ -100,13 +103,14 @@ class ChecklistTile extends StatelessWidget {
               ],
             ),
           ),
-          IconButton(
-            tooltip: strings.editIngredient,
-            onPressed: onEdit,
-            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            color: OB.black,
-            icon: const Icon(Icons.edit_outlined),
-          ),
+          if (onEdit != null)
+            IconButton(
+              tooltip: strings.editIngredient,
+              onPressed: onEdit,
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+              color: OB.black,
+              icon: const Icon(Icons.edit_outlined),
+            ),
         ],
       ),
     );

@@ -94,7 +94,7 @@ class QuantityText extends StatelessWidget {
       );
     }
 
-    final formattedValue = _formatNumber(value!);
+    final formattedValue = formatQuantityNumber(value!);
     final quantity = qualifier == QuantityQualifier.approx
         ? strings.approximateQuantity(formattedValue)
         : formattedValue;
@@ -109,30 +109,30 @@ class QuantityText extends StatelessWidget {
       ),
     );
   }
+}
 
-  String _formatNumber(num input) {
-    final number = input.toDouble();
-    final whole = number.floor();
-    final remainder = number - whole;
-    final fraction = switch (remainder) {
-      _ when (remainder - 0.5).abs() < 0.002 => '½',
-      _ when (remainder - 0.25).abs() < 0.002 => '¼',
-      _ when (remainder - 0.75).abs() < 0.002 => '¾',
-      _ when (remainder - (1 / 3)).abs() < 0.002 => '⅓',
-      _ => null,
-    };
+String formatQuantityNumber(num input) {
+  final number = input.toDouble();
+  final whole = number.floor();
+  final remainder = number - whole;
+  final fraction = switch (remainder) {
+    _ when (remainder - 0.5).abs() < 0.002 => '½',
+    _ when (remainder - 0.25).abs() < 0.002 => '¼',
+    _ when (remainder - 0.75).abs() < 0.002 => '¾',
+    _ when (remainder - (1 / 3)).abs() < 0.002 => '⅓',
+    _ => null,
+  };
 
-    if (fraction != null) {
-      return whole == 0 ? fraction : '$whole$fraction';
-    }
-
-    if (remainder < 0.002) {
-      return whole.toString();
-    }
-
-    return number
-        .toStringAsFixed(2)
-        .replaceFirst(RegExp(r'0+$'), '')
-        .replaceFirst(RegExp(r'\.$'), '');
+  if (fraction != null) {
+    return whole == 0 ? fraction : '$whole$fraction';
   }
+
+  if (remainder < 0.002) {
+    return whole.toString();
+  }
+
+  return number
+      .toStringAsFixed(2)
+      .replaceFirst(RegExp(r'0+$'), '')
+      .replaceFirst(RegExp(r'\.$'), '');
 }

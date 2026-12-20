@@ -301,6 +301,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routeCookTitle => 'Cook mode';
 
   @override
+  String get cookLoading => 'Getting the kitchen ready…';
+
+  @override
+  String get cookLoadFailed =>
+      'Bowly couldn\'t open Cook Mode. Please try again.';
+
+  @override
+  String cookStepCounter(int step, int total) {
+    return 'Step $step/$total';
+  }
+
+  @override
+  String get cookNoSteps => 'There are no steps for this recipe yet.';
+
+  @override
+  String get cookExit => 'Exit Cook Mode';
+
+  @override
+  String get cookPreviousStep => 'Previous step';
+
+  @override
+  String get cookNextStep => 'Next step';
+
+  @override
+  String get cookReplayStep => 'Replay this step';
+
+  @override
+  String get cookPlay => 'Play';
+
+  @override
+  String get cookPause => 'Pause';
+
+  @override
+  String get cookDemoPlayback => 'Demo playback';
+
+  @override
+  String get cookVoiceLabel => 'Dadi\'s voice';
+
+  @override
+  String cookPlaybackCounter(String elapsed, String total) {
+    return '$elapsed / $total';
+  }
+
+  @override
+  String cookSeekPosition(String time) {
+    return 'Playback position $time';
+  }
+
+  @override
+  String get cookCaptionsOn => 'Captions on';
+
+  @override
+  String get cookCaptionsOff => 'Captions off';
+
+  @override
+  String get cookCaptionUnavailable => 'No caption for this moment.';
+
+  @override
+  String cookIngredientsForStep(int count) {
+    return 'Ingredients for this step ($count)';
+  }
+
+  @override
+  String get cookNoIngredients => 'No ingredients are listed for this step.';
+
+  @override
+  String get cookPlaybackFailed =>
+      'Bowly couldn\'t play this media. You can still move through the steps.';
+
+  @override
+  String get cookProgressSaveFailed =>
+      'Bowly couldn\'t save your cooking progress. Please retry.';
+
+  @override
+  String get cookWakeLockUnavailable =>
+      'The screen may turn off while you cook.';
+
+  @override
   String get routeChatTitle => 'Ask Bowly';
 
   @override
@@ -930,4 +1008,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reviewAudioFailed =>
       'Bowly couldn\'t play that part of the recording.';
+
+  @override
+  String get reviewVideoMismatch => 'Video mismatch';
+
+  @override
+  String get reviewClip => 'Clip';
+
+  @override
+  String get reviewFrameUnavailable => 'Video frame unavailable';
+
+  @override
+  String get reviewMismatchMyOwn => 'My own';
+
+  @override
+  String reviewMismatchAudioOption(String quantity) {
+    return 'Audio: $quantity';
+  }
+
+  @override
+  String reviewMismatchVideoOption(String quantity) {
+    return 'Video: ~$quantity';
+  }
+
+  @override
+  String reviewMismatchQuestion(
+    String audioAmount,
+    String ingredient,
+    String videoAmount,
+  ) {
+    return 'Dadi said $audioAmount $ingredient, but the video looks like $videoAmount. Which one?';
+  }
+
+  @override
+  String reviewMismatchFallbackQuestion(String ingredient) {
+    return 'The video appears to show a different amount for $ingredient. Which amount should we use?';
+  }
+
+  @override
+  String get reviewMismatchIngredientFallback => 'this ingredient';
 }

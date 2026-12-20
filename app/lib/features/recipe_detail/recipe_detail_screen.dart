@@ -479,7 +479,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                 child: BowlyButton(
                   label: strings.startCooking,
                   onPressed: enableM2
-                      ? () => context.push('/cook/${recipe.id}')
+                      ? () => _openCook(context, recipe, progress)
                       : null,
                 ),
               ),
@@ -1356,6 +1356,28 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       _recipeOverride = updated;
       _scaledQuantities = null;
     });
+  }
+
+  Future<void> _openCook(
+    BuildContext context,
+    Recipe recipe,
+    RecipeProgress progress,
+  ) async {
+    final stepId = progress.currentStepId;
+    final location = stepId == null
+        ? '/cook/${recipe.id}'
+        : '/cook/${recipe.id}?step_id=${Uri.encodeQueryComponent(stepId)}';
+    final updated = await context.push<RecipeProgress>(location);
+    if (!mounted || updated == null) return;
+    setState(() {
+      _checkedIngredientIds = updated.checkedIngredientIds.toSet();
+      _servings = updated.servings;
+      _progressBase = updated;
+      _progressDirty = false;
+      _progressSaveFailed = false;
+      _scaledQuantities = null;
+    });
+    ref.invalidate(recipeDetailProvider(widget.recipeId));
   }
 
   Future<void> _editTitle(

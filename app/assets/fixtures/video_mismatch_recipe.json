@@ -1,0 +1,100 @@
+{
+  "id": "demo-video-mismatch",
+  "device_id": "00000000-0000-4000-8000-000000000001",
+  "kind": "recorded",
+  "parent_recipe_ids": [],
+  "status": "needs_review",
+  "title": {
+    "en": "Butter video check",
+    "hi": "मक्खन की वीडियो जाँच"
+  },
+  "summary": null,
+  "source_language": "en",
+  "display_language": "en",
+  "base_servings": 4,
+  "base_servings_assumed": false,
+  "media": {
+    "audio_s3_key": "devices/demo/recipes/demo-video-mismatch/raw/audio.m4a",
+    "clean_audio_s3_key": "devices/demo/recipes/demo-video-mismatch/clean/audio.wav",
+    "video_s3_key": "devices/demo/recipes/demo-video-mismatch/raw/video.mp4",
+    "duration_s": 64.0,
+    "frames": [],
+    "captions": {}
+  },
+  "transcript": null,
+  "ingredients": [
+    {
+      "id": "ing_butter",
+      "name": {
+        "en": "butter",
+        "hi": "मक्खन"
+      },
+      "quantity": {
+        "value": 3,
+        "unit": "tbsp",
+        "qualifier": "exact",
+        "source": "audio"
+      },
+      "raw_phrase": "three tablespoons of butter",
+      "note": null,
+      "timestamp_s": 46.0,
+      "optional": false,
+      "uncertainty_ids": ["unc_butter_video"]
+    }
+  ],
+  "steps": [],
+  "uncertainties": [
+    {
+      "id": "unc_butter_video",
+      "type": "audio_video_mismatch",
+      "state": "open",
+      "target": {
+        "kind": "ingredient",
+        "id": "ing_butter"
+      },
+      "question": {
+        "en": "Dadi said 3 tbsp butter, but the video looks like about 2. Which one?",
+        "hi": "दादी ने 3 बड़ा चम्मच मक्खन कहा, पर वीडियो में लगभग 2 दिख रहे हैं। कौन सा रखें?"
+      },
+      "options": [
+        {
+          "id": "butter_audio_3_tbsp",
+          "label": {
+            "en": "Audio: 3 tbsp",
+            "hi": "ऑडियो: 3 बड़ा चम्मच"
+          },
+          "value": {
+            "value": 3,
+            "unit": "tbsp",
+            "qualifier": "exact",
+            "source": "audio"
+          },
+          "source": "audio"
+        },
+        {
+          "id": "butter_video_2_tbsp",
+          "label": {
+            "en": "Video: ~2 tbsp",
+            "hi": "वीडियो: लगभग 2 बड़ा चम्मच"
+          },
+          "value": {
+            "value": 2,
+            "unit": "tbsp",
+            "qualifier": "approx",
+            "source": "video"
+          },
+          "source": "video"
+        }
+      ],
+      "evidence": {
+        "segment_id": null,
+        "timestamp_s": 46.0,
+        "frame_t_s": 48.0
+      },
+      "resolution": null
+    }
+  ],
+  "user_overrides": [],
+  "created_at": "2026-12-20T08:00:00Z",
+  "updated_at": "2026-12-20T08:00:00Z"
+}

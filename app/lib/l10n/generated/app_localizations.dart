@@ -623,6 +623,138 @@ abstract class AppLocalizations {
   /// **'Cook mode'**
   String get routeCookTitle;
 
+  /// No description provided for @cookLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting the kitchen ready…'**
+  String get cookLoading;
+
+  /// No description provided for @cookLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t open Cook Mode. Please try again.'**
+  String get cookLoadFailed;
+
+  /// No description provided for @cookStepCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step}/{total}'**
+  String cookStepCounter(int step, int total);
+
+  /// No description provided for @cookNoSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no steps for this recipe yet.'**
+  String get cookNoSteps;
+
+  /// No description provided for @cookExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit Cook Mode'**
+  String get cookExit;
+
+  /// No description provided for @cookPreviousStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous step'**
+  String get cookPreviousStep;
+
+  /// No description provided for @cookNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get cookNextStep;
+
+  /// No description provided for @cookReplayStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay this step'**
+  String get cookReplayStep;
+
+  /// No description provided for @cookPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get cookPlay;
+
+  /// No description provided for @cookPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get cookPause;
+
+  /// No description provided for @cookDemoPlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo playback'**
+  String get cookDemoPlayback;
+
+  /// No description provided for @cookVoiceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dadi\'s voice'**
+  String get cookVoiceLabel;
+
+  /// No description provided for @cookPlaybackCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{elapsed} / {total}'**
+  String cookPlaybackCounter(String elapsed, String total);
+
+  /// No description provided for @cookSeekPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback position {time}'**
+  String cookSeekPosition(String time);
+
+  /// No description provided for @cookCaptionsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Captions on'**
+  String get cookCaptionsOn;
+
+  /// No description provided for @cookCaptionsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Captions off'**
+  String get cookCaptionsOff;
+
+  /// No description provided for @cookCaptionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No caption for this moment.'**
+  String get cookCaptionUnavailable;
+
+  /// No description provided for @cookIngredientsForStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients for this step ({count})'**
+  String cookIngredientsForStep(int count);
+
+  /// No description provided for @cookNoIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'No ingredients are listed for this step.'**
+  String get cookNoIngredients;
+
+  /// No description provided for @cookPlaybackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t play this media. You can still move through the steps.'**
+  String get cookPlaybackFailed;
+
+  /// No description provided for @cookProgressSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t save your cooking progress. Please retry.'**
+  String get cookProgressSaveFailed;
+
+  /// No description provided for @cookWakeLockUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The screen may turn off while you cook.'**
+  String get cookWakeLockUnavailable;
+
   /// No description provided for @routeChatTitle.
   ///
   /// In en, this message translates to:
@@ -1792,6 +1924,64 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bowly couldn\'t play that part of the recording.'**
   String get reviewAudioFailed;
+
+  /// No description provided for @reviewVideoMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Video mismatch'**
+  String get reviewVideoMismatch;
+
+  /// No description provided for @reviewClip.
+  ///
+  /// In en, this message translates to:
+  /// **'Clip'**
+  String get reviewClip;
+
+  /// No description provided for @reviewFrameUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Video frame unavailable'**
+  String get reviewFrameUnavailable;
+
+  /// No description provided for @reviewMismatchMyOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'My own'**
+  String get reviewMismatchMyOwn;
+
+  /// No description provided for @reviewMismatchAudioOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio: {quantity}'**
+  String reviewMismatchAudioOption(String quantity);
+
+  /// No description provided for @reviewMismatchVideoOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Video: ~{quantity}'**
+  String reviewMismatchVideoOption(String quantity);
+
+  /// No description provided for @reviewMismatchQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Dadi said {audioAmount} {ingredient}, but the video looks like {videoAmount}. Which one?'**
+  String reviewMismatchQuestion(
+    String audioAmount,
+    String ingredient,
+    String videoAmount,
+  );
+
+  /// No description provided for @reviewMismatchFallbackQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'The video appears to show a different amount for {ingredient}. Which amount should we use?'**
+  String reviewMismatchFallbackQuestion(String ingredient);
+
+  /// No description provided for @reviewMismatchIngredientFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'this ingredient'**
+  String get reviewMismatchIngredientFallback;
 }
 
 class _AppLocalizationsDelegate

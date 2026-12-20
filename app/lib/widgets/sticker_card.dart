@@ -14,6 +14,7 @@ class StickerCard extends StatelessWidget {
   }) : assert(tiltDegrees >= -1.5 && tiltDegrees <= 1.5),
        assert(
          backgroundColor == OB.white ||
+             backgroundColor == OB.sunshine ||
              backgroundColor == OB.lagoon ||
              backgroundColor == OB.sunshineTint ||
              backgroundColor == OB.lagoonTint ||

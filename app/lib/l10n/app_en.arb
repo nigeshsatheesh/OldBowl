@@ -106,6 +106,46 @@
   "routeReviewTitle": "Recipe review",
   "routeRecipeTitle": "Recipe",
   "routeCookTitle": "Cook mode",
+  "cookLoading": "Getting the kitchen ready…",
+  "cookLoadFailed": "Bowly couldn't open Cook Mode. Please try again.",
+  "cookStepCounter": "Step {step}/{total}",
+  "@cookStepCounter": {
+    "placeholders": {
+      "step": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "cookNoSteps": "There are no steps for this recipe yet.",
+  "cookExit": "Exit Cook Mode",
+  "cookPreviousStep": "Previous step",
+  "cookNextStep": "Next step",
+  "cookReplayStep": "Replay this step",
+  "cookPlay": "Play",
+  "cookPause": "Pause",
+  "cookDemoPlayback": "Demo playback",
+  "cookVoiceLabel": "Dadi's voice",
+  "cookPlaybackCounter": "{elapsed} / {total}",
+  "@cookPlaybackCounter": {
+    "placeholders": {
+      "elapsed": {"type": "String"},
+      "total": {"type": "String"}
+    }
+  },
+  "cookSeekPosition": "Playback position {time}",
+  "@cookSeekPosition": {
+    "placeholders": {"time": {"type": "String"}}
+  },
+  "cookCaptionsOn": "Captions on",
+  "cookCaptionsOff": "Captions off",
+  "cookCaptionUnavailable": "No caption for this moment.",
+  "cookIngredientsForStep": "Ingredients for this step ({count})",
+  "@cookIngredientsForStep": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "cookNoIngredients": "No ingredients are listed for this step.",
+  "cookPlaybackFailed": "Bowly couldn't play this media. You can still move through the steps.",
+  "cookProgressSaveFailed": "Bowly couldn't save your cooking progress. Please retry.",
+  "cookWakeLockUnavailable": "The screen may turn off while you cook.",
   "routeChatTitle": "Ask Bowly",
   "chatGreeting": "Namaste! Need a swap, taste tweak, or a quick check on your halwa?",
   "chatTyping": "Bowly is stirring…",
@@ -346,5 +386,48 @@
   "reviewSaveNext": "Save & Next →",
   "reviewDone": "Done, see recipe",
   "reviewEvidenceUnavailable": "Transcript snippet unavailable.",
-  "reviewAudioFailed": "Bowly couldn't play that part of the recording."
+  "reviewAudioFailed": "Bowly couldn't play that part of the recording.",
+  "reviewVideoMismatch": "Video mismatch",
+  "reviewClip": "Clip",
+  "reviewFrameUnavailable": "Video frame unavailable",
+  "reviewMismatchMyOwn": "My own",
+  "reviewMismatchAudioOption": "Audio: {quantity}",
+  "@reviewMismatchAudioOption": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewMismatchVideoOption": "Video: ~{quantity}",
+  "@reviewMismatchVideoOption": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewMismatchQuestion": "Dadi said {audioAmount} {ingredient}, but the video looks like {videoAmount}. Which one?",
+  "@reviewMismatchQuestion": {
+    "placeholders": {
+      "audioAmount": {
+        "type": "String"
+      },
+      "ingredient": {
+        "type": "String"
+      },
+      "videoAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewMismatchFallbackQuestion": "The video appears to show a different amount for {ingredient}. Which amount should we use?",
+  "@reviewMismatchFallbackQuestion": {
+    "placeholders": {
+      "ingredient": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewMismatchIngredientFallback": "this ingredient"
 }

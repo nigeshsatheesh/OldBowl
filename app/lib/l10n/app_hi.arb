@@ -106,6 +106,46 @@
   "routeReviewTitle": "रेसिपी की समीक्षा",
   "routeRecipeTitle": "रेसिपी",
   "routeCookTitle": "पकाने का तरीका",
+  "cookLoading": "रसोई तैयार हो रही है…",
+  "cookLoadFailed": "बाउली कुक मोड नहीं खोल सकी। कृपया फिर कोशिश करें।",
+  "cookStepCounter": "चरण {step}/{total}",
+  "@cookStepCounter": {
+    "placeholders": {
+      "step": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "cookNoSteps": "इस रेसिपी में अभी कोई चरण नहीं है।",
+  "cookExit": "कुक मोड से बाहर जाएँ",
+  "cookPreviousStep": "पिछला चरण",
+  "cookNextStep": "अगला चरण",
+  "cookReplayStep": "यह चरण फिर चलाएँ",
+  "cookPlay": "चलाएँ",
+  "cookPause": "रोकें",
+  "cookDemoPlayback": "डेमो प्लेबैक",
+  "cookVoiceLabel": "दादी की आवाज़",
+  "cookPlaybackCounter": "{elapsed} / {total}",
+  "@cookPlaybackCounter": {
+    "placeholders": {
+      "elapsed": {"type": "String"},
+      "total": {"type": "String"}
+    }
+  },
+  "cookSeekPosition": "प्लेबैक समय {time}",
+  "@cookSeekPosition": {
+    "placeholders": {"time": {"type": "String"}}
+  },
+  "cookCaptionsOn": "कैप्शन चालू",
+  "cookCaptionsOff": "कैप्शन बंद",
+  "cookCaptionUnavailable": "इस समय के लिए कैप्शन उपलब्ध नहीं है।",
+  "cookIngredientsForStep": "इस चरण की सामग्री ({count})",
+  "@cookIngredientsForStep": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "cookNoIngredients": "इस चरण के लिए कोई सामग्री सूचीबद्ध नहीं है।",
+  "cookPlaybackFailed": "बाउली यह मीडिया नहीं चला सकी। आप फिर भी चरण बदल सकते हैं।",
+  "cookProgressSaveFailed": "बाउली पकाने की प्रगति सहेज नहीं सकी। कृपया फिर कोशिश करें।",
+  "cookWakeLockUnavailable": "पकाते समय स्क्रीन बंद हो सकती है।",
   "routeChatTitle": "बाउली से पूछें",
   "chatGreeting": "नमस्ते! हलवे के लिए अदला-बदली, स्वाद में बदलाव या झटपट जाँच चाहिए?",
   "chatTyping": "बाउली चला रही है…",
@@ -346,5 +386,14 @@
   "reviewSaveNext": "सहेजें और आगे →",
   "reviewDone": "हो गया, रेसिपी देखें",
   "reviewEvidenceUnavailable": "ट्रांसक्रिप्ट का अंश उपलब्ध नहीं है।",
-  "reviewAudioFailed": "बाउली रिकॉर्डिंग का यह हिस्सा नहीं चला सकी।"
+  "reviewAudioFailed": "बाउली रिकॉर्डिंग का यह हिस्सा नहीं चला सकी।",
+  "reviewVideoMismatch": "वीडियो में अंतर",
+  "reviewClip": "क्लिप",
+  "reviewFrameUnavailable": "वीडियो फ़्रेम उपलब्ध नहीं है",
+  "reviewMismatchMyOwn": "अपनी मात्रा",
+  "reviewMismatchAudioOption": "ऑडियो: {quantity}",
+  "reviewMismatchVideoOption": "वीडियो: लगभग {quantity}",
+  "reviewMismatchQuestion": "दादी ने {audioAmount} {ingredient} कहा, पर वीडियो में {videoAmount} दिख रहे हैं। कौन सा रखें?",
+  "reviewMismatchFallbackQuestion": "वीडियो में {ingredient} की मात्रा अलग दिखाई देती है। कौन सी मात्रा रखें?",
+  "reviewMismatchIngredientFallback": "यह सामग्री"
 }

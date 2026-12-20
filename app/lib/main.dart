@@ -7,6 +7,7 @@ import 'state/locale_provider.dart';
 import 'theme/tokens.dart';
 import 'features/add_recipe/add_recipe_screen.dart';
 import 'features/chat/chat_screen.dart';
+import 'features/cook_mode/cook_mode_screen.dart';
 import 'features/gallery/gallery_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/processing/processing_screen.dart';
@@ -65,10 +66,10 @@ GoRouter _createRouter() => GoRouter(
     GoRoute(
       path: '/cook/:id',
       builder: (context, state) {
-        final strings = AppLocalizations.of(context)!;
-        return _DestinationPlaceholderScreen(
-          title: strings.routeCookTitle,
-          message: strings.routePlaceholderMessage,
+        return CookModeScreen(
+          key: ValueKey(state.pathParameters['id']),
+          recipeId: state.pathParameters['id']!,
+          stepId: state.uri.queryParameters['step_id'],
         );
       },
     ),

@@ -46,11 +46,13 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen>
   Duration? _segmentEnd;
   String? _selectedOptionId;
   final Map<String, QuantityUnit> _unitsByUncertainty = {};
+  final Map<String, Future<String?>> _frameUrlFutures = {};
   Recipe? _recipeOverride;
   String? _actionError;
   String? _amountError;
   bool _saving = false;
   bool _audioPlaying = false;
+  bool _customAmountSelected = false;
   bool _confettiStarted = false;
 
   @override
@@ -259,6 +261,12 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen>
     final targetIngredient = recipe.ingredients
         .where((ingredient) => ingredient.id == uncertainty.target.id)
         .firstOrNull;
+    final isMismatch =
+        uncertainty.type == model.UncertaintyType.audio_video_mismatch;
+    final mismatchOptions = isMismatch ? _mismatchOptions(uncertainty) : null;
+    final videoFrame = isMismatch
+        ? _frameForUncertainty(recipe, uncertainty)
+        : null;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 8, 24, 16),
@@ -275,23 +283,33 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen>
           UncertaintyCard(
             type: _cardType(uncertainty.type),
             headerLabel: strings.reviewNeedsInput,
-            question:
-                _localized(uncertainty.question, languageCode) ??
-                uncertainty.question.en ??
-                '',
-            options: uncertainty.options
-                .map(
-                  (option) => (
-                    id: option.id,
-                    label:
-                        _localized(option.label, languageCode) ??
-                        option.label.en ??
-                        '',
-                  ),
-                )
-                .toList(),
+            question: isMismatch
+                ? _mismatchQuestion(
+                    strings,
+                    languageCode,
+                    targetIngredient,
+                    mismatchOptions!,
+                  )
+                : _localized(uncertainty.question, languageCode) ??
+                      uncertainty.question.en ??
+                      '',
+            options: isMismatch
+                ? _mismatchOptionChoices(strings, mismatchOptions!)
+                : uncertainty.options
+                      .map(
+                        (option) => (
+                          id: option.id,
+                          label:
+                              _localized(option.label, languageCode) ??
+                              option.label.en ??
+                              '',
+                        ),
+                      )
+                      .toList(),
             amountController: _amountController,
             selectedOptionId: _selectedOptionId,
+            customChoiceLabel: isMismatch ? strings.reviewMismatchMyOwn : null,
+            customChoiceSelected: _customAmountSelected,
             amountErrorText: _amountError,
             evidenceTimestampS: uncertainty.evidence?.timestampS,
             evidenceSnippet: snippet,
@@ -301,16 +319,28 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen>
                 ? strings.mockAudioUnavailable
                 : strings.audioUnavailable,
             evidencePlaying: _audioPlaying,
+            frameThumbnail: isMismatch
+                ? _videoFrameThumbnail(recipe, videoFrame, strings)
+                : null,
+            frameTimestampS: videoFrame?.tS ?? uncertainty.evidence?.frameTS,
             initialUnit:
                 _unitsByUncertainty[uncertainty.id] ??
                 _quantityUnit(targetIngredient?.quantity.unit),
             onOptionSelected: (id) {
               setState(() {
                 _selectedOptionId = id;
+                _customAmountSelected = false;
                 _amountController.clear();
                 _amountError = null;
               });
             },
+            onCustomChoiceSelected: isMismatch
+                ? () => setState(() {
+                    _selectedOptionId = null;
+                    _customAmountSelected = true;
+                    _amountError = null;
+                  })
+                : null,
             onPlayEvidence: canPlay
                 ? () => unawaited(_playEvidence(recipe, uncertainty))
                 : null,
@@ -323,6 +353,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen>
             onCustomAmountChanged: (value) {
               setState(() {
                 _selectedOptionId = null;
+                _customAmountSelected = true;
                 final amount = num.tryParse(value.trim());
                 _amountError =
                     value.trim().isNotEmpty && (amount == null || amount <= 0)
@@ -348,7 +379,12 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen>
     final amount = num.tryParse(_amountController.text.trim());
     final canSubmit =
         !_saving &&
-        (_selectedOptionId != null || (amount != null && amount > 0));
+        (_selectedOptionId != null ||
+            (amount != null &&
+                amount > 0 &&
+                (uncertainty.type !=
+                        model.UncertaintyType.audio_video_mismatch ||
+                    _customAmountSelected)));
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
@@ -462,6 +498,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen>
       setState(() {
         _recipeOverride = updated;
         _selectedOptionId = null;
+        _customAmountSelected = false;
         _amountController.clear();
         _saving = false;
       });
@@ -576,9 +613,151 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen>
     model.UncertaintyType.missing_quantity => UncertaintyType.missingQuantity,
     model.UncertaintyType.vague_quantity => UncertaintyType.vagueQuantity,
     model.UncertaintyType.unclear_step => UncertaintyType.unclearStep,
-    model.UncertaintyType.inconsistency ||
-    model.UncertaintyType.audio_video_mismatch => UncertaintyType.inconsistency,
+    model.UncertaintyType.inconsistency => UncertaintyType.inconsistency,
+    model.UncertaintyType.audio_video_mismatch =>
+      UncertaintyType.audioVideoMismatch,
   };
+
+  ({UncertaintyOption? audio, UncertaintyOption? video}) _mismatchOptions(
+    Uncertainty uncertainty,
+  ) {
+    final audio =
+        uncertainty.options
+            .where((option) => option.source == model.QuantitySource.audio)
+            .firstOrNull ??
+        (uncertainty.options.isEmpty ? null : uncertainty.options.first);
+    final video =
+        uncertainty.options
+            .where((option) => option.source == model.QuantitySource.video)
+            .firstOrNull ??
+        uncertainty.options
+            .where((option) => option.id != audio?.id)
+            .firstOrNull;
+    return (audio: audio, video: video);
+  }
+
+  List<UncertaintyOptionChoice> _mismatchOptionChoices(
+    AppLocalizations strings,
+    ({UncertaintyOption? audio, UncertaintyOption? video}) options,
+  ) => [
+    if (options.audio != null)
+      (
+        id: options.audio!.id,
+        label: strings.reviewMismatchAudioOption(
+          _quantityLabel(options.audio!.value, strings),
+        ),
+      ),
+    if (options.video != null)
+      (
+        id: options.video!.id,
+        label: strings.reviewMismatchVideoOption(
+          _quantityLabel(options.video!.value, strings),
+        ),
+      ),
+  ];
+
+  String _mismatchQuestion(
+    AppLocalizations strings,
+    String languageCode,
+    Ingredient? ingredient,
+    ({UncertaintyOption? audio, UncertaintyOption? video}) options,
+  ) {
+    final ingredientName = ingredient == null
+        ? strings.reviewMismatchIngredientFallback
+        : _localized(ingredient.name, languageCode) ??
+              ingredient.name.en ??
+              strings.reviewMismatchIngredientFallback;
+    if (options.audio == null || options.video == null) {
+      return strings.reviewMismatchFallbackQuestion(ingredientName);
+    }
+
+    final audioAmount = _quantityLabel(options.audio!.value, strings);
+    final videoAmount = strings.approximateQuantity(
+      _quantityLabel(options.video!.value, strings),
+    );
+    return strings.reviewMismatchQuestion(
+      audioAmount,
+      ingredientName,
+      videoAmount,
+    );
+  }
+
+  String _quantityLabel(Quantity quantity, AppLocalizations strings) {
+    if (quantity.value == null) return strings.toTaste;
+    final value = formatQuantityNumber(quantity.value!);
+    return '$value ${_quantityUnit(quantity.unit).localizedLabel(strings)}';
+  }
+
+  Widget _videoFrameThumbnail(
+    Recipe recipe,
+    Frame? frame,
+    AppLocalizations strings,
+  ) {
+    if (frame == null || useMock) {
+      return _framePlaceholder(strings);
+    }
+
+    final cacheKey = '${recipe.id}:${frame.s3Key}';
+    final future = _frameUrlFutures.putIfAbsent(
+      cacheKey,
+      () => ref
+          .read(recipeRepositoryProvider)
+          .getMediaUrl(recipe.id, type: 'frame', key: frame.s3Key),
+    );
+    return FutureBuilder<String?>(
+      future: future,
+      builder: (context, snapshot) {
+        final url = snapshot.data;
+        if (snapshot.hasError || url == null) {
+          return _framePlaceholder(strings);
+        }
+        final uri = Uri.tryParse(url);
+        if (uri == null ||
+            (uri.scheme != 'http' && uri.scheme != 'https') ||
+            uri.host.isEmpty) {
+          return _framePlaceholder(strings);
+        }
+        return Image.network(
+          url,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) =>
+              _framePlaceholder(strings),
+        );
+      },
+    );
+  }
+
+  Frame? _frameForUncertainty(Recipe recipe, Uncertainty uncertainty) {
+    final frames = recipe.media?.frames ?? const <Frame>[];
+    if (frames.isEmpty) return null;
+    final evidenceTime =
+        uncertainty.evidence?.frameTS ?? uncertainty.evidence?.timestampS;
+    if (evidenceTime == null) return frames.first;
+    return frames.reduce(
+      (best, candidate) =>
+          (candidate.tS - evidenceTime).abs() < (best.tS - evidenceTime).abs()
+          ? candidate
+          : best,
+    );
+  }
+
+  Widget _framePlaceholder(AppLocalizations strings) => ColoredBox(
+    color: OB.seaTint,
+    child: Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.movie_outlined, color: OB.black, size: 28),
+          const SizedBox(height: 4),
+          Text(
+            strings.reviewFrameUnavailable,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: OB.black),
+          ),
+        ],
+      ),
+    ),
+  );
 
   QuantityUnit _quantityUnit(model.Unit? unit) => switch (unit) {
     model.Unit.tsp => QuantityUnit.tsp,

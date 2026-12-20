@@ -204,6 +204,8 @@ class MockRecipeRepository implements RecipeRepository {
        _loadPreferences = loadPreferences ?? SharedPreferences.getInstance;
 
   static const _demoPath = 'assets/fixtures/demo_recipe.json';
+  static const _videoMismatchPath =
+      'assets/fixtures/video_mismatch_recipe.json';
   static const _readyPath = 'assets/fixtures/ready_recipes.json';
   static const _mockUserKey = 'oldbowl.mock.user';
   final AssetBundle _bundle;
@@ -214,11 +216,13 @@ class MockRecipeRepository implements RecipeRepository {
   final Map<String, RecipeProgress> _progressByRecipe = {};
   final Set<String> _deletedRecipeIds = {};
   Future<Recipe>? _demoRecipeFuture;
+  Future<Recipe>? _videoMismatchRecipeFuture;
   Future<List<Recipe>>? _readyRecipesFuture;
 
   @override
   Future<List<RecipeSummary>> getRecipes() async {
     final recipes = [
+      await _loadVideoMismatchRecipe(),
       ...await _loadReadyRecipes(),
       for (final record in _mockJobs.values)
         if (!_deletedRecipeIds.contains(record.recipeId))
@@ -238,6 +242,9 @@ class MockRecipeRepository implements RecipeRepository {
     final updatedRecipe = _updatedRecipes[id];
     if (updatedRecipe != null) return updatedRecipe;
     if (id == 'demo-combined') return getDemoCombinedRecipe();
+    if (id == 'demo-video-mismatch') {
+      return _updatedRecipes[id] ?? _loadVideoMismatchRecipe();
+    }
 
     final demo = await _loadDemoRecipe();
     if (demo.id == id) return demo;
@@ -710,7 +717,8 @@ class MockRecipeRepository implements RecipeRepository {
         unit: selected.value.unit,
         qualifier: isVague
             ? Qualifier.vague
-            : selected.source == QuantitySource.agent_suggestion
+            : selected.value.qualifier == Qualifier.approx ||
+                  selected.source == QuantitySource.agent_suggestion
             ? Qualifier.approx
             : Qualifier.exact,
         source: QuantitySource.user,
@@ -785,6 +793,9 @@ class MockRecipeRepository implements RecipeRepository {
 
   Future<Recipe> _loadDemoRecipe() =>
       _demoRecipeFuture ??= _bundle.loadString(_demoPath).then(_parseRecipe);
+
+  Future<Recipe> _loadVideoMismatchRecipe() => _videoMismatchRecipeFuture ??=
+      _bundle.loadString(_videoMismatchPath).then(_parseRecipe);
 
   Recipe _parseRecipe(String json) =>
       Recipe.fromJson(jsonDecode(json) as JsonMap);

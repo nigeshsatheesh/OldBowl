@@ -299,6 +299,83 @@ class AppLocalizationsHi extends AppLocalizations {
   String get routeCookTitle => 'पकाने का तरीका';
 
   @override
+  String get cookLoading => 'रसोई तैयार हो रही है…';
+
+  @override
+  String get cookLoadFailed =>
+      'बाउली कुक मोड नहीं खोल सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String cookStepCounter(int step, int total) {
+    return 'चरण $step/$total';
+  }
+
+  @override
+  String get cookNoSteps => 'इस रेसिपी में अभी कोई चरण नहीं है।';
+
+  @override
+  String get cookExit => 'कुक मोड से बाहर जाएँ';
+
+  @override
+  String get cookPreviousStep => 'पिछला चरण';
+
+  @override
+  String get cookNextStep => 'अगला चरण';
+
+  @override
+  String get cookReplayStep => 'यह चरण फिर चलाएँ';
+
+  @override
+  String get cookPlay => 'चलाएँ';
+
+  @override
+  String get cookPause => 'रोकें';
+
+  @override
+  String get cookDemoPlayback => 'डेमो प्लेबैक';
+
+  @override
+  String get cookVoiceLabel => 'दादी की आवाज़';
+
+  @override
+  String cookPlaybackCounter(String elapsed, String total) {
+    return '$elapsed / $total';
+  }
+
+  @override
+  String cookSeekPosition(String time) {
+    return 'प्लेबैक समय $time';
+  }
+
+  @override
+  String get cookCaptionsOn => 'कैप्शन चालू';
+
+  @override
+  String get cookCaptionsOff => 'कैप्शन बंद';
+
+  @override
+  String get cookCaptionUnavailable => 'इस समय के लिए कैप्शन उपलब्ध नहीं है।';
+
+  @override
+  String cookIngredientsForStep(int count) {
+    return 'इस चरण की सामग्री ($count)';
+  }
+
+  @override
+  String get cookNoIngredients => 'इस चरण के लिए कोई सामग्री सूचीबद्ध नहीं है।';
+
+  @override
+  String get cookPlaybackFailed =>
+      'बाउली यह मीडिया नहीं चला सकी। आप फिर भी चरण बदल सकते हैं।';
+
+  @override
+  String get cookProgressSaveFailed =>
+      'बाउली पकाने की प्रगति सहेज नहीं सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get cookWakeLockUnavailable => 'पकाते समय स्क्रीन बंद हो सकती है।';
+
+  @override
   String get routeChatTitle => 'बाउली से पूछें';
 
   @override
@@ -925,4 +1002,43 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get reviewAudioFailed => 'बाउली रिकॉर्डिंग का यह हिस्सा नहीं चला सकी।';
+
+  @override
+  String get reviewVideoMismatch => 'वीडियो में अंतर';
+
+  @override
+  String get reviewClip => 'क्लिप';
+
+  @override
+  String get reviewFrameUnavailable => 'वीडियो फ़्रेम उपलब्ध नहीं है';
+
+  @override
+  String get reviewMismatchMyOwn => 'अपनी मात्रा';
+
+  @override
+  String reviewMismatchAudioOption(String quantity) {
+    return 'ऑडियो: $quantity';
+  }
+
+  @override
+  String reviewMismatchVideoOption(String quantity) {
+    return 'वीडियो: लगभग $quantity';
+  }
+
+  @override
+  String reviewMismatchQuestion(
+    String audioAmount,
+    String ingredient,
+    String videoAmount,
+  ) {
+    return 'दादी ने $audioAmount $ingredient कहा, पर वीडियो में $videoAmount दिख रहे हैं। कौन सा रखें?';
+  }
+
+  @override
+  String reviewMismatchFallbackQuestion(String ingredient) {
+    return 'वीडियो में $ingredient की मात्रा अलग दिखाई देती है। कौन सी मात्रा रखें?';
+  }
+
+  @override
+  String get reviewMismatchIngredientFallback => 'यह सामग्री';
 }
