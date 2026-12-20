@@ -35,8 +35,13 @@ def _resolve_model_path(model_path: str | Path | None) -> tuple[str, Path]:
 
 
 def _escape_ffmpeg_filter_path(path_str: str) -> str:
-    """Escape path separators for FFmpeg filter options on Windows/POSIX."""
-    return path_str.replace("\\", "/").replace(":", "\\:")
+    """Escape and quote a path for FFmpeg filter options on Windows/POSIX."""
+    escaped = (
+        path_str.replace("\\", "/")
+        .replace(":", "\\:")
+        .replace("'", "'\\''")
+    )
+    return f"'{escaped}'"
 
 
 def build_denoise_command(
@@ -108,7 +113,7 @@ def denoise(
             logger.warning(
                 "denoise_arnndn_failed returncode=%s stderr=%s; falling back to loudnorm-only",
                 exc.returncode,
-                (exc.stderr or "").strip()[:300],
+                (exc.stderr or "").strip()[-500:],
             )
     elif not enabled:
         logger.warning(
