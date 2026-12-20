@@ -23,6 +23,15 @@ class _StubAgent:
         self._kwargs = kwargs
         self._captured = captured
 
+
+    def __call__(self, prompt, *, structured_output_model):
+        from types import SimpleNamespace
+
+        output = self.structured_output(
+            structured_output_model, prompt
+        )
+        return SimpleNamespace(structured_output=output)
+
     def structured_output(self, output_model, prompt):
         self._captured.append(
             {

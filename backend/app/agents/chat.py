@@ -35,7 +35,7 @@ from .tools import (
 MAX_HISTORY_MESSAGES = 20
 
 
-class _ChatModelOutput(BaseModel):
+class ChatModelOutput(BaseModel):
     """LLM structured output subset (server owns ``session_id``/``message_id``)."""
 
     reply: LocalizedText
@@ -107,9 +107,9 @@ def _build_turn_prompt(
     return "\n".join(sections)
 
 
-def _safe_chat_fallback(language: LanguageCode) -> _ChatModelOutput:
+def _safe_chat_fallback(language: LanguageCode) -> ChatModelOutput:
     """Return a safe bilingual response when Bedrock fails or output is invalid."""
-    return _ChatModelOutput(
+    return ChatModelOutput(
         reply=LocalizedText(
             en=(
                 "Sorry, I couldn't process that right now. Please try again in a "
@@ -246,7 +246,12 @@ class CookingChatAgent:
                 ]
             else:
                 prompt_input = turn_text
-            return agent.structured_output(_ChatModelOutput, prompt_input)
+
+            result = agent(
+                prompt_input,
+                structured_output_model=ChatModelOutput
+            )
+            return result.structured_output
 
         output, _used_fallback = run_structured_with_reliability(
             stage="cooking_chat",
@@ -285,3 +290,6 @@ class CookingChatAgent:
             quick_replies=output.quick_replies,
             photo_feedback=final_photo_feedback,
         )
+
+
+_ChatModelOutput = ChatModelOutput
