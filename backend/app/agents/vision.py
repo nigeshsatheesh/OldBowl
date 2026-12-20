@@ -22,7 +22,7 @@ from app.models.recipe import (
     LocalizedText,
     Qualifier,
     QuantitySource,
-    QuantityValue,
+    OptionValue,
     Recipe,
     Stage,
     Uncertainty,
@@ -565,15 +565,14 @@ def _normalize_vision_output(
         ing = ingredient_map[ing_id]
         qty = ing.quantity
 
-        audio_val = (
-            QuantityValue(value=qty.value, unit=qty.unit)
-            if qty.value is not None
-            else None
+        audio_val = OptionValue(
+            value=qty.value,
+            unit=qty.unit,
         )
-        video_val = (
-            QuantityValue(value=candidate.video_value, unit=candidate.video_unit)
-            if candidate.video_value is not None and candidate.video_unit is not None
-            else None
+
+        video_val = OptionValue(
+            value=candidate.video_value,
+            unit=candidate.video_unit or qty.unit,
         )
 
         audio_label = (

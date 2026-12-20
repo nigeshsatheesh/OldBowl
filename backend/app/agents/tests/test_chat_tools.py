@@ -56,7 +56,7 @@ def test_scale_recipe_doubles_exact_and_never_scales_vague_or_missing() -> None:
 
     assert result["data_origin"] == "scaled_from_recipe"
     assert result["original_recipe_modified"] is False
-    assert result["using_fallback_scaler"] is True
+    assert result["using_fallback_scaler"] is False
     assert result["servings"] == 8
     assert result["base_servings"] == 4
 

@@ -66,7 +66,7 @@ def scale(recipe: dict[str, Any] | Recipe, servings: int) -> dict[str, Any]:
     if isinstance(servings, bool) or not isinstance(servings, int) or servings < 1:
         raise ValueError(f"servings must be a positive integer, got {servings!r}.")
 
-    data = recipe.model_dump(mode="json") if isinstance(recipe, Recipe) else recipe
+    data = recipe.model_dump(mode="json") if hasattr(recipe, "model_dump") else recipe
 
     base_servings = int(data.get("base_servings") or 4)
     if base_servings < 1:

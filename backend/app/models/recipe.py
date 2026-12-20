@@ -72,7 +72,7 @@ class OptionValue(BaseModel):
 class UncertaintyOption(BaseModel):
     id: str
     label: LocalizedText
-    value: OptionValue
+    value: OptionValue | None = None
     source: QuantitySource
 
 
