@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field, ValidationError
 from strands import Agent
 from strands.models import BedrockModel
 
-from app.models.recipe import Ingredient, LocalizedText, Step, Transcript
+from app.models.recipe import Ingredient, LocalizedText, Qualifier, Step, Transcript
 
 from .config import get_bedrock_model
 
@@ -47,6 +47,45 @@ def _format_transcript(transcript: Transcript) -> str:
     else:
         lines.append(transcript.text)
     return "\n".join(lines)
+
+
+def _clean_optional_text(value: str | None) -> str | None:
+    if value is None or value.strip().lower() == "null":
+        return None
+    return value
+
+
+def _normalize_extracted_recipe(extracted: ExtractedRecipe) -> ExtractedRecipe:
+    """Normalize common LLM quirks in extracted quantities and optional text fields."""
+    extracted.title.hi = _clean_optional_text(extracted.title.hi)
+
+    for ing in extracted.ingredients:
+        qty = ing.quantity
+        if qty.qualifier in (Qualifier.vague, Qualifier.missing):
+            qty.value = None
+        qty.vague_text = _clean_optional_text(qty.vague_text)
+
+        ing.name.hi = _clean_optional_text(ing.name.hi)
+        if ing.note is not None:
+            cleaned_en = _clean_optional_text(ing.note.en)
+            if cleaned_en is None:
+                ing.note = None
+            else:
+                ing.note.en = cleaned_en
+                ing.note.hi = _clean_optional_text(ing.note.hi)
+
+    for step in extracted.steps:
+        step.text.hi = _clean_optional_text(step.text.hi)
+        if step.cue is not None:
+            cleaned_en = _clean_optional_text(step.cue.en)
+            if cleaned_en is None:
+                step.cue = None
+                step.cue_type = None
+            else:
+                step.cue.en = cleaned_en
+                step.cue.hi = _clean_optional_text(step.cue.hi)
+
+    return extracted
 
 
 def _invoke_extraction_agent(
@@ -99,7 +138,9 @@ def extract_recipe(transcript: Transcript) -> ExtractedRecipe:
                 future = executor.submit(
                     _invoke_extraction_agent, model, system_prompt, prompt
                 )
-                extracted = future.result(timeout=_AGENT_TIMEOUT_S)
+                extracted = _normalize_extracted_recipe(
+                    future.result(timeout=_AGENT_TIMEOUT_S)
+                )
 
             latency_ms = int((time.perf_counter() - started) * 1000)
             logger.info(
