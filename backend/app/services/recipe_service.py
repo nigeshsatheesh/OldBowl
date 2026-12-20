@@ -1,10 +1,19 @@
+
 from datetime import datetime, timezone
+
 from app.core.database import database
 from app.models.recipe import RecipeUpdate
 
+
+def utc_now():
+    return datetime.now(timezone.utc)
+
+
 async def create_recipe(recipe_data: dict):
-    recipe_data["created_at"] = datetime.now(timezone.utc)
-    recipe_data["updated_at"] = datetime.now(timezone.utc)
+    now = utc_now()
+
+    recipe_data["created_at"] = now
+    recipe_data["updated_at"] = now
 
     await database.recipes.insert_one(recipe_data)
 
@@ -12,21 +21,18 @@ async def create_recipe(recipe_data: dict):
 
 
 async def get_recipe(recipe_id: str, device_id: str):
-    recipe = await database.recipes.find_one({
+    return await database.recipes.find_one({
         "id": recipe_id,
         "device_id": device_id
     })
 
-    return recipe
 
 async def list_recipes(device_id: str):
     cursor = database.recipes.find(
         {"device_id": device_id}
     ).sort("created_at", -1)
 
-    recipes = await cursor.to_list(length=None)
-
-    return recipes
+    return await cursor.to_list(length=None)
 
 
 async def update_recipe(
@@ -34,10 +40,7 @@ async def update_recipe(
     device_id: str,
     recipe_update: RecipeUpdate
 ):
-    recipe = await database.recipes.find_one({
-        "id": recipe_id,
-        "device_id": device_id
-    })
+    recipe = await get_recipe(recipe_id, device_id)
 
     if recipe is None:
         return None
@@ -50,26 +53,13 @@ async def update_recipe(
 
     overrides = recipe.get("user_overrides", [])
 
-    # Update title, language and serving count
     for field in ["title", "display_language", "base_servings"]:
         if field in updates:
-            old_value = recipe.get(field)
-            new_value = updates[field]
+            recipe[field] = updates[field]
 
-            recipe[field] = new_value
-
-            overrides.append({
-                "field": field,
-                "old_value": {"value": old_value},
-                "new_value": {"value": new_value},
-                "updated_at": datetime.now(timezone.utc)
-            })
-
-    # User-edited serving count is no longer assumed
     if "base_servings" in updates:
         recipe["base_servings_assumed"] = False
 
-    # Update individual ingredients
     if "ingredients" in updates:
         for ingredient_id, changes in updates["ingredients"].items():
 
@@ -87,19 +77,19 @@ async def update_recipe(
                 )
 
             for field, new_value in changes.items():
-                old_value = ingredient.get(field)
-
                 ingredient[field] = new_value
 
-                overrides.append({
-                    "field": f"ingredients.{ingredient_id}.{field}",
-                    "old_value": old_value,
-                    "new_value": new_value,
-                    "updated_at": datetime.now(timezone.utc)
-                })
+                # UserOverride currently supports quantity edits only.
+                if field == "quantity":
+                    overrides.append({
+                        "ingredient_id": ingredient_id,
+                        "field": "quantity",
+                        "value": new_value,
+                        "at": utc_now()
+                    })
 
     recipe["user_overrides"] = overrides
-    recipe["updated_at"] = datetime.now(timezone.utc)
+    recipe["updated_at"] = utc_now()
 
     await database.recipes.update_one(
         {
@@ -111,9 +101,11 @@ async def update_recipe(
                 "title": recipe["title"],
                 "display_language": recipe["display_language"],
                 "base_servings": recipe["base_servings"],
-                "base_servings_assumed": recipe["base_servings_assumed"],
-                "ingredients": recipe["ingredients"],
-                "user_overrides": recipe["user_overrides"],
+                "base_servings_assumed": recipe.get(
+                    "base_servings_assumed", False
+                ),
+                "ingredients": recipe.get("ingredients", []),
+                "user_overrides": overrides,
                 "updated_at": recipe["updated_at"]
             }
         }
@@ -122,10 +114,146 @@ async def update_recipe(
     return recipe
 
 
-async def delete_recipe(
+async def resolve_uncertainty(
     recipe_id: str,
-    device_id: str
+    device_id: str,
+    uncertainty_id: str,
+    action: str,
+    option_id: str | None = None,
+    custom: dict | None = None
 ):
+    recipe = await get_recipe(recipe_id, device_id)
+
+    if recipe is None:
+        return None
+
+    uncertainty = next(
+        (
+            item for item in recipe.get("uncertainties", [])
+            if item["id"] == uncertainty_id
+        ),
+        None
+    )
+
+    if uncertainty is None:
+        raise ValueError("Uncertainty not found")
+
+    if uncertainty.get("state") != "open":
+        raise ValueError("Uncertainty has already been handled")
+
+    now = utc_now()
+
+    if action == "skip":
+        uncertainty["state"] = "skipped"
+        uncertainty["resolution"] = None
+
+    elif action == "resolve":
+        selected_quantity = None
+        selected_source = None
+        selected_option_id = None
+
+        if option_id is not None:
+            selected_option = next(
+                (
+                    option for option in uncertainty.get("options", [])
+                    if option["id"] == option_id
+                ),
+                None
+            )
+
+            if selected_option is None:
+                raise ValueError("Invalid uncertainty option")
+
+            selected_quantity = selected_option["value"]
+            selected_source = selected_option["source"]
+            selected_option_id = option_id
+
+        elif custom is not None:
+            selected_quantity = custom
+            selected_source = "user"
+
+        else:
+            raise ValueError(
+                "Select an option or provide a custom quantity"
+            )
+
+        target = uncertainty.get("target", {})
+
+        if target.get("kind") == "ingredient":
+            ingredient = next(
+                (
+                    item for item in recipe.get("ingredients", [])
+                    if item["id"] == target.get("id")
+                ),
+                None
+            )
+
+            if ingredient is None:
+                raise ValueError("Target ingredient not found")
+
+            value = selected_quantity.get("value")
+            qualifier = "exact" if value is not None else "missing"
+
+            new_quantity = {
+                "value": value,
+                "unit": selected_quantity["unit"],
+                "qualifier": qualifier,
+                "source": selected_source,
+                "vague_text": None
+            }
+
+            ingredient["quantity"] = new_quantity
+
+            recipe.setdefault("user_overrides", []).append({
+                "ingredient_id": ingredient["id"],
+                "field": "quantity",
+                "value": new_quantity,
+                "at": now
+            })
+
+        uncertainty["state"] = "resolved"
+        uncertainty["resolution"] = {
+            "option_id": selected_option_id,
+            "custom": selected_quantity if custom is not None else None,
+            "resolved_at": now
+        }
+
+    else:
+        raise ValueError("Invalid uncertainty action")
+
+    # Recalculate recipe status based on remaining open uncertainties.
+    has_open_uncertainties = any(
+        item.get("state") == "open"
+        for item in recipe.get("uncertainties", [])
+    )
+
+    if recipe.get("status") in ["needs_review", "ready"]:
+        recipe["status"] = (
+            "needs_review" if has_open_uncertainties else "ready"
+        )
+
+    recipe["updated_at"] = now
+
+    await database.recipes.update_one(
+        {
+            "id": recipe_id,
+            "device_id": device_id
+        },
+        {
+            "$set": {
+                "ingredients": recipe.get("ingredients", []),
+                "uncertainties": recipe.get("uncertainties", []),
+                "user_overrides": recipe.get("user_overrides", []),
+                "status": recipe["status"],
+                "updated_at": now
+            }
+        }
+    )
+
+    return recipe
+
+
+async def delete_recipe(recipe_id: str, device_id: str):
     result = await database.recipes.delete_one({
         "id": recipe_id,
         "device_id": device_id
@@ -134,14 +262,8 @@ async def delete_recipe(
     return result.deleted_count > 0
 
 
-async def get_recipe_progress(
-    recipe_id: str,
-    device_id: str
-):
-    recipe = await database.recipes.find_one({
-        "id": recipe_id,
-        "device_id": device_id
-    })
+async def get_recipe_progress(recipe_id: str, device_id: str):
+    recipe = await get_recipe(recipe_id, device_id)
 
     if recipe is None:
         return None
@@ -172,10 +294,7 @@ async def save_recipe_progress(
     device_id: str,
     progress_data: dict
 ):
-    recipe = await database.recipes.find_one({
-        "id": recipe_id,
-        "device_id": device_id
-    })
+    recipe = await get_recipe(recipe_id, device_id)
 
     if recipe is None:
         return None
@@ -193,34 +312,26 @@ async def save_recipe_progress(
 
     return progress_data
 
+
 async def scale_recipe(
     recipe_id: str,
     device_id: str,
     servings: int
 ):
-    # 1. Find the recipe
-    recipe = await database.recipes.find_one({
-        "id": recipe_id,
-        "device_id": device_id
-    })
+    recipe = await get_recipe(recipe_id, device_id)
 
     if recipe is None:
         return None
 
-    # 2. Get original serving count
     base_servings = recipe["base_servings"]
 
     if base_servings <= 0:
         raise ValueError("Base servings must be greater than zero")
 
-    # 3. Calculate scaling factor
     factor = servings / base_servings
-
     scaled_ingredients = []
 
-    # 4. Scale each ingredient
     for ingredient in recipe.get("ingredients", []):
-
         quantity = ingredient["quantity"].copy()
 
         value = quantity.get("value")
@@ -229,14 +340,12 @@ async def scale_recipe(
 
         display_hint = None
 
-        # Do not invent or scale vague/missing quantities
         if (
             value is None
             or qualifier in ["vague", "missing"]
             or unit == "to_taste"
         ):
             display_hint = "adjust_to_taste"
-
         else:
             quantity["value"] = value * factor
 
@@ -246,7 +355,6 @@ async def scale_recipe(
             "display_hint": display_hint
         })
 
-    # 5. Return calculated result
     return {
         "servings": servings,
         "base_servings": base_servings,

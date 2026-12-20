@@ -11,6 +11,7 @@ class Settings(BaseSettings):
 
     AWS_REGION: str = "ap-south-1"
     S3_BUCKET: str | None = None
+    GEMINI_API_KEY: str
 
     CORS_ORIGINS: list[str] = ["http://localhost:3000"]
 

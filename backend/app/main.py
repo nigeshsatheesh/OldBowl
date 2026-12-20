@@ -2,7 +2,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
-
+from app.api.translation import router as translation_router
 from app.core.errors import (
     AppError,
     app_error_handler,
@@ -18,6 +18,7 @@ from fastapi import FastAPI, Depends
 from app.core.database import client, database
 from app.core.device import get_device_id
 from app.api.recipes import router as recipes_router
+from app.api.jobs import router as jobs_router
 from app.models.user import UserUpdate
 from app.services.user_service import (
     get_or_create_user,
@@ -68,6 +69,8 @@ app.add_exception_handler(
 )
 
 app.include_router(recipes_router)
+app.include_router(jobs_router)
+app.include_router(translation_router)
 
 app.include_router(health_router, prefix="/api/v1")
 @app.get("/api/v1/test-device")
