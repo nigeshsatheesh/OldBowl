@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:material_ui/material_ui.dart' hide Step;
 
 import '../../data/models/enums.dart' as model;
 import '../../data/models/models.dart' hide RecipeStatus;
 import '../../data/recipe_repository.dart';
+import '../../core/flags.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../state/locale_provider.dart';
 import '../../theme/tokens.dart';
@@ -16,6 +18,7 @@ import '../../widgets/bowly_dialog.dart';
 import '../../widgets/bowly_input.dart';
 import '../../widgets/bowly_toast.dart';
 import '../../widgets/checklist_tile.dart';
+import '../../widgets/cue_sticker.dart' as cue_widget;
 import '../../widgets/lang_toggle.dart';
 import '../../widgets/pop_chip.dart';
 import '../../widgets/quantity_text.dart';
@@ -23,8 +26,6 @@ import '../../widgets/servings_stepper.dart';
 import '../../widgets/sticker_card.dart';
 import '../../widgets/vague_badge.dart';
 import '../home/home_screen.dart';
-
-const _enableM2 = bool.fromEnvironment('ENABLE_M2');
 
 class RecipeDetailData {
   const RecipeDetailData({
@@ -47,6 +48,16 @@ final recipeDetailProvider = FutureProvider.autoDispose
           ? null
           : await repository.scale(id, servings: progress.servings);
       return RecipeDetailData(recipe: recipe, progress: progress, scale: scale);
+    });
+
+final combinedParentsProvider = FutureProvider.autoDispose
+    .family<List<Recipe>, String>((ref, recipeId) async {
+      final repository = ref.watch(recipeRepositoryProvider);
+      final combined = await repository.getRecipe(recipeId);
+      if (combined.parentRecipeIds.length != 2) {
+        throw StateError('A combined recipe must have exactly two parents.');
+      }
+      return Future.wait(combined.parentRecipeIds.map(repository.getRecipe));
     });
 
 class RecipeDetailScreen extends ConsumerStatefulWidget {
@@ -82,11 +93,21 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
   bool _translationRunning = false;
   bool _translationFailed = false;
   int _translationAttempt = 0;
+  String? _selectedTranscriptSegmentId;
+  AudioPlayer? _audioPlayer;
+  StreamSubscription<PlayerState>? _audioStateSubscription;
+  StreamSubscription<Duration>? _audioPositionSubscription;
+  String? _audioSource;
+  Duration? _segmentEnd;
+  bool _audioPlaying = false;
 
   @override
   void dispose() {
     _progressTimer?.cancel();
     _translationAttempt++;
+    unawaited(_audioStateSubscription?.cancel());
+    unawaited(_audioPositionSubscription?.cancel());
+    unawaited(_audioPlayer?.dispose());
     super.dispose();
   }
 
@@ -265,24 +286,12 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                               }, childCount: recipe.ingredients.length * 2 - 1),
                             ),
                           ),
-                      ] else
-                        SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: Center(
-                            child: Padding(
-                              padding: const EdgeInsets.all(20),
-                              child: StickerCard(
-                                backgroundColor: OB.white,
-                                child: Text(
-                                  strings.detailTabComingSoon,
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context).textTheme.titleLarge
-                                      ?.copyWith(color: OB.black),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
+                      ] else if (_selectedTab == 1)
+                        _stepsContent(context, strings, recipe)
+                      else if (recipe.kind == model.RecipeKind.combined)
+                        _combinedContent(context, strings, recipe)
+                      else
+                        _originalContent(context, strings, recipe),
                     ],
                   ),
                 ),
@@ -467,45 +476,21 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
           Row(
             children: [
               Expanded(
-                child: Column(
-                  children: [
-                    BowlyButton(
-                      label: strings.startCooking,
-                      onPressed: _enableM2
-                          ? () => context.push('/cook/${recipe.id}')
-                          : null,
-                    ),
-                    if (!_enableM2) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        strings.comingSoon,
-                        style: Theme.of(context).textTheme.labelSmall
-                            ?.copyWith(color: OB.black),
-                      ),
-                    ],
-                  ],
+                child: BowlyButton(
+                  label: strings.startCooking,
+                  onPressed: enableM2
+                      ? () => context.push('/cook/${recipe.id}')
+                      : null,
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  children: [
-                    BowlyButton(
-                      label: strings.askBowly,
-                      variant: BowlyButtonVariant.secondary,
-                      onPressed: _enableM2
-                          ? () => context.push('/chat/${recipe.id}')
-                          : null,
-                    ),
-                    if (!_enableM2) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        strings.comingSoon,
-                        style: Theme.of(context).textTheme.labelSmall
-                            ?.copyWith(color: OB.black),
-                      ),
-                    ],
-                  ],
+                child: BowlyButton(
+                  label: strings.askBowly,
+                  variant: BowlyButtonVariant.secondary,
+                  onPressed: enableM2
+                      ? () => context.push('/chat/${recipe.id}')
+                      : null,
                 ),
               ),
             ],
@@ -567,6 +552,593 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
         ],
       ),
     );
+  }
+
+  Widget _stepsContent(
+    BuildContext context,
+    AppLocalizations strings,
+    Recipe recipe,
+  ) {
+    if (recipe.steps.isEmpty) {
+      return SliverFillRemaining(
+        hasScrollBody: false,
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Text(
+              strings.noRecipeSteps,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyLarge
+                  ?.copyWith(color: OB.black),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return SliverPadding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 24, 24),
+      sliver: SliverList(
+        delegate: SliverChildBuilderDelegate((context, index) {
+          if (index.isOdd) return const SizedBox(height: 16);
+          return _stepCard(context, strings, recipe, recipe.steps[index ~/ 2]);
+        }, childCount: recipe.steps.length * 2 - 1),
+      ),
+    );
+  }
+
+  Widget _stepCard(
+    BuildContext context,
+    AppLocalizations strings,
+    Recipe recipe,
+    Step step,
+  ) {
+    final localeCode = ref.watch(localeProvider).languageCode;
+    final ingredients = recipe.ingredients
+        .where((ingredient) => step.ingredientIds.contains(ingredient.id))
+        .toList();
+
+    return StickerCard(
+      backgroundColor: OB.white,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: OB.sunshine,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: OB.black, width: OB.outline),
+                ),
+                child: Text(
+                  '${step.order}',
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(color: OB.black),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 5),
+                  child: Text(
+                    _localized(step.text, localeCode),
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(color: OB.black),
+                  ),
+                ),
+              ),
+              if (step.startS != null) ...[
+                const SizedBox(width: 4),
+                _audioButton(
+                  context,
+                  tooltip: strings.playSegment,
+                  onPressed: _canPlayAudio(recipe)
+                      ? () => unawaited(_playSegment(recipe, step))
+                      : null,
+                ),
+              ],
+            ],
+          ),
+          if (ingredients.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final ingredient in ingredients)
+                  Container(
+                    constraints: const BoxConstraints(minHeight: 40),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: OB.sunshineTint,
+                      border: Border.all(color: OB.black, width: OB.outline),
+                      borderRadius: BorderRadius.circular(OB.radiusPill),
+                    ),
+                    child: Text(
+                      _localized(ingredient.name, localeCode),
+                      style: Theme.of(context).textTheme.labelLarge
+                          ?.copyWith(color: OB.black),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+          if (step.cue != null) ...[
+            const SizedBox(height: 14),
+            cue_widget.CueSticker(
+              cue: {'en': step.cue!.en, 'hi': step.cue!.hi},
+              cueType: step.cueType == null
+                  ? null
+                  : cue_widget.CueType.values.byName(step.cueType!.name),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _originalContent(
+    BuildContext context,
+    AppLocalizations strings,
+    Recipe recipe,
+  ) {
+    final transcript = recipe.transcript;
+    final segments = transcript?.segments ?? const <TranscriptSegment>[];
+    final localeCode = ref.watch(localeProvider).languageCode;
+    final audioAvailable = _canPlayAudio(recipe);
+
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 24, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            StickerCard(
+              backgroundColor: OB.lagoonTint,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      _audioButton(
+                        context,
+                        tooltip: _audioPlaying
+                            ? strings.pauseRecording
+                            : strings.playRecording,
+                        onPressed: audioAvailable
+                            ? () => unawaited(_toggleRecording(recipe))
+                            : null,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              strings.originalRecordingTitle,
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(color: OB.black),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              strings.recordedIn(
+                                recipe.sourceLanguage.toLowerCase().startsWith(
+                                      'hi',
+                                    )
+                                    ? strings.hindiLanguage
+                                    : strings.englishLanguage,
+                              ),
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(color: OB.black),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (recipe.media?.durationS case final duration?)
+                        Text(
+                          _formatDuration(duration),
+                          style: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(color: OB.black),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    useMock
+                        ? strings.mockAudioUnavailable
+                        : audioAvailable
+                        ? strings.audioReadyNote
+                        : strings.audioUnavailable,
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: OB.black),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            StickerCard(
+              backgroundColor: OB.white,
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      strings.captionsLabel,
+                      style: Theme.of(context).textTheme.titleSmall
+                          ?.copyWith(color: OB.black),
+                    ),
+                  ),
+                  Switch(
+                    value: false,
+                    onChanged: null,
+                    thumbColor: WidgetStateProperty.all(OB.white),
+                    trackColor: WidgetStateProperty.all(OB.seaTint),
+                  ),
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      strings.comingSoon,
+                      style: Theme.of(context).textTheme.labelSmall
+                          ?.copyWith(color: OB.black),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              strings.transcriptHeading,
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(color: OB.black),
+            ),
+            const SizedBox(height: 12),
+            if (segments.isNotEmpty)
+              for (final segment in segments) ...[
+                _transcriptSegment(
+                  context,
+                  strings,
+                  recipe,
+                  segment,
+                  localeCode,
+                ),
+                const SizedBox(height: 12),
+              ]
+            else
+              StickerCard(
+                backgroundColor: OB.white,
+                child: Text(
+                  transcript?.text.isNotEmpty == true
+                      ? transcript!.text
+                      : strings.transcriptUnavailable,
+                  style: Theme.of(context).textTheme.bodyLarge
+                      ?.copyWith(color: OB.black),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _transcriptSegment(
+    BuildContext context,
+    AppLocalizations strings,
+    Recipe recipe,
+    TranscriptSegment segment,
+    String localeCode,
+  ) {
+    final selected = _selectedTranscriptSegmentId == segment.id;
+    final translated = _localized(segment.translations, localeCode);
+    final text = translated.isNotEmpty ? translated : segment.text;
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        key: ValueKey('transcript-segment-${segment.id}'),
+        onTap: () {
+          setState(() => _selectedTranscriptSegmentId = segment.id);
+          if (_canPlayAudio(recipe)) {
+            unawaited(_playTranscriptSegment(recipe, segment));
+          }
+        },
+        borderRadius: BorderRadius.circular(OB.radiusCard),
+        child: StickerCard(
+          backgroundColor: selected ? OB.sunshineTint : OB.white,
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                _formatDuration(segment.startS),
+                style: Theme.of(context).textTheme.labelMedium
+                    ?.copyWith(color: OB.black),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                text,
+                style: Theme.of(context).textTheme.bodyLarge
+                    ?.copyWith(color: OB.black),
+              ),
+              if (_canPlayAudio(recipe))
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Icon(
+                    selected ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                    color: OB.black,
+                    semanticLabel: selected
+                        ? strings.pauseRecording
+                        : strings.playSegment,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _combinedContent(
+    BuildContext context,
+    AppLocalizations strings,
+    Recipe recipe,
+  ) {
+    final summary = _localized(
+      recipe.summary,
+      ref.watch(localeProvider).languageCode,
+    );
+
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 24, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            StickerCard(
+              backgroundColor: OB.sunshineTint,
+              child: Text(
+                summary.isNotEmpty ? summary : strings.mixedSummaryUnavailable,
+                style: Theme.of(context).textTheme.bodyLarge
+                    ?.copyWith(color: OB.black),
+              ),
+            ),
+            const SizedBox(height: 18),
+            Text(
+              strings.parentRecipesHeading,
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(color: OB.black),
+            ),
+            const SizedBox(height: 12),
+            Consumer(
+              builder: (context, ref, _) {
+                final parents = ref.watch(
+                  combinedParentsProvider(widget.recipeId),
+                );
+                return parents.when(
+                  loading: () => StickerCard(
+                    backgroundColor: OB.white,
+                    child: Center(
+                      child: SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(
+                          color: OB.lagoon,
+                          semanticsLabel: strings.loadingParentRecipes,
+                        ),
+                      ),
+                    ),
+                  ),
+                  error: (error, stackTrace) => Column(
+                    children: [
+                      StickerCard(
+                        backgroundColor: OB.white,
+                        child: Text(
+                          strings.parentRecipesLoadFailed,
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(color: OB.black),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      BowlyButton(
+                        label: strings.retry,
+                        onPressed: () => ref.invalidate(
+                          combinedParentsProvider(widget.recipeId),
+                        ),
+                      ),
+                    ],
+                  ),
+                  data: (items) => Column(
+                    children: [
+                      for (final parent in items) ...[
+                        _parentRecipeLink(context, parent),
+                        if (parent != items.last) const SizedBox(height: 12),
+                      ],
+                    ],
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _parentRecipeLink(BuildContext context, Recipe parent) {
+    final localeCode = ref.watch(localeProvider).languageCode;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () => context.push('/recipe/${parent.id}'),
+        borderRadius: BorderRadius.circular(OB.radiusCard),
+        child: StickerCard(
+          key: ValueKey('parent-recipe-${parent.id}'),
+          backgroundColor: OB.lagoonTint,
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  _localized(parent.title, localeCode),
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(color: OB.black),
+                ),
+              ),
+              const Icon(Icons.arrow_forward_rounded, color: OB.black),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _audioButton(
+    BuildContext context, {
+    required String tooltip,
+    required VoidCallback? onPressed,
+  }) {
+    return Semantics(
+      button: true,
+      enabled: onPressed != null,
+      label: tooltip,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onPressed,
+          customBorder: const CircleBorder(),
+          child: Container(
+            width: 48,
+            height: 48,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: onPressed == null ? OB.white : OB.sunshine,
+              shape: BoxShape.circle,
+              border: Border.all(color: OB.black, width: OB.outline),
+            ),
+            child: Icon(
+              _audioPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+              color: onPressed == null ? OB.textSecondary : OB.black,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  bool _canPlayAudio(Recipe recipe) {
+    if (useMock) return false;
+    return recipe.media?.cleanAudioS3Key != null ||
+        recipe.media?.audioS3Key != null;
+  }
+
+  Future<AudioPlayer> _loadAudioPlayer(Recipe recipe) async {
+    final cleanAudioKey = recipe.media?.cleanAudioS3Key;
+    final key = cleanAudioKey ?? recipe.media?.audioS3Key;
+    if (key == null || !_canPlayAudio(recipe)) {
+      throw StateError('No playable audio source is available.');
+    }
+    final url = await ref
+        .read(recipeRepositoryProvider)
+        .getMediaUrl(
+          recipe.id,
+          type: cleanAudioKey == null ? 'audio' : 'clean_audio',
+          key: key,
+        );
+    if (url == null) {
+      throw StateError('The recording has no playable media URL.');
+    }
+    final uri = Uri.tryParse(url);
+    if (uri == null ||
+        (uri.scheme != 'https' && uri.scheme != 'http') ||
+        uri.host.isEmpty) {
+      throw FormatException('The media URL is not an absolute HTTP URL.', url);
+    }
+    if (_audioPlayer != null && _audioSource == url) return _audioPlayer!;
+
+    await _audioStateSubscription?.cancel();
+    await _audioPositionSubscription?.cancel();
+    await _audioPlayer?.dispose();
+    final player = AudioPlayer();
+    _audioPlayer = player;
+    _audioStateSubscription = player.playerStateStream.listen((state) {
+      if (mounted && _audioPlaying != state.playing) {
+        setState(() => _audioPlaying = state.playing);
+      }
+    });
+    _audioPositionSubscription = player.positionStream.listen((position) {
+      final end = _segmentEnd;
+      if (end != null && position >= end && player.playing) {
+        _segmentEnd = null;
+        unawaited(player.pause());
+      }
+    });
+    await player.setAudioSource(AudioSource.uri(uri));
+    _audioSource = url;
+    return player;
+  }
+
+  Future<void> _toggleRecording(Recipe recipe) async {
+    try {
+      final player = await _loadAudioPlayer(recipe);
+      if (player.playing) {
+        await player.pause();
+      } else {
+        _segmentEnd = null;
+        if (player.processingState == ProcessingState.completed) {
+          await player.seek(Duration.zero);
+        }
+        await player.play();
+      }
+    } catch (error, stackTrace) {
+      _reportError(error, stackTrace, 'Playing original recording');
+      if (mounted) await _showActionError();
+    }
+  }
+
+  Future<void> _playSegment(Recipe recipe, Step step) async {
+    final startS = step.startS;
+    if (startS == null) return;
+    try {
+      final player = await _loadAudioPlayer(recipe);
+      await player.seek(Duration(milliseconds: (startS * 1000).round()));
+      _segmentEnd = step.endS == null
+          ? null
+          : Duration(milliseconds: (step.endS! * 1000).round());
+      await player.play();
+    } catch (error, stackTrace) {
+      _reportError(error, stackTrace, 'Playing recipe step');
+      if (mounted) await _showActionError();
+    }
+  }
+
+  Future<void> _playTranscriptSegment(
+    Recipe recipe,
+    TranscriptSegment segment,
+  ) async {
+    try {
+      final player = await _loadAudioPlayer(recipe);
+      await player.seek(
+        Duration(milliseconds: (segment.startS * 1000).round()),
+      );
+      _segmentEnd = Duration(milliseconds: (segment.endS * 1000).round());
+      await player.play();
+    } catch (error, stackTrace) {
+      _reportError(error, stackTrace, 'Playing transcript segment');
+      if (mounted) await _showActionError();
+    }
+  }
+
+  String _formatDuration(double seconds) {
+    final totalSeconds = seconds.round();
+    final minutes = totalSeconds ~/ 60;
+    final remainingSeconds = totalSeconds % 60;
+    return '$minutes:${remainingSeconds.toString().padLeft(2, '0')}';
   }
 
   Widget _uncertaintyBanner(
@@ -1305,7 +1877,8 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
   }
 
   bool _hasMissingHindi(Recipe recipe) {
-    bool missing(LocalizedText? text) => text != null && text.hi == null;
+    bool missing(LocalizedText? text) =>
+        text != null && text.hi == null && (text.en?.isNotEmpty ?? false);
 
     return missing(recipe.title) ||
         missing(recipe.summary) ||

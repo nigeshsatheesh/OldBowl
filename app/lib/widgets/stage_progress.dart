@@ -72,12 +72,13 @@ class StageProgress extends StatelessWidget {
 
   Widget _buildDots(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
+    final sorted = completed < total ? completed + 1 : total;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          strings.sortedProgress(completed, total),
+          strings.sortedProgress(sorted, total),
           style: Theme.of(context).textTheme.titleMedium
               ?.copyWith(color: OB.black),
         ),

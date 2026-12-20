@@ -47,11 +47,17 @@ class UncertaintyCard extends StatefulWidget {
     required this.onSkip,
     this.selectedOptionId,
     this.evidenceTimestampS,
+    this.evidenceSnippet,
+    this.disabledEvidenceNote,
+    this.headerLabel,
+    this.evidencePlaying = false,
     this.frameThumbnail,
     this.initialUnit = QuantityUnit.cup,
     this.onUnitChanged,
     this.onCustomAmountChanged,
     this.onCustomSubmitted,
+    this.amountErrorText,
+    this.showSkipButton = true,
     super.key,
   }) : assert(
          type != UncertaintyType.audioVideoMismatch || frameThumbnail != null,
@@ -63,6 +69,10 @@ class UncertaintyCard extends StatefulWidget {
   final TextEditingController amountController;
   final String? selectedOptionId;
   final double? evidenceTimestampS;
+  final String? evidenceSnippet;
+  final String? disabledEvidenceNote;
+  final String? headerLabel;
+  final bool evidencePlaying;
   final Widget? frameThumbnail;
   final QuantityUnit initialUnit;
   final ValueChanged<String> onOptionSelected;
@@ -71,6 +81,8 @@ class UncertaintyCard extends StatefulWidget {
   final ValueChanged<QuantityUnit>? onUnitChanged;
   final ValueChanged<String>? onCustomAmountChanged;
   final void Function(String amount, QuantityUnit unit)? onCustomSubmitted;
+  final String? amountErrorText;
+  final bool showSkipButton;
 
   @override
   State<UncertaintyCard> createState() => _UncertaintyCardState();
@@ -97,6 +109,40 @@ class _UncertaintyCardState extends State<UncertaintyCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (widget.headerLabel != null) ...[
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 40),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: OB.sunshine,
+                  border: Border.all(color: OB.black, width: OB.outlineSmall),
+                  borderRadius: BorderRadius.circular(OB.radiusPill),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.pan_tool_alt_rounded, size: 16),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        widget.headerLabel!,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.labelLarge
+                            ?.copyWith(color: OB.black),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           if (isMismatch) ...[
             SizedBox(
               height: 120,
@@ -138,6 +184,7 @@ class _UncertaintyCardState extends State<UncertaintyCard> {
                 child: BowlyInput(
                   controller: widget.amountController,
                   hintText: strings.customAmountHint,
+                  errorText: widget.amountErrorText,
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
@@ -150,15 +197,17 @@ class _UncertaintyCardState extends State<UncertaintyCard> {
               _unitPicker(context, strings),
             ],
           ),
-          const SizedBox(height: 12),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: BowlyButton(
-              label: strings.skip,
-              variant: BowlyButtonVariant.ghost,
-              onPressed: widget.onSkip,
+          if (widget.showSkipButton) ...[
+            const SizedBox(height: 12),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: BowlyButton(
+                label: strings.skip,
+                variant: BowlyButtonVariant.ghost,
+                onPressed: widget.onSkip,
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -167,26 +216,98 @@ class _UncertaintyCardState extends State<UncertaintyCard> {
   Widget _evidenceRow(BuildContext context, AppLocalizations strings) {
     final timestamp = widget.evidenceTimestampS;
 
-    return Row(
-      children: [
-        IconButton(
-          tooltip: strings.playEvidence,
-          onPressed: widget.onPlayEvidence,
-          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-          color: OB.black,
-          icon: const Icon(Icons.play_circle_outline_rounded),
-        ),
-        const SizedBox(width: 4),
-        Expanded(
-          child: Text(
-            timestamp == null
-                ? strings.playEvidence
-                : '${strings.playEvidence} · ${_formatTimestamp(timestamp)}',
-            style: Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(color: OB.black),
+    return Container(
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: OB.sand,
+        border: Border.all(color: OB.black, width: OB.outlineSmall),
+        borderRadius: BorderRadius.circular(OB.radiusInput),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Semantics(
+                button: true,
+                enabled: widget.onPlayEvidence != null,
+                label: strings.playEvidence,
+                child: GestureDetector(
+                  onTap: widget.onPlayEvidence,
+                  child: Container(
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: widget.onPlayEvidence == null
+                          ? OB.white
+                          : OB.lagoon,
+                      border: Border.all(
+                        color: OB.black,
+                        width: OB.outlineSmall,
+                      ),
+                      borderRadius: BorderRadius.circular(OB.radiusPill),
+                      boxShadow: widget.onPlayEvidence == null
+                          ? const []
+                          : const [OB.buttonShadow],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          widget.evidencePlaying
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
+                          color: widget.onPlayEvidence == null
+                              ? OB.textSecondary
+                              : OB.black,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          strings.playEvidence,
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(color: OB.black),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              if (timestamp != null) ...[
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    _formatTimestamp(timestamp),
+                    textAlign: TextAlign.end,
+                    style: Theme.of(context).textTheme.labelMedium
+                        ?.copyWith(color: OB.black),
+                  ),
+                ),
+              ],
+            ],
           ),
-        ),
-      ],
+          if (widget.evidenceSnippet != null &&
+              widget.evidenceSnippet!.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              '“${widget.evidenceSnippet}”',
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: OB.black, fontStyle: FontStyle.italic),
+            ),
+          ],
+          if (widget.disabledEvidenceNote != null) ...[
+            const SizedBox(height: 4),
+            Text(
+              widget.disabledEvidenceNote!,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: OB.black),
+            ),
+          ],
+        ],
+      ),
     );
   }
 

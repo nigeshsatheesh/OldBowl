@@ -5,8 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'state/locale_provider.dart';
 import 'theme/tokens.dart';
+import 'features/add_recipe/add_recipe_screen.dart';
 import 'features/gallery/gallery_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/processing/processing_screen.dart';
+import 'features/review/review_screen.dart';
 import 'features/recipe_detail/recipe_detail_screen.dart';
 import 'features/welcome/welcome_screen.dart';
 import 'widgets/bowly_button.dart';
@@ -25,15 +28,11 @@ GoRouter _createRouter() => GoRouter(
       builder: (context, state) => const WelcomeScreen(),
     ),
     GoRoute(path: '/home', builder: (context, state) => const HomeScreen()),
+    GoRoute(path: '/add', builder: (context, state) => const AddRecipeScreen()),
     GoRoute(
-      path: '/add',
-      builder: (context, state) {
-        final strings = AppLocalizations.of(context)!;
-        return _DestinationPlaceholderScreen(
-          title: strings.routeAddTitle,
-          message: strings.routePlaceholderMessage,
-        );
-      },
+      path: '/processing/:jobId',
+      builder: (context, state) =>
+          ProcessingScreen(jobId: state.pathParameters['jobId']!),
     ),
     GoRoute(
       path: '/settings',
@@ -57,18 +56,15 @@ GoRouter _createRouter() => GoRouter(
     ),
     GoRoute(
       path: '/review/:id',
-      builder: (context, state) {
-        final strings = AppLocalizations.of(context)!;
-        return _DestinationPlaceholderScreen(
-          title: strings.routeReviewTitle,
-          message: strings.routePlaceholderMessage,
-        );
-      },
+      builder: (context, state) =>
+          ReviewScreen(recipeId: state.pathParameters['id']!),
     ),
     GoRoute(
       path: '/recipe/:id',
-      builder: (context, state) =>
-          RecipeDetailScreen(recipeId: state.pathParameters['id']!),
+      builder: (context, state) => RecipeDetailScreen(
+        key: ValueKey(state.pathParameters['id']),
+        recipeId: state.pathParameters['id']!,
+      ),
     ),
     GoRoute(
       path: '/cook/:id',

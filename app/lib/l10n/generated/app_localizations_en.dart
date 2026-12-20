@@ -55,6 +55,170 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routeAddTitle => 'Add a recipe';
 
   @override
+  String get addRecipeTitle => 'Add dadi\'s recipe';
+
+  @override
+  String get addRecipeLanguagePrompt => 'What language did dadi speak?';
+
+  @override
+  String get addRecipeRecordHint => 'Tap the mic and let dadi cook';
+
+  @override
+  String get addRecipeRecordingHint => 'Tap again when dadi is done';
+
+  @override
+  String get addRecipePermissionTitle => 'May we borrow the mic?';
+
+  @override
+  String get addRecipePermissionMessage =>
+      'Bowly needs microphone access to save dadi\'s kitchen stories.';
+
+  @override
+  String get addRecipeAllowMicrophone => 'Let\'s record';
+
+  @override
+  String get addRecipeNotNow => 'Not now';
+
+  @override
+  String get addRecipeMicrophoneDenied =>
+      'Microphone access is off. You can still add an audio file.';
+
+  @override
+  String get addRecipeRecordingFailed =>
+      'Bowly couldn\'t start the recording. Please try again.';
+
+  @override
+  String get addRecipeUploadAudio => 'Or upload audio';
+
+  @override
+  String get addRecipeUploadDetails =>
+      'MP3, M4A, WAV, AAC or OGG · up to 25 MB';
+
+  @override
+  String get addRecipeSelectedAudio => 'Audio ready';
+
+  @override
+  String get addRecipeChangeAudio => 'Choose a different file';
+
+  @override
+  String get addRecipeAudioTooLarge =>
+      'That audio is over 25 MB. Please choose a smaller file.';
+
+  @override
+  String get addRecipeUnsupportedAudio =>
+      'Please choose an MP3, M4A, WAV, AAC or OGG audio file.';
+
+  @override
+  String get addRecipeFilePickerFailed =>
+      'Bowly couldn\'t open that audio file. Please try again.';
+
+  @override
+  String get addRecipeVideoToggle => 'I also have a video';
+
+  @override
+  String get addRecipeUploadVideo => 'Choose a video';
+
+  @override
+  String addRecipeVideoUploadDetails(int maxSizeMb) {
+    return 'MP4 or MOV · up to $maxSizeMb MB';
+  }
+
+  @override
+  String get addRecipeSelectedVideo => 'Video ready';
+
+  @override
+  String addRecipeVideoTooLarge(int maxSizeMb) {
+    return 'That video is over $maxSizeMb MB. Please choose a smaller file.';
+  }
+
+  @override
+  String get addRecipeUnsupportedVideo =>
+      'Please choose an MP4 or MOV video file.';
+
+  @override
+  String get addRecipeVideoPickerFailed =>
+      'Bowly couldn\'t open that video. Please try again.';
+
+  @override
+  String get addRecipeVideoRequired =>
+      'Choose a video or switch off the video option first.';
+
+  @override
+  String get addRecipeTitleOptional => 'Recipe title (optional)';
+
+  @override
+  String get addRecipeTitleHint => 'What does dadi call this dish?';
+
+  @override
+  String get addRecipeCookItUp => 'Cook it up!';
+
+  @override
+  String get addRecipeAudioRequired => 'Record or choose an audio file first.';
+
+  @override
+  String get addRecipeSubmitFailed =>
+      'Bowly couldn\'t send that recipe. Please try again.';
+
+  @override
+  String get processingTitle => 'Bowly is cooking it up!';
+
+  @override
+  String get processingIllustrationLabel => 'A little pot, a lot of love';
+
+  @override
+  String get processingStageDenoising => 'Cleaning the kitchen noise';
+
+  @override
+  String get processingStageTranscribing => 'Listening to dadi';
+
+  @override
+  String get processingStageExtracting => 'Reading the recipe';
+
+  @override
+  String get processingStageUncertainty => 'Spotting the \"thoda sa\"s';
+
+  @override
+  String get processingStageVerifyingVideo => 'Watching the video…';
+
+  @override
+  String get processingStageTranslating => 'Translating';
+
+  @override
+  String get processingStageFinalising => 'Plating up';
+
+  @override
+  String processingStepCounter(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get processingFooter => 'You can leave, we\'ll keep cooking.';
+
+  @override
+  String get processingGoHome => 'Go Home';
+
+  @override
+  String get processingFailedTitle => 'The kitchen hit a snag.';
+
+  @override
+  String get processingFailedMessage =>
+      'Bowly couldn\'t finish this recipe just now.';
+
+  @override
+  String get processingTryAgain => 'Try again';
+
+  @override
+  String get processingChangeFile => 'Change file';
+
+  @override
+  String get processingRetryFailed =>
+      'Bowly couldn\'t restart the recipe. Please try again.';
+
+  @override
+  String get processingLoadFailed =>
+      'Bowly couldn\'t check on this recipe. Please retry.';
+
+  @override
   String get routeSettingsTitle => 'Settings';
 
   @override
@@ -89,6 +253,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailTabComingSoon => 'This part of the recipe is coming soon.';
+
+  @override
+  String get playSegment => 'Play segment';
+
+  @override
+  String get noRecipeSteps => 'This recipe doesn\'t have any steps yet.';
+
+  @override
+  String get originalRecordingTitle => 'Dadi\'s voice note';
+
+  @override
+  String recordedIn(String language) {
+    return 'Recorded in $language';
+  }
+
+  @override
+  String get playRecording => 'Play recording';
+
+  @override
+  String get pauseRecording => 'Pause recording';
+
+  @override
+  String get mockAudioUnavailable =>
+      'Playback is turned off for this demo recording.';
+
+  @override
+  String get audioReadyNote => 'Play the original recording.';
+
+  @override
+  String get audioUnavailable =>
+      'A playable recording isn\'t available right now.';
+
+  @override
+  String get captionsLabel => 'Captions';
+
+  @override
+  String get transcriptHeading => 'What dadi said';
+
+  @override
+  String get transcriptUnavailable =>
+      'There isn\'t a transcript for this recording yet.';
+
+  @override
+  String get mixedSummaryUnavailable =>
+      'The recipe summary isn\'t available yet.';
+
+  @override
+  String get parentRecipesHeading => 'Recipes in this mix';
+
+  @override
+  String get loadingParentRecipes => 'Loading the original recipes';
+
+  @override
+  String get parentRecipesLoadFailed =>
+      'Bowly couldn\'t load the recipes in this mix.';
 
   @override
   String get servingsLabel => 'servings';
@@ -496,4 +715,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galleryMilk => 'Milk';
+
+  @override
+  String get reviewTitle => 'Dadi said thoda sa…';
+
+  @override
+  String get reviewNeedsInput => 'Needs your input';
+
+  @override
+  String get reviewSaveNext => 'Save & Next →';
+
+  @override
+  String get reviewDone => 'Done, see recipe';
+
+  @override
+  String get reviewEvidenceUnavailable => 'Transcript snippet unavailable.';
+
+  @override
+  String get reviewAudioFailed =>
+      'Bowly couldn\'t play that part of the recording.';
 }

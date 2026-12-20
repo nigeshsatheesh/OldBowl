@@ -1,7 +1,8 @@
 import 'package:app/features/recipe_detail/recipe_detail_screen.dart';
-import 'package:app/main.dart';
 import 'package:app/data/recipe_repository.dart';
+import 'package:app/main.dart';
 import 'package:app/widgets/checklist_tile.dart';
+import 'package:app/widgets/cue_sticker.dart';
 import 'package:app/widgets/quantity_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -84,6 +85,7 @@ void main() {
       await tester.pumpAndSettle();
       _goTo(tester, '/recipe/demo-gajar-halwa');
       await tester.pumpAndSettle();
+      await _pumpUntilFound(tester, find.text('दादी का गाजर का हलवा'));
       await tester.scrollUntilVisible(
         find.text('गाजर, कद्दूकस की हुई'),
         160,
@@ -101,8 +103,105 @@ void main() {
             .completed,
         isTrue,
       );
+
+      await tester.scrollUntilVisible(
+        find.text('कदम'),
+        140,
+        scrollable: _detailScrollable(),
+      );
+      await tester.tap(find.text('कदम'));
+      await tester.pump();
+      await tester.scrollUntilVisible(
+        find.text('कद्दूकस की हुई गाजर डालकर भूनें।'),
+        140,
+        scrollable: _detailScrollable(),
+      );
+      expect(find.byType(CueSticker), findsOneWidget);
+      expect(
+        find.text('गाजर का रंग गहरा होने और कच्ची खुशबू जाने तक भूनते रहें।'),
+        findsOneWidget,
+      );
+      await tester.scrollUntilVisible(
+        find.text('दूध सूखने और घी किनारे छोड़ने तक पकाएँ।'),
+        140,
+        scrollable: _detailScrollable(),
+      );
+      expect(find.byType(CueSticker), findsNothing);
+
+      await tester.scrollUntilVisible(
+        find.text('मूल'),
+        -140,
+        scrollable: _detailScrollable(),
+      );
+      await tester.tap(find.text('मूल'));
+      await tester.pump();
+      expect(find.text('दादी की आवाज़'), findsOneWidget);
+      expect(
+        find.text('इस डेमो रिकॉर्डिंग का ऑडियो नहीं चल सकता।'),
+        findsOneWidget,
+      );
+      expect(tester.widget<Switch>(find.byType(Switch)).onChanged, isNull);
+      expect(find.text('सबसे पहले एक किलो गाजर कद्दूकस करें।'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('transcript-segment-seg_2')),
+        140,
+        scrollable: _detailScrollable(),
+      );
+      expect(
+        tester
+            .widget<InkWell>(
+              find.byKey(const ValueKey('transcript-segment-seg_2')),
+            )
+            .onTap,
+        isNotNull,
+      );
+
+      await tester.binding.setSurfaceSize(const Size(430, 900));
+      await tester.pump();
+      _goTo(tester, '/recipe/demo-combined');
+      await tester.pumpAndSettle();
+      await _pumpUntilFound(tester, find.text('परिवार की मिठाई का संगम'));
+      await tester.scrollUntilVisible(
+        find.text('हमने कैसे मिलाया'),
+        140,
+        scrollable: _detailScrollable(),
+      );
+      await tester.ensureVisible(find.text('हमने कैसे मिलाया'));
+      await tester.tap(find.text('हमने कैसे मिलाया'));
+      await tester.pump();
+      await _pumpUntilFound(tester, find.text('नानी की चावल की खीर'));
+      expect(
+        find.text(
+          'खीर से प्रेरित मलाईदार दूध का आधार, जिसमें हलवे के गाजर और इलायची के स्वाद हैं।',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('दादी का गाजर का हलवा'), findsOneWidget);
+      expect(find.text('मूल'), findsNothing);
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('parent-recipe-ready-kheer')),
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('parent-recipe-ready-kheer')));
+      await tester.pumpAndSettle();
+      expect(find.text('नानी की चावल की खीर'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
+  );
+}
+
+Future<void> _pumpUntilFound(WidgetTester tester, Finder finder) async {
+  for (var attempt = 0; attempt < 20 && finder.evaluate().isEmpty; attempt++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  expect(
+    finder,
+    findsOneWidget,
+    reason: find
+        .byType(Text)
+        .evaluate()
+        .map((element) => (element.widget as Text).data)
+        .join(' | '),
   );
 }
 

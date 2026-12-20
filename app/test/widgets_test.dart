@@ -80,7 +80,7 @@ void main() {
       ),
     );
 
-    expect(find.text('3 में से 1 पूरे'), findsOneWidget);
+    expect(find.text('3 में से 2 पूरे'), findsOneWidget);
     expect(find.text('कुछ गड़बड़ हुई'), findsOneWidget);
     expect(find.text('यह जानकारी ज़रूरी है।'), findsOneWidget);
     expect(find.byIcon(Icons.check_rounded), findsOneWidget);

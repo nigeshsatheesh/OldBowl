@@ -179,6 +179,294 @@ abstract class AppLocalizations {
   /// **'Add a recipe'**
   String get routeAddTitle;
 
+  /// No description provided for @addRecipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add dadi\'s recipe'**
+  String get addRecipeTitle;
+
+  /// No description provided for @addRecipeLanguagePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'What language did dadi speak?'**
+  String get addRecipeLanguagePrompt;
+
+  /// No description provided for @addRecipeRecordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the mic and let dadi cook'**
+  String get addRecipeRecordHint;
+
+  /// No description provided for @addRecipeRecordingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap again when dadi is done'**
+  String get addRecipeRecordingHint;
+
+  /// No description provided for @addRecipePermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'May we borrow the mic?'**
+  String get addRecipePermissionTitle;
+
+  /// No description provided for @addRecipePermissionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly needs microphone access to save dadi\'s kitchen stories.'**
+  String get addRecipePermissionMessage;
+
+  /// No description provided for @addRecipeAllowMicrophone.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s record'**
+  String get addRecipeAllowMicrophone;
+
+  /// No description provided for @addRecipeNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get addRecipeNotNow;
+
+  /// No description provided for @addRecipeMicrophoneDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone access is off. You can still add an audio file.'**
+  String get addRecipeMicrophoneDenied;
+
+  /// No description provided for @addRecipeRecordingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t start the recording. Please try again.'**
+  String get addRecipeRecordingFailed;
+
+  /// No description provided for @addRecipeUploadAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Or upload audio'**
+  String get addRecipeUploadAudio;
+
+  /// No description provided for @addRecipeUploadDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'MP3, M4A, WAV, AAC or OGG · up to 25 MB'**
+  String get addRecipeUploadDetails;
+
+  /// No description provided for @addRecipeSelectedAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio ready'**
+  String get addRecipeSelectedAudio;
+
+  /// No description provided for @addRecipeChangeAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a different file'**
+  String get addRecipeChangeAudio;
+
+  /// No description provided for @addRecipeAudioTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That audio is over 25 MB. Please choose a smaller file.'**
+  String get addRecipeAudioTooLarge;
+
+  /// No description provided for @addRecipeUnsupportedAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose an MP3, M4A, WAV, AAC or OGG audio file.'**
+  String get addRecipeUnsupportedAudio;
+
+  /// No description provided for @addRecipeFilePickerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t open that audio file. Please try again.'**
+  String get addRecipeFilePickerFailed;
+
+  /// No description provided for @addRecipeVideoToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'I also have a video'**
+  String get addRecipeVideoToggle;
+
+  /// No description provided for @addRecipeUploadVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a video'**
+  String get addRecipeUploadVideo;
+
+  /// No description provided for @addRecipeVideoUploadDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'MP4 or MOV · up to {maxSizeMb} MB'**
+  String addRecipeVideoUploadDetails(int maxSizeMb);
+
+  /// No description provided for @addRecipeSelectedVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video ready'**
+  String get addRecipeSelectedVideo;
+
+  /// No description provided for @addRecipeVideoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That video is over {maxSizeMb} MB. Please choose a smaller file.'**
+  String addRecipeVideoTooLarge(int maxSizeMb);
+
+  /// No description provided for @addRecipeUnsupportedVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose an MP4 or MOV video file.'**
+  String get addRecipeUnsupportedVideo;
+
+  /// No description provided for @addRecipeVideoPickerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t open that video. Please try again.'**
+  String get addRecipeVideoPickerFailed;
+
+  /// No description provided for @addRecipeVideoRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a video or switch off the video option first.'**
+  String get addRecipeVideoRequired;
+
+  /// No description provided for @addRecipeTitleOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe title (optional)'**
+  String get addRecipeTitleOptional;
+
+  /// No description provided for @addRecipeTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What does dadi call this dish?'**
+  String get addRecipeTitleHint;
+
+  /// No description provided for @addRecipeCookItUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook it up!'**
+  String get addRecipeCookItUp;
+
+  /// No description provided for @addRecipeAudioRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Record or choose an audio file first.'**
+  String get addRecipeAudioRequired;
+
+  /// No description provided for @addRecipeSubmitFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t send that recipe. Please try again.'**
+  String get addRecipeSubmitFailed;
+
+  /// No description provided for @processingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly is cooking it up!'**
+  String get processingTitle;
+
+  /// No description provided for @processingIllustrationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'A little pot, a lot of love'**
+  String get processingIllustrationLabel;
+
+  /// No description provided for @processingStageDenoising.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning the kitchen noise'**
+  String get processingStageDenoising;
+
+  /// No description provided for @processingStageTranscribing.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening to dadi'**
+  String get processingStageTranscribing;
+
+  /// No description provided for @processingStageExtracting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the recipe'**
+  String get processingStageExtracting;
+
+  /// No description provided for @processingStageUncertainty.
+  ///
+  /// In en, this message translates to:
+  /// **'Spotting the \"thoda sa\"s'**
+  String get processingStageUncertainty;
+
+  /// No description provided for @processingStageVerifyingVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watching the video…'**
+  String get processingStageVerifyingVideo;
+
+  /// No description provided for @processingStageTranslating.
+  ///
+  /// In en, this message translates to:
+  /// **'Translating'**
+  String get processingStageTranslating;
+
+  /// No description provided for @processingStageFinalising.
+  ///
+  /// In en, this message translates to:
+  /// **'Plating up'**
+  String get processingStageFinalising;
+
+  /// No description provided for @processingStepCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String processingStepCounter(int step, int total);
+
+  /// No description provided for @processingFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave, we\'ll keep cooking.'**
+  String get processingFooter;
+
+  /// No description provided for @processingGoHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Home'**
+  String get processingGoHome;
+
+  /// No description provided for @processingFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen hit a snag.'**
+  String get processingFailedTitle;
+
+  /// No description provided for @processingFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t finish this recipe just now.'**
+  String get processingFailedMessage;
+
+  /// No description provided for @processingTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get processingTryAgain;
+
+  /// No description provided for @processingChangeFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Change file'**
+  String get processingChangeFile;
+
+  /// No description provided for @processingRetryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t restart the recipe. Please try again.'**
+  String get processingRetryFailed;
+
+  /// No description provided for @processingLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t check on this recipe. Please retry.'**
+  String get processingLoadFailed;
+
   /// No description provided for @routeSettingsTitle.
   ///
   /// In en, this message translates to:
@@ -250,6 +538,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This part of the recipe is coming soon.'**
   String get detailTabComingSoon;
+
+  /// No description provided for @playSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Play segment'**
+  String get playSegment;
+
+  /// No description provided for @noRecipeSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'This recipe doesn\'t have any steps yet.'**
+  String get noRecipeSteps;
+
+  /// No description provided for @originalRecordingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dadi\'s voice note'**
+  String get originalRecordingTitle;
+
+  /// No description provided for @recordedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded in {language}'**
+  String recordedIn(String language);
+
+  /// No description provided for @playRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Play recording'**
+  String get playRecording;
+
+  /// No description provided for @pauseRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause recording'**
+  String get pauseRecording;
+
+  /// No description provided for @mockAudioUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback is turned off for this demo recording.'**
+  String get mockAudioUnavailable;
+
+  /// No description provided for @audioReadyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the original recording.'**
+  String get audioReadyNote;
+
+  /// No description provided for @audioUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'A playable recording isn\'t available right now.'**
+  String get audioUnavailable;
+
+  /// No description provided for @captionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Captions'**
+  String get captionsLabel;
+
+  /// No description provided for @transcriptHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What dadi said'**
+  String get transcriptHeading;
+
+  /// No description provided for @transcriptUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'There isn\'t a transcript for this recording yet.'**
+  String get transcriptUnavailable;
+
+  /// No description provided for @mixedSummaryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The recipe summary isn\'t available yet.'**
+  String get mixedSummaryUnavailable;
+
+  /// No description provided for @parentRecipesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes in this mix'**
+  String get parentRecipesHeading;
+
+  /// No description provided for @loadingParentRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the original recipes'**
+  String get loadingParentRecipes;
+
+  /// No description provided for @parentRecipesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t load the recipes in this mix.'**
+  String get parentRecipesLoadFailed;
 
   /// No description provided for @servingsLabel.
   ///
@@ -1018,6 +1402,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Milk'**
   String get galleryMilk;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dadi said thoda sa…'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewNeedsInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs your input'**
+  String get reviewNeedsInput;
+
+  /// No description provided for @reviewSaveNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Next →'**
+  String get reviewSaveNext;
+
+  /// No description provided for @reviewDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done, see recipe'**
+  String get reviewDone;
+
+  /// No description provided for @reviewEvidenceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcript snippet unavailable.'**
+  String get reviewEvidenceUnavailable;
+
+  /// No description provided for @reviewAudioFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t play that part of the recording.'**
+  String get reviewAudioFailed;
 }
 
 class _AppLocalizationsDelegate

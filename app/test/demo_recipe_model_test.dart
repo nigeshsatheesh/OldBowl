@@ -24,8 +24,8 @@ void main() {
     expect(recipe.uncertainties, hasLength(3));
     expect(recipe.uncertainties.map((item) => item.type), [
       UncertaintyType.vague_quantity,
-      UncertaintyType.missing_quantity,
       UncertaintyType.vague_quantity,
+      UncertaintyType.missing_quantity,
     ]);
 
     final encoded = recipe.toJson();

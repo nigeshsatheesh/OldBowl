@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:app/data/api_client.dart';
@@ -37,6 +38,59 @@ void main() {
     );
     dio.close();
   });
+
+  test(
+    'requests a presigned media URL with its type and storage key',
+    () async {
+      final adapter = _CapturingAdapter(
+        responseBody:
+            '{"url":"https://media.example/audio.m4a","expires_in":300}',
+      );
+      final dio = Dio(BaseOptions(baseUrl: apiBaseUrl))
+        ..httpClientAdapter = adapter;
+
+      final url = await ApiClient(dio).getMediaUrl(
+        'recipe-id',
+        type: 'clean_audio',
+        key: 'devices/device/recipes/recipe-id/clean/audio.wav',
+      );
+
+      expect(url, 'https://media.example/audio.m4a');
+      expect(
+        adapter.requestOptions?.path,
+        contains('recipes/recipe-id/media-url'),
+      );
+      expect(adapter.requestOptions?.queryParameters, {
+        'type': 'clean_audio',
+        'key': 'devices/device/recipes/recipe-id/clean/audio.wav',
+      });
+      dio.close();
+    },
+  );
+
+  test('sends an optional video as the video multipart field', () async {
+    final directory = await Directory.systemTemp.createTemp('oldbowl-upload-');
+    addTearDown(() => directory.delete(recursive: true));
+    final audio = File('${directory.path}${Platform.pathSeparator}audio.m4a');
+    final video = File('${directory.path}${Platform.pathSeparator}video.mov');
+    await audio.writeAsBytes([1]);
+    await video.writeAsBytes([2]);
+    final adapter = _CapturingAdapter(
+      responseBody: '{"recipe_id":"recipe-id","job_id":"job-id"}',
+    );
+    final dio = Dio(BaseOptions(baseUrl: apiBaseUrl))
+      ..httpClientAdapter = adapter;
+
+    await ApiClient(dio).createRecipe(
+      audioPath: audio.path,
+      videoPath: video.path,
+      language: 'en',
+    );
+
+    final form = adapter.requestOptions?.data as FormData;
+    expect(form.files.map((file) => file.key), contains('video'));
+    dio.close();
+  });
 }
 
 class _CapturingAdapter implements HttpClientAdapter {
@@ -53,7 +107,14 @@ class _CapturingAdapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     requestOptions = options;
-    return ResponseBody.fromString(responseBody, statusCode);
+    await requestStream?.drain<void>();
+    return ResponseBody.fromString(
+      responseBody,
+      statusCode,
+      headers: {
+        Headers.contentTypeHeader: ['application/json'],
+      },
+    );
   }
 
   @override

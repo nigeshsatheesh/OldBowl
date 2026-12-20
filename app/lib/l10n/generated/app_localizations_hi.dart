@@ -55,6 +55,168 @@ class AppLocalizationsHi extends AppLocalizations {
   String get routeAddTitle => 'रेसिपी जोड़ें';
 
   @override
+  String get addRecipeTitle => 'दादी की रेसिपी जोड़ें';
+
+  @override
+  String get addRecipeLanguagePrompt => 'दादी ने किस भाषा में बताया?';
+
+  @override
+  String get addRecipeRecordHint => 'माइक दबाएँ और दादी की रसोई सुनें';
+
+  @override
+  String get addRecipeRecordingHint => 'दादी की बात पूरी हो तो फिर दबाएँ';
+
+  @override
+  String get addRecipePermissionTitle => 'माइक उधार देंगी?';
+
+  @override
+  String get addRecipePermissionMessage =>
+      'दादी की रसोई की बातें सहेजने के लिए बाउली को माइक चाहिए।';
+
+  @override
+  String get addRecipeAllowMicrophone => 'रिकॉर्ड करें';
+
+  @override
+  String get addRecipeNotNow => 'अभी नहीं';
+
+  @override
+  String get addRecipeMicrophoneDenied =>
+      'माइक की अनुमति बंद है। आप ऑडियो फ़ाइल जोड़ सकते हैं।';
+
+  @override
+  String get addRecipeRecordingFailed =>
+      'बाउली रिकॉर्डिंग शुरू नहीं कर सकी। फिर कोशिश करें।';
+
+  @override
+  String get addRecipeUploadAudio => 'या ऑडियो अपलोड करें';
+
+  @override
+  String get addRecipeUploadDetails => 'MP3, M4A, WAV, AAC या OGG · 25 MB तक';
+
+  @override
+  String get addRecipeSelectedAudio => 'ऑडियो तैयार है';
+
+  @override
+  String get addRecipeChangeAudio => 'दूसरी फ़ाइल चुनें';
+
+  @override
+  String get addRecipeAudioTooLarge =>
+      'यह ऑडियो 25 MB से बड़ा है। छोटी फ़ाइल चुनें।';
+
+  @override
+  String get addRecipeUnsupportedAudio =>
+      'कृपया MP3, M4A, WAV, AAC या OGG ऑडियो चुनें।';
+
+  @override
+  String get addRecipeFilePickerFailed =>
+      'बाउली यह ऑडियो फ़ाइल नहीं खोल सकी। फिर कोशिश करें।';
+
+  @override
+  String get addRecipeVideoToggle => 'मेरे पास एक वीडियो भी है';
+
+  @override
+  String get addRecipeUploadVideo => 'वीडियो चुनें';
+
+  @override
+  String addRecipeVideoUploadDetails(int maxSizeMb) {
+    return 'MP4 या MOV · $maxSizeMb MB तक';
+  }
+
+  @override
+  String get addRecipeSelectedVideo => 'वीडियो तैयार है';
+
+  @override
+  String addRecipeVideoTooLarge(int maxSizeMb) {
+    return 'यह वीडियो $maxSizeMb MB से बड़ा है। छोटी फ़ाइल चुनें।';
+  }
+
+  @override
+  String get addRecipeUnsupportedVideo => 'कृपया MP4 या MOV वीडियो चुनें।';
+
+  @override
+  String get addRecipeVideoPickerFailed =>
+      'बाउली यह वीडियो नहीं खोल सकी। फिर कोशिश करें।';
+
+  @override
+  String get addRecipeVideoRequired =>
+      'वीडियो चुनें या वीडियो का विकल्प बंद करें।';
+
+  @override
+  String get addRecipeTitleOptional => 'रेसिपी का नाम (ज़रूरी नहीं)';
+
+  @override
+  String get addRecipeTitleHint => 'दादी इस पकवान को क्या कहती हैं?';
+
+  @override
+  String get addRecipeCookItUp => 'बनाना शुरू करें!';
+
+  @override
+  String get addRecipeAudioRequired =>
+      'पहले ऑडियो रिकॉर्ड करें या फ़ाइल चुनें।';
+
+  @override
+  String get addRecipeSubmitFailed =>
+      'बाउली यह रेसिपी भेज नहीं सकी। फिर कोशिश करें।';
+
+  @override
+  String get processingTitle => 'बाउली रेसिपी बना रही है!';
+
+  @override
+  String get processingIllustrationLabel => 'छोटी-सी हांडी, ढेर सारा प्यार';
+
+  @override
+  String get processingStageDenoising => 'रसोई का शोर साफ़ हो रहा है';
+
+  @override
+  String get processingStageTranscribing => 'दादी की बात सुन रहे हैं';
+
+  @override
+  String get processingStageExtracting => 'रेसिपी पढ़ रहे हैं';
+
+  @override
+  String get processingStageUncertainty => '\"थोड़ा सा\" ढूँढ़ रहे हैं';
+
+  @override
+  String get processingStageVerifyingVideo => 'वीडियो देख रहे हैं…';
+
+  @override
+  String get processingStageTranslating => 'अनुवाद कर रहे हैं';
+
+  @override
+  String get processingStageFinalising => 'परोसने की तैयारी';
+
+  @override
+  String processingStepCounter(int step, int total) {
+    return 'चरण $step, कुल $total में से';
+  }
+
+  @override
+  String get processingFooter => 'आप जा सकते हैं, हम पकाते रहेंगे।';
+
+  @override
+  String get processingGoHome => 'घर जाएँ';
+
+  @override
+  String get processingFailedTitle => 'रसोई में थोड़ी गड़बड़ हुई।';
+
+  @override
+  String get processingFailedMessage => 'बाउली अभी यह रेसिपी पूरी नहीं कर सकी।';
+
+  @override
+  String get processingTryAgain => 'फिर कोशिश करें';
+
+  @override
+  String get processingChangeFile => 'फ़ाइल बदलें';
+
+  @override
+  String get processingRetryFailed =>
+      'बाउली रेसिपी फिर शुरू नहीं कर सकी। फिर कोशिश करें।';
+
+  @override
+  String get processingLoadFailed =>
+      'बाउली रेसिपी की स्थिति नहीं देख सकी। फिर कोशिश करें।';
+
+  @override
   String get routeSettingsTitle => 'सेटिंग्स';
 
   @override
@@ -89,6 +251,59 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get detailTabComingSoon => 'रेसिपी का यह हिस्सा जल्द आ रहा है।';
+
+  @override
+  String get playSegment => 'खंड चलाएँ';
+
+  @override
+  String get noRecipeSteps => 'इस रेसिपी में अभी पकाने के चरण नहीं हैं।';
+
+  @override
+  String get originalRecordingTitle => 'दादी की आवाज़';
+
+  @override
+  String recordedIn(String language) {
+    return '$language में रिकॉर्ड किया गया';
+  }
+
+  @override
+  String get playRecording => 'रिकॉर्डिंग चलाएँ';
+
+  @override
+  String get pauseRecording => 'रिकॉर्डिंग रोकें';
+
+  @override
+  String get mockAudioUnavailable =>
+      'इस डेमो रिकॉर्डिंग का ऑडियो नहीं चल सकता।';
+
+  @override
+  String get audioReadyNote => 'दादी की मूल रिकॉर्डिंग चलाएँ।';
+
+  @override
+  String get audioUnavailable => 'अभी चलाने योग्य रिकॉर्डिंग उपलब्ध नहीं है।';
+
+  @override
+  String get captionsLabel => 'कैप्शन';
+
+  @override
+  String get transcriptHeading => 'दादी ने क्या कहा';
+
+  @override
+  String get transcriptUnavailable =>
+      'इस रिकॉर्डिंग का ट्रांसक्रिप्ट अभी उपलब्ध नहीं है।';
+
+  @override
+  String get mixedSummaryUnavailable => 'रेसिपी का सारांश अभी उपलब्ध नहीं है।';
+
+  @override
+  String get parentRecipesHeading => 'इस मिश्रण की रेसिपियाँ';
+
+  @override
+  String get loadingParentRecipes => 'मूल रेसिपियाँ लोड हो रही हैं';
+
+  @override
+  String get parentRecipesLoadFailed =>
+      'बाउली इस मिश्रण की रेसिपियाँ नहीं ला सकी।';
 
   @override
   String get servingsLabel => 'लोगों के लिए';
@@ -496,4 +711,23 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get galleryMilk => 'दूध';
+
+  @override
+  String get reviewTitle => 'दादी ने थोड़ा सा कहा…';
+
+  @override
+  String get reviewNeedsInput => 'आपकी मदद चाहिए';
+
+  @override
+  String get reviewSaveNext => 'सहेजें और आगे →';
+
+  @override
+  String get reviewDone => 'हो गया, रेसिपी देखें';
+
+  @override
+  String get reviewEvidenceUnavailable =>
+      'ट्रांसक्रिप्ट का अंश उपलब्ध नहीं है।';
+
+  @override
+  String get reviewAudioFailed => 'बाउली रिकॉर्डिंग का यह हिस्सा नहीं चला सकी।';
 }

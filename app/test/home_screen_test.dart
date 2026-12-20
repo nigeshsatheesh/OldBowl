@@ -64,9 +64,9 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('दादी का पराठा'));
       await tester.pumpAndSettle();
-      expect(find.text('रेसिपी की समीक्षा'), findsOneWidget);
+      expect(find.text('दादी ने थोड़ा सा कहा…'), findsOneWidget);
 
-      await tester.tap(find.text('मेरे कटोरे पर लौटें'));
+      await tester.tap(find.byTooltip('वापस'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
       await tester.drag(find.byType(ListView).first, const Offset(0, 800));
@@ -95,7 +95,7 @@ void main() {
 
     await tester.tap(find.text('दादी की रेसिपी जोड़ें'));
     await tester.pumpAndSettle();
-    expect(find.text('रेसिपी जोड़ें'), findsOneWidget);
+    expect(find.text('दादी की रेसिपी जोड़ें'), findsOneWidget);
     await _returnToWelcome(tester);
   });
 }
@@ -153,10 +153,31 @@ class TestRecipeRepository implements RecipeRepository {
   Future<Recipe> getRecipe(String id) => _detailRepository.getDemoRecipe();
 
   @override
+  Future<JsonMap> createRecipe({
+    required String audioPath,
+    String? videoPath,
+    required String language,
+    String? title,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<Job> getJob(String id) => throw UnimplementedError();
+
+  @override
+  Future<Job> retryJob(String id) => throw UnimplementedError();
+
+  @override
   Future<Recipe> getDemoRecipe() => throw UnimplementedError();
 
   @override
   Future<Recipe> getDemoCombinedRecipe() => throw UnimplementedError();
+
+  @override
+  Future<String?> getMediaUrl(
+    String recipeId, {
+    required String type,
+    required String key,
+  }) async => null;
 
   @override
   Future<RecipeProgress> getProgress(String recipeId) =>
@@ -175,6 +196,21 @@ class TestRecipeRepository implements RecipeRepository {
   @override
   Future<Recipe> patchRecipe(String recipeId, JsonMap patch) =>
       throw UnimplementedError();
+
+  @override
+  Future<Recipe> resolveUncertainty(
+    String recipeId,
+    String uncertaintyId, {
+    required String action,
+    String? optionId,
+    Quantity? custom,
+  }) => _detailRepository.resolveUncertainty(
+    recipeId,
+    uncertaintyId,
+    action: action,
+    optionId: optionId,
+    custom: custom,
+  );
 
   @override
   Future<void> deleteRecipe(String recipeId) => throw UnimplementedError();

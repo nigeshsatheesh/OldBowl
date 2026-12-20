@@ -49,6 +49,39 @@
           "en": "Heat the ghee and sauté the carrots until deeply coloured.",
           "hi": "घी गरम करके गाजर को गहरा रंग आने तक भूनें।"
         }
+      },
+      {
+        "id": "seg_sugar",
+        "start_s": 92.4,
+        "end_s": 99.0,
+        "text": "Bas thoda sa cheeni daal do, zyada meetha nahi.",
+        "confidence": 0.9,
+        "translations": {
+          "en": "Add just a little sugar, not too sweet.",
+          "hi": "बस थोड़ी सी चीनी डाल दो, ज़्यादा मीठा नहीं।"
+        }
+      },
+      {
+        "id": "seg_cardamom",
+        "start_s": 119.0,
+        "end_s": 124.0,
+        "text": "Elaichi bhi daal dena.",
+        "confidence": 0.9,
+        "translations": {
+          "en": "Add the cardamom too.",
+          "hi": "इलायची भी डाल देना।"
+        }
+      },
+      {
+        "id": "seg_nuts",
+        "start_s": 137.6,
+        "end_s": 142.0,
+        "text": "Upar se ek mutthi meve daal do.",
+        "confidence": 0.9,
+        "translations": {
+          "en": "Scatter a handful of nuts on top.",
+          "hi": "ऊपर से एक मुट्ठी मेवे डाल दो।"
+        }
       }
     ]
   },
@@ -309,11 +342,8 @@
         "en": "Cook until the milk is absorbed and ghee begins to leave the sides.",
         "hi": "दूध सूखने और घी किनारे छोड़ने तक पकाएँ।"
       },
-      "cue": {
-        "en": "The milk should be absorbed and a little ghee should leave the sides of the pan.",
-        "hi": "दूध सूख जाए और कड़ाही के किनारों पर थोड़ा घी दिखने लगे।"
-      },
-      "cue_type": "visual",
+      "cue": null,
+      "cue_type": null,
       "stage": "finish",
       "start_s": 148.1,
       "end_s": 164.2,
@@ -335,8 +365,8 @@
         "id": "ing_sugar"
       },
       "question": {
-        "en": "How much sugar did Dadi add?",
-        "hi": "दादी ने कितनी चीनी डाली?"
+        "en": "Dadi said 'thoda sa' sugar. How much did she add?",
+        "hi": "दादी ने 'थोड़ा सा' चीनी कहा। उन्होंने कितनी डाली?"
       },
       "options": [
         {
@@ -352,9 +382,21 @@
           "source": "agent_suggestion"
         },
         {
+          "id": "sugar_three_quarter_cup",
+          "label": {
+            "en": "¾ cup",
+            "hi": "¾ कप"
+          },
+          "value": {
+            "value": 0.75,
+            "unit": "cup"
+          },
+          "source": "agent_suggestion"
+        },
+        {
           "id": "sugar_to_taste",
           "label": {
-            "en": "Keep it to taste",
+            "en": "Keep 'to taste'",
             "hi": "स्वादानुसार रखें"
           },
           "value": {
@@ -365,8 +407,41 @@
         }
       ],
       "evidence": {
-        "segment_id": "seg_2",
+        "segment_id": "seg_sugar",
         "timestamp_s": 92.4,
+        "frame_t_s": null
+      },
+      "resolution": null
+    },
+    {
+      "id": "unc_nuts",
+      "type": "vague_quantity",
+      "state": "open",
+      "target": {
+        "kind": "ingredient",
+        "id": "ing_nuts"
+      },
+      "question": {
+        "en": "Would you like to keep the nuts as a handful or specify an amount?",
+        "hi": "मेवे एक मुट्ठी रखें या कोई निश्चित मात्रा बताएँ?"
+      },
+      "options": [
+        {
+          "id": "nuts_handful",
+          "label": {
+            "en": "Keep a handful",
+            "hi": "एक मुट्ठी रखें"
+          },
+          "value": {
+            "value": 1,
+            "unit": "handful"
+          },
+          "source": "user"
+        }
+      ],
+      "evidence": {
+        "segment_id": "seg_nuts",
+        "timestamp_s": 137.6,
         "frame_t_s": null
       },
       "resolution": null
@@ -410,41 +485,8 @@
         }
       ],
       "evidence": {
-        "segment_id": "seg_2",
+        "segment_id": "seg_cardamom",
         "timestamp_s": 119.0,
-        "frame_t_s": null
-      },
-      "resolution": null
-    },
-    {
-      "id": "unc_nuts",
-      "type": "vague_quantity",
-      "state": "open",
-      "target": {
-        "kind": "ingredient",
-        "id": "ing_nuts"
-      },
-      "question": {
-        "en": "Would you like to keep the nuts as a handful or specify an amount?",
-        "hi": "मेवे एक मुट्ठी रखें या कोई निश्चित मात्रा बताएँ?"
-      },
-      "options": [
-        {
-          "id": "nuts_handful",
-          "label": {
-            "en": "Keep a handful",
-            "hi": "एक मुट्ठी रखें"
-          },
-          "value": {
-            "value": null,
-            "unit": "handful"
-          },
-          "source": "user"
-        }
-      ],
-      "evidence": {
-        "segment_id": "seg_2",
-        "timestamp_s": 137.6,
         "frame_t_s": null
       },
       "resolution": null

@@ -131,6 +131,18 @@ class ApiClient {
     ),
   );
 
+  Future<String> getMediaUrl(
+    String recipeId, {
+    required String type,
+    required String key,
+  }) => _request(() async {
+    final response = await _dio.get<JsonMap>(
+      'recipes/$recipeId/media-url',
+      queryParameters: {'type': type, 'key': key},
+    );
+    return response.data!['url'] as String;
+  });
+
   Future<Recipe> patchRecipe(String id, JsonMap patch) => _request(
     () async => Recipe.fromJson(
       (await _dio.patch<JsonMap>('recipes/$id', data: patch)).data!,
