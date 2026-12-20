@@ -131,6 +131,84 @@ abstract class AppLocalizations {
   /// **'Your bowl is ready for dadi\'s recipes.'**
   String get homePlaceholderMessage;
 
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Namaste!'**
+  String get homeGreeting;
+
+  /// No description provided for @homeGreetingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s cooking today?'**
+  String get homeGreetingSubtitle;
+
+  /// No description provided for @homeEmptyHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bowl is empty. Let\'s add dadi\'s first recipe!'**
+  String get homeEmptyHeadline;
+
+  /// No description provided for @homeAddRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Add dadi\'s recipe'**
+  String get homeAddRecipe;
+
+  /// No description provided for @mixRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix recipes'**
+  String get mixRecipes;
+
+  /// No description provided for @homeLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowly couldn\'t load your recipes. Please try again.'**
+  String get homeLoadError;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @routeAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a recipe'**
+  String get routeAddTitle;
+
+  /// No description provided for @routeSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get routeSettingsTitle;
+
+  /// No description provided for @routeReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe review'**
+  String get routeReviewTitle;
+
+  /// No description provided for @routeRecipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe'**
+  String get routeRecipeTitle;
+
+  /// No description provided for @routePlaceholderMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This kitchen is still being set up.'**
+  String get routePlaceholderMessage;
+
+  /// No description provided for @routeBackHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to My Bowl'**
+  String get routeBackHome;
+
   /// No description provided for @welcomeLogo.
   ///
   /// In en, this message translates to:
@@ -380,7 +458,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipeCooking.
   ///
   /// In en, this message translates to:
-  /// **'Cooking up'**
+  /// **'Cooking up…'**
   String get recipeCooking;
 
   /// No description provided for @recipeFailed.

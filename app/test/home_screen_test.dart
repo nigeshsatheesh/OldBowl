@@ -1,0 +1,158 @@
+import 'package:app/data/models/models.dart';
+import 'package:app/data/models/enums.dart' as model;
+import 'package:app/data/recipe_repository.dart';
+import 'package:app/main.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets(
+    'shows localized recipe states and opens review on a small screen',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(360, 640));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.binding.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(
+        tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+      );
+
+      await _openHome(
+        tester,
+        TestRecipeRepository([
+          _summary(
+            id: 'ready-one',
+            title: "Dadi's Kheer",
+            hindiTitle: 'दादी की खीर',
+            status: model.RecipeStatus.ready,
+          ),
+          _summary(
+            id: 'ready-two',
+            title: "Dadi's Halwa",
+            hindiTitle: 'दादी का हलवा',
+            status: model.RecipeStatus.ready,
+          ),
+          _summary(
+            id: 'review',
+            title: "Dadi's Paratha",
+            hindiTitle: 'दादी का पराठा',
+            status: model.RecipeStatus.needs_review,
+          ),
+          _summary(
+            id: 'processing',
+            title: "Dadi's Chai",
+            hindiTitle: 'दादी की चाय',
+            status: model.RecipeStatus.processing,
+          ),
+        ]),
+      );
+
+      expect(find.text('दादी की खीर'), findsOneWidget);
+      expect(find.text('रेसिपियाँ मिलाएँ'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tester.drag(find.byType(ListView).first, const Offset(0, -320));
+      await tester.pump();
+      expect(find.text('दादी का पराठा'), findsOneWidget);
+      expect(find.text('आपकी मदद चाहिए'), findsOneWidget);
+      await tester.drag(find.byType(ListView).first, const Offset(0, -320));
+      await tester.pump();
+      expect(find.text('बन रही है…'), findsOneWidget);
+      await tester.ensureVisible(find.text('दादी का पराठा'));
+      await tester.pump();
+      await tester.tap(find.text('दादी का पराठा'));
+      await tester.pumpAndSettle();
+      expect(find.text('रेसिपी की समीक्षा'), findsOneWidget);
+
+      await tester.tap(find.text('मेरे कटोरे पर लौटें'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.drag(find.byType(ListView).first, const Offset(0, 800));
+      await tester.pump();
+      expect(find.text('दादी की खीर'), findsOneWidget);
+      await tester.tap(find.text('दादी की खीर'));
+      await tester.pumpAndSettle();
+      expect(find.text('रेसिपी'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await _returnToWelcome(tester);
+    },
+  );
+
+  testWidgets('shows the empty state and opens Add', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(360, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await _openHome(tester, TestRecipeRepository(const []));
+
+    expect(
+      find.text('आपका कटोरा खाली है। चलिए दादी की पहली रेसिपी जोड़ें!'),
+      findsOneWidget,
+    );
+    expect(find.text('दादी की रेसिपी जोड़ें'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('दादी की रेसिपी जोड़ें'));
+    await tester.pumpAndSettle();
+    expect(find.text('रेसिपी जोड़ें'), findsOneWidget);
+    await _returnToWelcome(tester);
+  });
+}
+
+Future<void> _openHome(WidgetTester tester, RecipeRepository repository) async {
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [recipeRepositoryProvider.overrideWithValue(repository)],
+      child: const MyApp(),
+    ),
+  );
+  await tester.ensureVisible(find.byKey(const ValueKey('welcome-language-hi')));
+  await tester.tap(find.byKey(const ValueKey('welcome-language-hi')));
+  await tester.pump();
+  await tester.ensureVisible(find.text('आगे →'));
+  await tester.tap(find.text('आगे →'));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 300));
+}
+
+Future<void> _returnToWelcome(WidgetTester tester) async {
+  GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/welcome');
+  await tester.pumpAndSettle();
+}
+
+RecipeSummary _summary({
+  required String id,
+  required String title,
+  required String hindiTitle,
+  required model.RecipeStatus status,
+}) {
+  return RecipeSummary(
+    id: id,
+    title: LocalizedText(en: title, hi: hindiTitle),
+    status: status,
+    kind: RecipeKind.recorded,
+    displayLanguage: 'hi',
+    ingredientCount: 3,
+    stepCount: 2,
+    hasVideo: false,
+    openUncertainties: status == model.RecipeStatus.needs_review ? 1 : 0,
+  );
+}
+
+class TestRecipeRepository implements RecipeRepository {
+  const TestRecipeRepository(this.recipes);
+
+  final List<RecipeSummary> recipes;
+
+  @override
+  Future<List<RecipeSummary>> getRecipes() async => recipes;
+
+  @override
+  Future<Recipe> getRecipe(String id) => throw UnimplementedError();
+
+  @override
+  Future<Recipe> getDemoRecipe() => throw UnimplementedError();
+
+  @override
+  Future<Recipe> getDemoCombinedRecipe() => throw UnimplementedError();
+}

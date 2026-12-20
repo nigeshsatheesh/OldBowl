@@ -29,6 +29,47 @@ class AppLocalizationsHi extends AppLocalizations {
       'दादी की रेसिपियों के लिए आपका कटोरा तैयार है।';
 
   @override
+  String get homeGreeting => 'नमस्ते!';
+
+  @override
+  String get homeGreetingSubtitle => 'आज क्या पक रहा है?';
+
+  @override
+  String get homeEmptyHeadline =>
+      'आपका कटोरा खाली है। चलिए दादी की पहली रेसिपी जोड़ें!';
+
+  @override
+  String get homeAddRecipe => 'दादी की रेसिपी जोड़ें';
+
+  @override
+  String get mixRecipes => 'रेसिपियाँ मिलाएँ';
+
+  @override
+  String get homeLoadError =>
+      'बाउली आपकी रेसिपियाँ नहीं ला सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get retry => 'फिर कोशिश करें';
+
+  @override
+  String get routeAddTitle => 'रेसिपी जोड़ें';
+
+  @override
+  String get routeSettingsTitle => 'सेटिंग्स';
+
+  @override
+  String get routeReviewTitle => 'रेसिपी की समीक्षा';
+
+  @override
+  String get routeRecipeTitle => 'रेसिपी';
+
+  @override
+  String get routePlaceholderMessage => 'यह रसोई अभी तैयार हो रही है।';
+
+  @override
+  String get routeBackHome => 'मेरे कटोरे पर लौटें';
+
+  @override
   String get welcomeLogo => 'ओल्ड\nबाउल';
 
   @override
@@ -167,7 +208,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get recipeNeedsInput => 'आपकी मदद चाहिए';
 
   @override
-  String get recipeCooking => 'बन रही है';
+  String get recipeCooking => 'बन रही है…';
 
   @override
   String get recipeFailed => 'असफल';

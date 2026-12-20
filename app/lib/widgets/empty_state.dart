@@ -10,6 +10,7 @@ class EmptyState extends StatelessWidget {
     required this.headline,
     required this.actionLabel,
     required this.onAction,
+    this.showCard = true,
     super.key,
   });
 
@@ -17,29 +18,30 @@ class EmptyState extends StatelessWidget {
   final String headline;
   final String actionLabel;
   final VoidCallback onAction;
+  final bool showCard;
 
   @override
   Widget build(BuildContext context) {
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ExcludeSemantics(child: illustration),
+        const SizedBox(height: 20),
+        Text(
+          headline,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineSmall
+              ?.copyWith(color: OB.black),
+        ),
+        const SizedBox(height: 20),
+        BowlyButton(label: actionLabel, onPressed: onAction),
+      ],
+    );
+
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
-        child: StickerCard(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ExcludeSemantics(child: illustration),
-              const SizedBox(height: 20),
-              Text(
-                headline,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall
-                    ?.copyWith(color: OB.black),
-              ),
-              const SizedBox(height: 20),
-              BowlyButton(label: actionLabel, onPressed: onAction),
-            ],
-          ),
-        ),
+        child: showCard ? StickerCard(child: content) : content,
       ),
     );
   }

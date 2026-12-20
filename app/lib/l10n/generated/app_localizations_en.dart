@@ -29,6 +29,47 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your bowl is ready for dadi\'s recipes.';
 
   @override
+  String get homeGreeting => 'Namaste!';
+
+  @override
+  String get homeGreetingSubtitle => 'What\'s cooking today?';
+
+  @override
+  String get homeEmptyHeadline =>
+      'Your bowl is empty. Let\'s add dadi\'s first recipe!';
+
+  @override
+  String get homeAddRecipe => 'Add dadi\'s recipe';
+
+  @override
+  String get mixRecipes => 'Mix recipes';
+
+  @override
+  String get homeLoadError =>
+      'Bowly couldn\'t load your recipes. Please try again.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get routeAddTitle => 'Add a recipe';
+
+  @override
+  String get routeSettingsTitle => 'Settings';
+
+  @override
+  String get routeReviewTitle => 'Recipe review';
+
+  @override
+  String get routeRecipeTitle => 'Recipe';
+
+  @override
+  String get routePlaceholderMessage => 'This kitchen is still being set up.';
+
+  @override
+  String get routeBackHome => 'Back to My Bowl';
+
+  @override
   String get welcomeLogo => 'OLD\nBOWL';
 
   @override
@@ -166,7 +207,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recipeNeedsInput => 'Needs your input';
 
   @override
-  String get recipeCooking => 'Cooking up';
+  String get recipeCooking => 'Cooking up…';
 
   @override
   String get recipeFailed => 'Failed';

@@ -6,6 +6,7 @@ import 'package:app/widgets/bowly_dialog.dart';
 import 'package:app/widgets/bowly_toast.dart';
 import 'package:app/widgets/chat_bubble.dart';
 import 'package:app/widgets/uncertainty_card.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,10 +19,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(const ProviderScope(child: MyApp()));
 
-    await tester.ensureVisible(find.text('Next →'));
-    await tester.tap(find.text('Next →'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Open widget gallery'));
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/gallery');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 

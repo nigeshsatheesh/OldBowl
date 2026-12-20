@@ -64,7 +64,8 @@ void main() {
     await tester.ensureVisible(nextButton);
     await tester.tap(nextButton);
     await tester.pumpAndSettle();
-    expect(find.text("Namaste! What's cooking today?"), findsOneWidget);
+    expect(find.text('Namaste!'), findsOneWidget);
+    expect(find.text("What's cooking today?"), findsOneWidget);
     expect(
       Theme.of(tester.element(find.byType(Scaffold))).scaffoldBackgroundColor,
       OB.sand,
