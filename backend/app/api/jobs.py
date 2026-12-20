@@ -1,10 +1,11 @@
-
-from fastapi import APIRouter, Depends, HTTPException
+﻿
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 
 from app.core.database import database
 from app.core.device import get_device_id
 from app.models.job import Job
 from app.models.enums import JobStatus, JobStage
+from app.services.orchestrator import process_job
 
 router = APIRouter(
     prefix="/api/v1/jobs",
@@ -40,6 +41,7 @@ async def get_job(
 
 @router.post("/{job_id}/retry", response_model=Job)
 async def retry_job(
+    background_tasks: BackgroundTasks,
     job_id: str,
     device_id: str = Depends(get_device_id)
 ):
@@ -104,5 +106,11 @@ async def retry_job(
                 "details": {}
             }
         )
+
+    background_tasks.add_task(
+        process_job,
+        job_id,
+        updated_job["recipe_id"]
+    )
 
     return Job.model_validate(updated_job)

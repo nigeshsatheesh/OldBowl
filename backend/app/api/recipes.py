@@ -1,4 +1,5 @@
-
+﻿from fastapi import BackgroundTasks
+from app.services.orchestrator import process_job
 import json
 from pathlib import Path
 from typing import Literal
@@ -83,6 +84,7 @@ class UncertaintyUpdateRequest(BaseModel):
 # POST create recipe and upload media
 @router.post("", status_code=201)
 async def create_recipe_endpoint(
+    background_tasks: BackgroundTasks,
     audio: UploadFile = File(...),
     video: UploadFile | None = File(default=None),
     title: str = Form(default="Untitled recipe"),
@@ -166,6 +168,7 @@ async def create_recipe_endpoint(
     }
 
     await database.jobs.insert_one(job_document)
+    background_tasks.add_task(process_job, job_id, recipe_id)
 
     return {
         "recipe_id": recipe_id,
@@ -429,7 +432,7 @@ async def get_recipe_media_url(
         "url": url,
         "expires_in": 3600
     }
-    
+
 # DELETE a recipe
 @router.delete("/{recipe_id}", status_code=204)
 async def remove_recipe(
